@@ -1,0 +1,2089 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CLS 早报</title>
+<style>
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+    background: #f4f5f7;
+    color: #1a1a2e;
+    line-height: 1.6;
+}
+.container { max-width: 1200px; margin: 0 auto; padding: 30px 24px; }
+
+/* Header */
+.header {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    color: #fff; padding: 30px 36px; border-radius: 8px; margin-bottom: 24px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.15);
+}
+.header h1 { font-size: 26px; font-weight: 700; margin-bottom: 8px; letter-spacing: 1px; }
+.header .meta { font-size: 13px; opacity: 0.85; margin-top: 10px; }
+.header .meta span { margin-right: 20px; }
+.header .verdict {
+    margin-top: 18px; padding: 14px 18px; background: rgba(255,255,255,0.1);
+    border-left: 3px solid #e94560; border-radius: 0 6px 6px 0;
+    font-size: 14px; line-height: 1.7;
+}
+
+/* Core verdict banner */
+.verdict-banner {
+    background: #fff5f5; padding: 16px 20px; border-radius: 8px;
+    border-left: 4px solid #e94560; margin: 12px 0 20px;
+    font-size: 18px; line-height: 1.8; color: #e94560;
+    box-shadow: 0 1px 6px rgba(233,69,96,0.1);
+}
+
+/* Verdict section (## 核心判断) */
+.verdict-section {
+    background: #fff; border-radius: 8px; padding: 24px 28px;
+    margin: 16px 0 24px; box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+    border-top: 4px solid #e94560;
+}
+.verdict-section .section-title {
+    border-bottom: none; margin-top: 0; margin-bottom: 14px;
+    color: #e94560; font-size: 22px;
+}
+.verdict-content p { font-size: 15px; line-height: 1.8; margin: 6px 0; }
+.verdict-content strong { color: #0f3460; }
+.verdict-content ul, .verdict-content ol { margin: 8px 0 8px 20px; font-size: 15px; line-height: 1.7; }
+.verdict-content li { margin-bottom: 4px; }
+
+/* Section titles */
+.section-title {
+    font-size: 20px; font-weight: 700; color: #0f3460;
+    border-bottom: 3px solid #e94560; padding-bottom: 8px;
+    margin: 28px 0 16px;
+}
+
+/* Ranking table */
+.rank-table {
+    width: 100%; border-collapse: collapse; margin: 16px 0 24px;
+    background: #fff; border-radius: 8px; overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06); font-size: 14px;
+}
+.rank-table thead th {
+    background: #0f3460; color: #fff; padding: 10px 10px;
+    font-weight: 600; text-align: center; font-size: 13px;
+}
+.rank-table thead th.th-important {
+    color: #ff6b6b; font-size: 15px; font-weight: 800;
+}
+.rank-table tbody td {
+    padding: 8px 10px; border-bottom: 1px solid #eee;
+    text-align: center; vertical-align: middle;
+}
+.rank-table tbody tr:hover { background: #f8f9ff; }
+.rank-table .rank-num { font-weight: 700; color: #e94560; font-size: 16px; }
+.rank-table .title-col { text-align: left; font-weight: 500; }
+.rank-table .impact-col { text-align: left; font-size: 14px; color: #444; max-width: 400px; }
+.rank-table .stars { color: #f5a623; white-space: nowrap; font-size: 14px; letter-spacing: 1px; }
+
+/* Analysis card */
+.analysis-card {
+    background: #fff; border-radius: 8px; padding: 22px 28px;
+    margin: 16px 0; box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+    border-top: 4px solid #e94560;
+}
+.analysis-card .card-title {
+    font-size: 17px; font-weight: 700; color: #1a1a2e; margin-bottom: 12px;
+}
+.analysis-card .card-level {
+    display: inline-block; padding: 3px 10px; border-radius: 3px;
+    font-size: 16px; font-weight: 800; color: #e94560;
+    background: #fff5f5; border: 1px solid #e94560;
+    margin-right: 4px;
+}
+.analysis-card .card-meta {
+    display: flex; align-items: center; gap: 16px; margin-bottom: 10px;
+    font-size: 13px; color: #777;
+    line-height: 1.4;
+}
+.analysis-card .card-meta-inline {
+    display: inline-block; margin-right: 18px; margin-bottom: 8px;
+    font-size: 13px; color: #777; line-height: 1.4;
+}
+.analysis-card .card-meta .stars { color: #f5a623; font-size: 16px; }
+.analysis-card .logic {
+    background: #fff8f0; padding: 12px 16px; border-radius: 6px;
+    font-size: 14px; color: #8b4513; margin-bottom: 14px;
+    border-left: 3px solid #f5a623;
+}
+.analysis-card h4 {
+    font-size: 15px; font-weight: 700; color: #0f3460;
+    margin: 10px 0 4px; padding-bottom: 2px; border-bottom: 1px dashed #ddd;
+    line-height: 1.4;
+}
+.analysis-card h4.perspective-domestic {
+    color: #c0392b; border-bottom-color: #e94560; font-size: 17px;
+}
+.analysis-card h4.perspective-intl {
+    color: #0e8c6a; border-bottom-color: #0e8c6a; font-size: 17px;
+}
+/* When a perspective h4 is immediately followed by another h4, make it inline */
+.analysis-card h4.perspective-domestic + h4,
+.analysis-card h4.perspective-intl + h4 {
+    margin-top: 0; padding-top: 0; border-top: none;
+}
+.analysis-card h4.perspective-domestic + h4::before {
+    content: 'B8  ';
+    color: #c0392b;
+}
+.analysis-card h4.perspective-intl + h4::before {
+    content: 'B8  ';
+    color: #0e8c6a;
+}
+.analysis-card ul { margin: 4px 0 8px 18px; font-size: 14px; line-height: 1.5; }
+.analysis-card ul li { margin-bottom: 2px; }
+.bull { color: #e94560; font-weight: 600; }
+.bear { color: #2ecc71; font-weight: 600; }
+
+/* Sector tags */
+.tag { display: inline-block; padding: 2px 8px; border-radius: 3px;
+    font-size: 11px; font-weight: 600; margin-right: 4px; }
+.tag-a { background: #ffe0e0; color: #c0392b; }
+.tag-b { background: #fff3cd; color: #856404; }
+.tag-c { background: #e8e8e8; color: #555; }
+
+/* Emotion section */
+.emotion-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 12px; margin: 16px 0;
+}
+.emotion-item {
+    background: #fff; padding: 18px 20px; border-radius: 8px;
+    box-shadow: 0 1px 8px rgba(0,0,0,0.04);
+}
+.emotion-item .label { font-size: 11px; color: #999; text-transform: uppercase; }
+.emotion-item .value { font-size: 16px; font-weight: 700; color: #0f3460; margin-top: 4px; }
+
+/* Risk list */
+.risk-list { list-style: none; }
+.risk-list li {
+    padding: 10px 14px; margin: 6px 0; background: #fff5f5;
+    border-left: 3px solid #e94560; border-radius: 0 6px 6px 0;
+    font-size: 13px;
+}
+.risk-list li::before { content: '⚠ '; }
+
+.risk-item {
+    padding: 6px 12px; margin: 3px 0; background: #fff5f5;
+    border-left: 3px solid #e94560; border-radius: 0 6px 6px 0;
+    font-size: 13px; line-height: 1.5;
+}
+.risk-heading {
+    font-size: 15px; font-weight: 800; color: #e94560;
+    margin: 10px 0 4px;
+}
+
+/* Full telegram table */
+.telegram-table {
+    width: 100%; border-collapse: collapse; font-size: 12px;
+    background: #fff; border-radius: 6px; overflow: hidden;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.04);
+}
+.telegram-table thead th {
+    background: #16213e; color: #fff; padding: 10px 8px;
+    font-weight: 500; font-size: 12px;
+}
+.telegram-table thead th:first-child { width: 42px; }
+.telegram-table thead th:nth-child(2) { width: 48px; }
+.telegram-table thead th:nth-child(3) { width: 38px; }
+.telegram-table thead th:nth-child(4) { width: 48px; }
+.telegram-table thead th:nth-child(5) { width: 48px; }
+.telegram-table thead th:last-child { width: auto; }
+.telegram-table tbody td {
+    padding: 5px 8px; border-bottom: 1px solid #f0f0f0;
+    vertical-align: middle;
+}
+.telegram-table tbody td:first-child,
+.telegram-table tbody td:nth-child(2),
+.telegram-table tbody td:nth-child(3),
+.telegram-table tbody td:nth-child(4),
+.telegram-table tbody td:nth-child(5) {
+    text-align: center;
+}
+.telegram-table tbody td:last-child {
+    text-align: left; white-space: normal; word-break: break-all;
+}
+.telegram-table tbody tr:nth-child(even) { background: #fafafa; }
+.telegram-table .lv-S { background: #c0392b; color: #fff; padding: 1px 5px; border-radius: 2px; font-size: 10px; }
+.telegram-table .lv-A { background: #e74c3c; color: #fff; padding: 1px 5px; border-radius: 2px; font-size: 10px; }
+.telegram-table .lv-B { background: #f39c12; color: #fff; padding: 1px 5px; border-radius: 2px; font-size: 10px; }
+.telegram-table .lv-C { background: #bbb; color: #fff; padding: 1px 5px; border-radius: 2px; font-size: 10px; }
+
+.footer {
+    text-align: center; margin-top: 40px; padding: 20px;
+    color: #999; font-size: 12px; border-top: 1px solid #eee;
+}
+
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header"><h1>每日早报深度分析：2026年11月30日（周一）交易日 ｜ 覆盖区间 2026-11-29 21:00 → 2026-11-30 08:45</h1></div>
+
+<p style="margin:4px 0;font-size:13px">&gt; <strong>市场快照</strong>：上证3606.49（+3.73%）| 深证10814.02（+7.24%）| 创业板2443.96（+11.61%）</p>
+<p style="margin:4px 0;font-size:13px">&gt; <strong>覆盖时段</strong>：21:00 - 08:45 | 加红消息：0条 | 普通消息：86条</p>
+
+
+<div class="verdict-section">
+<h2 class="section-title" style="margin-top:0">核心判断</h2>
+<div class="verdict-content">
+<p><strong>一句话定调</strong>：国常会"类平准基金"定调叠加两融保证金比例下调今日正式落地，政策底与资金面共振，市场从"悲观修复"切换至"增量进攻"模式，创业板单日+11.61%的极端弹性正是杠杆资金回补与情绪逆转的集中表达。</p>
+<p><strong>3个关键信号</strong>：</p>
+<p>① <strong>国常会明确"加力发挥国家队稳市作用、优化中央汇金类平准基金功能"</strong> —— 这是资本市场定位从"融资市"向"投融资并重"跃迁的最高级别信号，政策底已从模糊走向清晰；</p>
+<p>② <strong>融资保证金比例100%→80%今日正式施行，新老合约同步适用</strong> —— 杠杆空间打开约25%，直接释放增量资金入场通道，两融余额有望进入加速回补期；</p>
+<p>③ <strong>韩国KOSPI大涨3%、SK海力士涨近7%、日经高开、纳指期货涨0.6%</strong> —— 全球半导体链共振走强，叠加黄仁勋将推出新芯片、华为昇腾950今日全球商用，科技成长主线获内外双引擎驱动。</p>
+<p><strong>策略一句话</strong>：政策底确认后的第一周，优先配置两融敏感型高弹性品种（券商、科技成长），中期锚定"国家队"增量资金偏好的低估值高分红蓝筹，回避解禁压力集中的个股。</p>
+</div></div>
+<h2 class="section-title">一、重要性排序总览</h2>
+
+<table class="rank-table">
+<thead><tr>
+<th class="">排名</th>
+<th class="">时间</th>
+<th class="">等级</th>
+<th class="">标题概述</th>
+<th class="">重要度</th>
+<th class="th-important">核心影响</th>
+</tr></thead>
+<tbody>
+<tr>
+<td class=""><span class="rank-num">1</span></td>
+<td class="">08:03</td>
+<td class=""><span class="tag tag-b">B</span></td>
+<td class="title-col">国常会：加力发挥"国家队"稳市作用，优化中央汇金类"平准基金"功能</td>
+<td class=""><span class="stars">★★★★★</span></td>
+<td class="impact-col">资本市场定位升至"事关经济发展大局"，政策底最高级别确认</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">2</span></td>
+<td class="">06:18</td>
+<td class=""><span class="tag tag-b">B</span></td>
+<td class="title-col">融资保证金比例降至80%今起施行，新老合约同步适用</td>
+<td class=""><span class="stars">★★★★★</span></td>
+<td class="impact-col">杠杆空间打开25%，增量资金入场通道正式开启</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">3</span></td>
+<td class="">08:36</td>
+<td class=""><span class="tag tag-b">B</span></td>
+<td class="title-col">新华时评：稳市场才能更好稳预期强信心</td>
+<td class=""><span class="stars">★★★★☆</span></td>
+<td class="impact-col">官媒定调配合国常会，政策信号形成"组合拳"式强化</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">4</span></td>
+<td class="">08:11</td>
+<td class=""><span class="tag tag-b">B</span></td>
+<td class="title-col">韩国KOSPI涨3%，SK海力士涨近7%，三星涨近3%</td>
+<td class=""><span class="stars">★★★★☆</span></td>
+<td class="impact-col">全球半导体链共振，亚太科技股情绪全面点燃</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">5</span></td>
+<td class="">05:35</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="title-col">特朗普：英伟达CEO黄仁勋将推出新芯片</td>
+<td class=""><span class="stars">★★★★☆</span></td>
+<td class="impact-col">AI算力叙事再添催化，12月3日参议院听证会前哨信号</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">6</span></td>
+<td class="">08:18</td>
+<td class=""><span class="tag tag-b">B</span></td>
+<td class="title-col">华为云灵衢昇腾950智算集群服务今日全球商用</td>
+<td class=""><span class="stars">★★★★☆</span></td>
+<td class="impact-col">国产算力出海里程碑，昇腾生态从国内走向全球</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">7</span></td>
+<td class="">21:36</td>
+<td class=""><span class="tag tag-b">B</span></td>
+<td class="title-col">下周大事提醒：两融新规落地、黄仁勋听证会、迈威尔/赛富时财报</td>
+<td class=""><span class="stars">★★★★</span></td>
+<td class="impact-col">本周核心事件日历，科技财报季与政策窗口叠加</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">8</span></td>
+<td class="">06:13</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="title-col">美联储12月加息25bp概率98.9%</td>
+<td class=""><span class="stars">★★★★</span></td>
+<td class="impact-col">全球流动性拐点确认，新兴市场资金回流逻辑强化</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">9</span></td>
+<td class="">07:25</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="title-col">现货黄金触及3700美元，日内涨1.31%</td>
+<td class=""><span class="stars">★★★☆</span></td>
+<td class="impact-col">避险+降息预期双驱，贵金属主线持续演绎</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">10</span></td>
+<td class="">08:10</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="title-col">十余家轮胎企业集体提价，涨幅2%-5%，涨价潮或跨年延续</td>
+<td class=""><span class="stars">★★★☆</span></td>
+<td class="impact-col">中游制造盈利修复信号，涨价链扩散至汽车零部件</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">11</span></td>
+<td class="">22:14</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="title-col">奕境汽车与宇树科技战略合作，涉终端场景融合、智慧工厂</td>
+<td class=""><span class="stars">★★★☆</span></td>
+<td class="impact-col">人形机器人商业化落地加速，汽车+机器人跨界融合新范式</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">12</span></td>
+<td class="">08:15</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="title-col">中信证券：预计2027年国产芯片满足更多大模型训练推理需求</td>
+<td class=""><span class="stars">★★★☆</span></td>
+<td class="impact-col">卖方强化国产替代中期逻辑，与昇腾商用形成呼应</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">13</span></td>
+<td class="">06:02</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="title-col">前日本央行高管：日本央行可能在12月加息，明年利率或至2%+</td>
+<td class=""><span class="stars">★★★</span></td>
+<td class="impact-col">全球央行分化加剧，日元套利交易逆转风险需关注</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">14</span></td>
+<td class="">07:31</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="title-col">新型浮动费率基金达200只，首批业绩首尾差超100个百分点</td>
+<td class=""><span class="stars">★★★</span></td>
+<td class="impact-col">公募生态变革深化，资金向头部管理人集中趋势明确</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">15</span></td>
+<td class="">07:35</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="title-col">今日12家公司解禁77.97亿元，京仪装备、甘李药业居前</td>
+<td class=""><span class="stars">★★☆</span></td>
+<td class="impact-col">局部解禁压力，但市场情绪强势下冲击有限</td>
+</tr>
+</tbody></table>
+
+
+<h2 class="section-title">二、TOP 15 重要新闻深度分析</h2>
+
+<div class="analysis-card">
+<div class="card-title">1. <span class="card-level">B级</span> 国常会：加力发挥"国家队"稳市作用，优化中央汇金类"平准基金"功能</div>
+<div class="card-meta"><span class="stars">★★★★★</span> <span>⏰ 2026年11月30日 2026年11月27日（新闻精选于11月30日08:03）</span></div>
+<div class="logic">这是本轮稳市政策中级别最高、表述最直接的一次。国常会明确将资本市场定位为"事关经济发展大局"，并提出"加力发挥国家队稳市作用""优化中央汇金类平准基金功能""提供充足流动性保障""谋划出台增量政策"——四个表述层层递进，从应急维稳升级为制度性安排。传导链条为：政策定调→流动性预期改善→风险偏好修复→增量资金入场→估值修复。</div>
+<h4 class="perspective-domestic">国内视角</h4>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- 直接利好<strong>券商板块</strong>（两融+自营+经纪三重受益），以及<strong>中央汇金持仓偏好的低估值高分红蓝筹</strong>（银行、保险、公用事业）；</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- "类平准基金"功能优化意味着汇金可能获得更大规模的资金支持和更灵活的操作空间，市场下行风险被显著压缩；</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- "谋划出台增量政策"为后续政策留足想象空间，12月中央经济工作会议前的政策预期将持续升温。</p>
+<h4 class="perspective-intl">国际视角</h4>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- 在全球央行普遍转向宽松（美联储12月加息概率98.9%）的背景下，中国资本市场制度性稳市机制的完善，有助于提升外资对中国资产的配置信心；</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- 与日本央行可能12月加息形成对比，中国"宽货币+稳市场"的政策组合在全球范围内具有相对吸引力，人民币资产估值重估逻辑进一步清晰。</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- <strong>受益方向及个股</strong>:</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">1. <strong>券商</strong>: 政策直接受益+两融放量+市场活跃度提升 → 中信证券(600030)、东方财富(300059)、华泰证券(601688)</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">2. <strong>汇金持仓蓝筹</strong>: 类平准基金增量资金首选方向 → 工商银行(601398)、中国平安(601318)、长江电力(600900)</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">3. <strong>保险/社保重仓</strong>: 中长期资金入市政策引导 → 中国太保(601601)、新华保险(601336)</p>
+<h4>韭研公社热议</h4><p style="font-size:14px;margin:2px 0 6px 16px;line-height:1.5">社区聚焦"类平准基金"的具体运作模式——是直接买入ETF还是个股？规模有多大？与2015年证金公司模式有何异同？分歧点在于：部分投资者认为政策底已明确但市场底仍需确认，另一部分认为两融+汇金双管齐下已构成"铁底"。</p>
+<h4>券商研报视角</h4><p style="font-size:14px;margin:2px 0 6px 16px;line-height:1.5">东方财富陈果团队明确判断"市场最悲观阶段已过去，政策底已确立"；中信建投认为"市场有望从存量博弈转向增量修复"。主流卖方一致看多，预期差在于反弹的持续性和结构选择——是全面普涨还是科技成长主导。</p>
+<h4>持续性判断</h4><p style="font-size:14px;margin:2px 0 6px 16px;line-height:1.5"><strong>中期主线</strong>。政策底的确立不是一日行情，而是未来1-2个季度的核心支撑逻辑。</p>
+</div>
+<div class="analysis-card">
+<div class="card-title">2. <span class="card-level">B级</span> 融资保证金比例降至80%今起施行，新老合约同步适用</div>
+<div class="card-meta"><span class="stars">★★★★★</span> <span>⏰ 2026年11月30日 2026年11月30日 06:18</span></div>
+<div class="logic">融资保证金比例从100%降至80%，意味着同样的保证金可以撬动1.25倍的融资规模，杠杆空间直接扩大25%。更关键的是"新老合约同步适用"——存量合约也能享受杠杆释放，这不仅是增量资金的入口，更是存量杠杆的即时松绑。传导链条：保证金比例下调→两融额度释放→融资买入增加→市场成交量放大→券商两融利息收入增长。</div>
+<h4 class="perspective-domestic">国内视角</h4>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- <strong>券商板块</strong>是最直接受益者：两融余额每增加1000亿，券商利息收入约增40-50亿；同时市场活跃度提升带动经纪业务；</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- 对<strong>高弹性成长股</strong>（创业板、科创板）的边际推动最大，因为融资盘偏好高波动品种，这解释了今日创业板+11.61%的极端弹性；</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- 存量合约纳入调整意味着此前因保证金不足而面临平仓压力的头寸获得缓冲，被动卖出压力显著减轻。</p>
+<h4 class="perspective-intl">国际视角</h4>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- 两融杠杆的放松是中国版"金融条件宽松"的重要一环，与美联储加息预期形成政策方向上的"错位宽松"，有利于吸引跨境套利资金关注A股；</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- 但需注意：杠杆资金的双刃剑效应——若市场出现回调，杠杆平仓的负反馈也会被放大。外资对此的解读可能偏中性偏正面，关键在于后续两融余额的实际增长斜率。</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- <strong>受益方向及个股</strong>:</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">1. <strong>券商</strong>: 两融利息收入+经纪业务双升 → 中信证券(600030)、华泰证券(601688)、国泰君安(601211)</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">2. <strong>金融IT</strong>: 两融系统改造+交易活跃度提升 → 恒生电子(600570)、同花顺(300033)、东方财富(300059)</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">3. <strong>高弹性成长</strong>: 融资盘偏好方向 → 创业板ETF(159915)、科创50ETF(588000)</p>
+<h4>韭研公社热议</h4><p style="font-size:14px;margin:2px 0 6px 16px;line-height:1.5">社区讨论焦点在于"25%的杠杆增量能带来多少两融余额增长"——乐观者参照2019年两融扩容经验，认为两融余额有望从当前水平提升20%-30%；谨慎者指出当前市场环境与2019年不同，居民资产负债表修复需要时间。分歧点：杠杆资金是"快钱"还是"持续增量"。</p>
+<h4>券商研报视角</h4><p style="font-size:14px;margin:2px 0 6px 16px;line-height:1.5">多家券商测算两融余额每提升10%对应券商行业营收增厚约3%-5%。华泰证券研报指出"市场情绪修复，后续进一步反弹可期"，两融新规是核心催化之一。</p>
+<h4>持续性判断</h4><p style="font-size:14px;margin:2px 0 6px 16px;line-height:1.5"><strong>3-5天事件驱动叠加中期资金面改善</strong>。短期情绪催化明确，中期效果取决于两融余额实际增长数据。</p>
+</div>
+<div class="analysis-card">
+<div class="card-title">3. <span class="card-level">B级</span> 新华时评：稳市场才能更好稳预期强信心</div>
+<div class="card-meta"><span class="stars">★★★★☆</span> <span>⏰ 2026年11月30日 2026年11月30日 08:36</span></div>
+<div class="logic">新华社时评是官方意志的"放大器"。在国常会定调之后，新华时评以"资本市场牵动数亿投资者，事关经济发展大局"的表述进一步强化政策信号的权威性和传播力。传导链条：官媒定调→政策信号全民化→投资者预期一致性增强→市场共识形成→自我实现式反弹。</div>
+<h4 class="perspective-domestic">国内视角</h4>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- 官媒背书意味着稳市政策不是"一阵风"，而是最高决策层的统一意志，有助于消除市场对政策持续性的疑虑；</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- 对<strong>散户情绪</strong>的修复作用直接——新华时评的传播覆盖面远超部委文件，是"政策底"向"市场底"传导的关键桥梁；</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- 配合国常会"谋划出台增量政策"的表述，市场对12月中央经济工作会议的预期进一步升温。</p>
+<h4 class="perspective-intl">国际视角</h4>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- 官媒高规格定调向国际投资者传递了中国政府维护资本市场稳定的决心，有助于改善外资对中国政策确定性的评估；</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- 在全球地缘不确定性上升（中东油轮触雷、俄乌冲突持续）的背景下，中国资本市场的政策稳定性成为外资配置的"避风港"属性之一。</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- <strong>受益方向及个股</strong>:</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">1. <strong>大盘蓝筹/宽基ETF</strong>: 政策信心修复的首选载体 → 沪深300ETF(510300)、上证50ETF(510050)</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">2. <strong>市场情绪指标股</strong>: 券商+保险 → 中信证券(600030)、中国平安(601318)</p>
+<h4>韭研公社热议</h4><p style="font-size:14px;margin:2px 0 6px 16px;line-height:1.5">社区普遍将新华时评视为"政策底"的确认信号，讨论焦点在于"官媒定调后市场还能涨多久"。历史经验参考：2024年9·24行情中官媒定调后市场持续反弹约2周。</p>
+<h4>券商研报视角</h4><p style="font-size:14px;margin:2px 0 6px 16px;line-height:1.5">卖方普遍将官媒定调纳入"政策组合拳"框架，认为政策信号的密度和级别已足够支撑一轮中级反弹。</p>
+<h4>持续性判断</h4><p style="font-size:14px;margin:2px 0 6px 16px;line-height:1.5"><strong>中期主线</strong>的确认信号，与国常会共同构成政策底的"双保险"。</p>
+</div>
+<div class="analysis-card">
+<div class="card-title">4. <span class="card-level">B级</span> 韩国KOSPI涨3%，SK海力士涨近7%，三星涨近3%</div>
+<div class="card-meta"><span class="stars">★★★★☆</span> <span>⏰ 2026年11月30日 2026年11月30日 08:11</span></div>
+<div class="logic">韩国股市是全球半导体周期的"金丝雀"。SK海力士涨近7%、三星涨近3%，直接反映存储芯片景气度持续上行。叠加铠侠涨7%、东京电子涨4.1%、软银涨3%，亚太科技股全面共振。传导链条：存储芯片涨价→韩国半导体龙头业绩上修→亚太科技股情绪点燃→A股半导体板块映射。</div>
+<h4 class="perspective-domestic">国内视角</h4>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- <strong>存储芯片板块</strong>直接映射：A股存储产业链（兆易创新、北京君正、澜起科技）有望跟随走强；</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- <strong>半导体设备/材料</strong>间接受益：全球半导体资本开支上行周期确认，国产设备替代逻辑强化；</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- 与华为昇腾950全球商用形成"国产算力+全球半导体景气"的双重驱动，科技成长主线的持续性增强。</p>
+<h4 class="perspective-intl">国际视角</h4>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- 韩国KOSPI突破5000点创历史新高，SK海力士作为HBM核心供应商，其股价走势直接反映AI算力需求的真实强度；</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- 日本芯片股同步走强（铠侠+7%、东京电子+4.1%），确认了半导体行情的全球共振属性，而非单一市场行为；</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- 对美股半导体（英伟达、AMD、美光）形成正向映射，纳指期货涨0.6%进一步确认风险偏好回升。</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- <strong>受益方向及个股</strong>:</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">1. <strong>存储芯片</strong>: 全球存储景气度上行 → 兆易创新(603986)、北京君正(300223)、澜起科技(688008)</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">2. <strong>半导体设备</strong>: 资本开支上行+国产替代 → 北方华创(002371)、中微公司(688012)、拓荆科技(688072)</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">3. <strong>先进封装</strong>: HBM产业链 → 长电科技(600584)、通富微电(002156)</p>
+<h4>韭研公社热议</h4><p style="font-size:14px;margin:2px 0 6px 16px;line-height:1.5">社区讨论"存储涨价周期还能持续多久"——乐观者认为AI驱动的HBM需求至少持续到2027年；谨慎者关注三星扩产节奏对供需格局的影响。分歧点：当前是周期中段还是末段。</p>
+<h4>券商研报视角</h4><p style="font-size:14px;margin:2px 0 6px 16px;line-height:1.5">中信证券研报指出"预计2027年国产芯片将满足更多大型模型的训练和推理需求"，与全球半导体景气形成呼应。主流卖方对半导体板块维持"超配"评级。</p>
+<h4>持续性判断</h4><p style="font-size:14px;margin:2px 0 6px 16px;line-height:1.5"><strong>中期主线</strong>。全球半导体上行周期+国产替代双逻辑支撑，非短期事件驱动。</p>
+</div>
+<div class="analysis-card">
+<div class="card-title">5. <span class="card-level">C级</span> 特朗普：英伟达CEO黄仁勋将推出新芯片</div>
+<div class="card-meta"><span class="stars">★★★★☆</span> <span>⏰ 2026年11月30日 2026年11月30日 05:35</span></div>
+<div class="logic">特朗普亲自"预告"黄仁勋将推出新芯片，这一表述的非同寻常之处在于：总统级别为单一企业产品"站台"，暗示英伟达新芯片可能涉及对华出口政策的关键节点。结合黄仁勋12月3日将出席参议院听证会，本周AI芯片领域将迎来密集催化。传导链条：新芯片发布→AI算力叙事强化→全球科技股风险偏好提升→A股算力链映射。</div>
+<h4 class="perspective-domestic">国内视角</h4>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- <strong>AI算力链</strong>（光模块、服务器、液冷）受益于全球AI资本开支预期的进一步上修；</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- <strong>国产替代逻辑</strong>短期可能受到一定压制（若英伟达新芯片对华出口放开），但中期看，自主可控方向不变；</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- 与华为昇腾950今日全球商用形成"内外竞争"格局，国产算力生态在竞争中加速成熟。</p>
+<h4 class="perspective-intl">国际视角</h4>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- 黄仁勋出席参议院听证会（12月3日）叠加新芯片发布，本周英伟达将成为全球科技股的"风暴眼"；</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- 需关注新芯片是否涉及对华出口限制的调整——若放开，利好全球AI产业链；若收紧，国产替代逻辑进一步强化；</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- 英伟达支持的CoreWeave和Nebius面临被剔除纳斯达克100指数风险，暗示AI云服务商的估值分化正在加剧。</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- <strong>受益方向及个股</strong>:</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">1. <strong>AI算力链</strong>: 全球AI资本开支上修 → 中际旭创(300308)、新易盛(300502)、浪潮信息(000977)</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">2. <strong>国产算力</strong>: 昇腾生态+自主可控 → 高新发展(000628)、神州数码(000034)、软通动力(301236)</p>
+<h4>韭研公社热议</h4><p style="font-size:14px;margin:2px 0 6px 16px;line-height:1.5">社区高度关注"新芯片是否对华销售"——这是决定A股算力链和国产替代链相对强弱的关键变量。分歧点：若英伟达新芯片对华放开，国产替代逻辑是否会被削弱？</p>
+<h4>券商研报视角</h4><p style="font-size:14px;margin:2px 0 6px 16px;line-height:1.5">中信证券指出"国产芯片2027年满足更多大模型需求"，暗示国产替代节奏不受单一事件影响，中期逻辑坚实。</p>
+<h4>持续性判断</h4><p style="font-size:14px;margin:2px 0 6px 16px;line-height:1.5"><strong>3-5天事件驱动</strong>（围绕听证会和芯片发布），但AI算力主线为<strong>长期赛道</strong>。</p>
+</div>
+<div class="analysis-card">
+<div class="card-title">6. <span class="card-level">B级</span> 华为云灵衢昇腾950智算集群服务今日全球商用</div>
+<div class="card-meta"><span class="stars">★★★★☆</span> <span>⏰ 2026年11月30日 2026年11月30日 08:18</span></div>
+<div class="logic">昇腾950智算集群面向全球市场商用，是国产算力从"国内替代"走向"全球输出"的标志性事件。灵衢是华为的智算集群互联方案，950是昇腾最新一代AI芯片，两者结合意味着国产算力在集群规模和互联效率上已达到可全球竞争的水平。传导链条：昇腾出海→国产算力生态扩展→产业链订单增长→相关公司业绩兑现。</div>
+<h4 class="perspective-domestic">国内视角</h4>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- <strong>昇腾产业链</strong>（服务器、PCB、连接器、散热）直接受益于全球商用带来的订单增量；</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- <strong>国产AI芯片生态</strong>（DeepSeek×昇腾950适配再提升）加速成熟，互联网大厂的国产算力采购比例有望提升；</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- 与中信证券"2027年国产芯片满足更多大模型需求"的研判形成呼应，国产算力主题从"概念"走向"业绩"。</p>
+<h4 class="perspective-intl">国际视角</h4>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- 昇腾950全球商用是对英伟达全球AI芯片霸主地位的直接挑战，尤其在美对华芯片出口限制背景下，华为的"替代方案"对中东、东南亚、非洲等市场具有吸引力；</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- 需关注美国是否会对昇腾的全球商用采取进一步限制措施，这是地缘科技博弈的新变量；</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- 韩国、日本半导体股走强的同时，中国算力出海意味着全球AI芯片格局从"单极"向"双极"演变。</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- <strong>受益方向及个股</strong>:</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">1. <strong>昇腾产业链</strong>: 服务器+PCB+连接器 → 高新发展(000628)、沪电股份(002463)、立讯精密(002475)</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">2. <strong>国产算力软件生态</strong>: DeepSeek适配+模型训练 → 科大讯飞(002230)、软通动力(301236)</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">3. <strong>液冷/散热</strong>: 智算集群功耗需求 → 英维克(002837)、申菱环境(301018)</p>
+<h4>韭研公社热议</h4><p style="font-size:14px;margin:2px 0 6px 16px;line-height:1.5">社区讨论"昇腾950的性能能否对标英伟达H系列"——乐观者认为在集群层面已具备竞争力；谨慎者指出单卡性能仍有差距，但集群互联方案（灵衢）是差异化优势。分歧点：全球商用能否真正带来海外订单。</p>
+<h4>券商研报视角</h4><p style="font-size:14px;margin:2px 0 6px 16px;line-height:1.5">中信证券研报强调"国产算力主题仍在加速期，看好需求扩张、本土替代与系统效率提升带来的产业机遇"。卖方对昇腾产业链的关注度持续升温。</p>
+<h4>持续性判断</h4><p style="font-size:14px;margin:2px 0 6px 16px;line-height:1.5"><strong>长期赛道</strong>。国产算力出海是3-5年级别的产业趋势，短期事件催化加速认知。</p>
+</div>
+<div class="analysis-card">
+<div class="card-title">7. <span class="card-level">B级</span> 下周大事提醒：两融新规落地、黄仁勋听证会、迈威尔/赛富时财报</div>
+<div class="card-meta"><span class="stars">★★★★</span> <span>⏰ 2026年11月30日 2026年11月29日 21:36</span></div>
+<div class="logic">本周是"政策+科技"双重事件密集窗口。两融新规今日落地（已分析），黄仁勋12月3日参议院听证会（AI芯片政策风向），迈威尔科技和赛富时财报（AI算力需求+企业软件景气度验证）。三大事件分别对应政策面、科技面、基本面，构成本周市场的主线框架。</div>
+<h4 class="perspective-domestic">国内视角</h4>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- 两融新规落地是本周A股最直接的资金面催化；</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- 黄仁勋听证会结果将影响A股算力链和国产替代链的相对强弱；</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- 迈威尔财报（数据中心芯片需求）和赛富时财报（企业AI应用）将验证全球AI景气度，间接影响A股AI板块情绪。</p>
+<h4 class="perspective-intl">国际视角</h4>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- 本周是全球科技股的"超级周"：英伟达听证会+迈威尔财报+赛富时财报，将集中检验AI叙事的"业绩含金量"；</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- 若财报超预期，全球科技股风险偏好进一步上行；若不及预期，可能引发AI板块的阶段性调整；</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- 与美联储12月加息预期（98.9%）形成交织，流动性宽松+科技景气双逻辑能否共振是关键。</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- <strong>受益方向及个股</strong>:</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">1. <strong>AI算力</strong>: 迈威尔财报验证数据中心需求 → 中际旭创(300308)、新易盛(300502)</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">2. <strong>企业软件/AI应用</strong>: 赛富时财报验证AI商业化 → 金山办公(688111)、用友网络(600588)</p>
+<h4>韭研公社热议</h4><p style="font-size:14px;margin:2px 0 6px 16px;line-height:1.5">社区将本周定义为"科技财报周"，讨论焦点在于"AI叙事能否被业绩验证"。分歧点：部分投资者担心AI资本开支已透支未来预期。</p>
+<h4>券商研报视角</h4><p style="font-size:14px;margin:2px 0 6px 16px;line-height:1.5">卖方普遍将本周事件视为"科技主线的压力测试"，若财报超预期，科技成长风格将进一步强化。</p>
+<h4>持续性判断</h4><p style="font-size:14px;margin:2px 0 6px 16px;line-height:1.5"><strong>3-5天事件驱动</strong>，但结果将影响中期风格判断。</p>
+</div>
+<div class="analysis-card">
+<div class="card-title">8. <span class="card-level">C级</span> 美联储12月加息25bp概率98.9%</div>
+<div class="card-meta"><span class="stars">★★★★</span> <span>⏰ 2026年11月30日 2026年11月30日 06:13</span></div>
+<div class="logic">98.9%的概率意味着12月加息几乎是"板上钉钉"。在全球流动性拐点确认的背景下，新兴市场资金回流逻辑强化。传导链条：美联储加息→美元走弱→新兴市场资金流入→A股/港股受益于跨境资金配置。但需注意：加息落地后，"买预期卖事实"的逆转风险。</div>
+<h4 class="perspective-domestic">国内视角</h4>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- 美联储加息→人民币汇率压力减轻→中国央行货币政策空间打开→国内流动性宽松预期增强；</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- 外资流入预期改善，利好<strong>外资偏好的核心资产</strong>（消费白马、新能源龙头）；</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- 但若加息落地后美元反弹，短期可能对A股外资流入形成扰动。</p>
+<h4 class="perspective-intl">国际视角</h4>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- 市场对12月加息定价已极为充分（98.9%），真正的交易机会在于"加息后的政策路径指引"——明年1月累计加息50bp的概率为65.9%，暗示美联储将放缓加息节奏；</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- 与日本央行可能12月加息形成对比，全球央行政策分化加剧，日元套利交易的逆转风险是潜在的黑天鹅；</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- 黄金触及3700美元，正是加息预期+避险需求的双重表达。</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- <strong>受益方向及个股</strong>:</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">1. <strong>黄金/贵金属</strong>: 加息+避险双驱 → 山东黄金(600547)、紫金矿业(601899)、赤峰黄金(600988)</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">2. <strong>外资偏好核心资产</strong>: 汇率压力减轻+外资回流 → 贵州茅台(600519)、宁德时代(300750)</p>
+<h4>韭研公社热议</h4><p style="font-size:14px;margin:2px 0 6px 16px;line-height:1.5">社区讨论"加息落地后美元怎么走"——主流观点认为加息已被充分定价，美元短期可能反弹但中期走弱趋势不变。分歧点：人民币汇率能否持续升值。</p>
+<h4>券商研报视角</h4><p style="font-size:14px;margin:2px 0 6px 16px;line-height:1.5">卖方普遍将美联储加息视为"预期内事件"，对A股的边际影响有限，重点关注加息后的政策指引。</p>
+<h4>持续性判断</h4><p style="font-size:14px;margin:2px 0 6px 16px;line-height:1.5"><strong>中期宏观背景</strong>，非短期交易主题。</p>
+</div>
+<div class="analysis-card">
+<div class="card-title">9. <span class="card-level">C级</span> 现货黄金触及3700美元，日内涨1.31%</div>
+<div class="card-meta"><span class="stars">★★★☆</span> <span>⏰ 2026年11月30日 2026年11月30日 07:25</span></div>
+<div class="logic">黄金突破3700美元是"美联储加息+地缘避险+央行购金"三重逻辑的集中表达。中东油轮触雷（霍尔木兹海峡第三艘）、俄乌冲突持续、伊朗里亚尔跌至历史低点——地缘风险溢价持续存在。传导链条：加息→实际利率下行→黄金持有成本降低→金价上行→黄金股业绩弹性释放。</div>
+<h4 class="perspective-domestic">国内视角</h4>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- <strong>黄金板块</strong>直接受益于金价上行，矿企利润弹性显著（金价每涨100元/克，矿企利润增厚约30%-40%）；</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- 黄金珠宝消费端受益于"买涨不买跌"的心理，销量有望提升；</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- 与国常会稳市政策形成"避险+风险偏好"的哑铃型配置逻辑。</p>
+<h4 class="perspective-intl">国际视角</h4>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- 黄金3700美元是全球流动性宽松+地缘风险的双重定价，与美联储加息预期形成"悖论式"共存——市场在定价"加息后更快降息"的预期；</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- 伊朗里亚尔跌至300万里亚尔兑1美元的历史低点，中东货币危机可能进一步推升避险需求；</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- 全球央行购金趋势（中国央行连续增持）为金价提供长期支撑。</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- <strong>受益方向及个股</strong>:</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">1. <strong>黄金矿企</strong>: 金价上行→利润弹性 → 山东黄金(600547)、赤峰黄金(600988)、湖南黄金(002155)</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">2. <strong>黄金珠宝</strong>: 消费+投资需求 → 老凤祥(600612)、周大生(002867)</p>
+<h4>韭研公社热议</h4><p style="font-size:14px;margin:2px 0 6px 16px;line-height:1.5">社区讨论"黄金还能追吗"——乐观者认为3700美元只是中继，4000美元可期；谨慎者关注美联储加息落地后的回调风险。分歧点：短期追高还是等回调。</p>
+<h4>券商研报视角</h4><p style="font-size:14px;margin:2px 0 6px 16px;line-height:1.5">卖方普遍看好黄金中长期趋势，但短期提示"加息落地后可能有获利回吐"。</p>
+<h4>持续性判断</h4><p style="font-size:14px;margin:2px 0 6px 16px;line-height:1.5"><strong>长期赛道</strong>，短期有事件驱动特征。</p>
+</div>
+<div class="analysis-card">
+<div class="card-title">10. <span class="card-level">C级</span> 十余家轮胎企业集体提价，涨幅2%-5%，涨价潮或跨年延续</div>
+<div class="card-meta"><span class="stars">★★★☆</span> <span>⏰ 2026年11月30日 2026年11月30日 08:10</span></div>
+<div class="logic">十余家轮胎企业同日涨价（12月1日生效），且三角轮胎罕见预告"不排除2027年1月继续涨价"，这是中游制造业盈利修复的强信号。传导链条：原材料成本下降+需求回暖→企业具备提价能力→毛利率修复→盈利上修。涨价潮从轮胎扩散至其他中游制造（化工、建材）的可能性值得关注。</div>
+<h4 class="perspective-domestic">国内视角</h4>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- <strong>轮胎板块</strong>直接受益于提价，毛利率修复弹性大（轮胎行业毛利率对提价2%-5%的敏感度极高）；</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- 涨价潮扩散逻辑：若轮胎提价成功，其他中游制造（如塑料、橡胶制品、汽车零部件）可能跟随，形成"涨价链"主题；</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- 与PPI回升预期形成呼应，中游制造盈利修复是2027年A股基本面的核心支撑之一。</p>
+<h4 class="perspective-intl">国际视角</h4>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- 轮胎涨价反映的是全球橡胶/炭黑等原材料价格的传导，以及海运费下降后的出口竞争力提升；</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- 中国轮胎企业全球份额持续提升（成本优势+海外建厂），提价能力增强意味着从"以价换量"向"量价齐升"转变；</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- 需关注美国对中国轮胎的贸易政策变化，这是出口链的主要风险变量。</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- <strong>受益方向及个股</strong>:</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">1. <strong>轮胎龙头</strong>: 提价+海外产能 → 赛轮轮胎(601058)、玲珑轮胎(601966)、森麒麟(002984)</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">2. <strong>橡胶/炭黑上游</strong>: 涨价链传导 → 黑猫股份(002068)、龙星化工(002442)</p>
+<h4>韭研公社热议</h4><p style="font-size:14px;margin:2px 0 6px 16px;line-height:1.5">社区讨论"轮胎涨价能否持续"——乐观者认为行业格局改善（落后产能出清）+海外需求旺盛，涨价可持续；谨慎者担心提价后销量下滑。分歧点：提价的真实执行力度。</p>
+<h4>券商研报视角</h4><p style="font-size:14px;margin:2px 0 6px 16px;line-height:1.5">中泰证券表示"行业盈利修复趋势明确"，建议关注轮胎龙头。卖方对轮胎板块的关注度从"周期"转向"成长"。</p>
+<h4>持续性判断</h4><p style="font-size:14px;margin:2px 0 6px 16px;line-height:1.5"><strong>中期主线</strong>（盈利修复周期），短期有事件催化。</p>
+</div>
+<div class="analysis-card">
+<div class="card-title">11. <span class="card-level">C级</span> 奕境汽车与宇树科技战略合作，涉终端场景融合、智慧工厂</div>
+<div class="card-meta"><span class="stars">★★★☆</span> <span>⏰ 2026年11月30日 2026年11月29日 22:14</span></div>
+<div class="logic">汽车+人形机器人的跨界合作是2026年产业趋势的缩影。宇树机器人进驻汽车门店（迎宾、导购、互动陪伴）+智慧工厂改造，意味着人形机器人从"实验室"走向"商业场景落地"。传导链条：场景落地→订单增长→产业链放量→估值重估。</div>
+<h4 class="perspective-domestic">国内视角</h4>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- <strong>人形机器人产业链</strong>（减速器、伺服电机、传感器）受益于商业化落地加速；</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- <strong>汽车经销商/新零售</strong>场景融合，为汽车销售模式创新提供想象空间；</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- 与特斯拉Optimus、Figure等全球人形机器人进展形成共振，A股机器人板块情绪有望提振。</p>
+<h4 class="perspective-intl">国际视角</h4>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- 特斯拉与SpaceX可能在年底前达成合并协议（新闻[47]），若成真，马斯克系企业的资源整合将进一步加速人形机器人和AI的融合发展；</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- 韩国总统李在明誓言"动用一切力量"发展AI，全球AI竞赛从"算力"延伸至"具身智能"；</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- 人形机器人是全球科技竞争的新前沿，中国企业的场景落地速度是核心优势。</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- <strong>受益方向及个股</strong>:</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">1. <strong>人形机器人核心零部件</strong>: 减速器+伺服+传感器 → 绿的谐波(688017)、汇川技术(300124)、柯力传感(603662)</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">2. <strong>机器人本体/集成</strong>: 场景落地 → 宇树科技（未上市）、埃斯顿(002747)</p>
+<h4>韭研公社热议</h4><p style="font-size:14px;margin:2px 0 6px 16px;line-height:1.5">社区讨论"人形机器人何时能真正放量"——乐观者认为2027年是商业化元年；谨慎者指出成本仍高，大规模普及需3-5年。分歧点：当前是"主题投资"还是"成长投资"。</p>
+<h4>券商研报视角</h4><p style="font-size:14px;margin:2px 0 6px 16px;line-height:1.5">卖方普遍将人形机器人定位为"0-1"的产业趋势，建议关注核心零部件环节。</p>
+<h4>持续性判断</h4><p style="font-size:14px;margin:2px 0 6px 16px;line-height:1.5"><strong>长期赛道</strong>，短期事件催化。</p>
+</div>
+<div class="analysis-card">
+<div class="card-title">12. <span class="card-level">C级</span> 中信证券：预计2027年国产芯片满足更多大模型训练推理需求</div>
+<div class="card-meta"><span class="stars">★★★☆</span> <span>⏰ 2026年11月30日 2026年11月30日 08:15</span></div>
+<div class="logic">中信证券作为头部卖方，明确给出"2027年国产芯片满足更多大模型需求"的时间表，这是对国产替代逻辑的强化背书。结合华为昇腾950今日全球商用、DeepSeek×昇腾适配提升，国产算力链的"业绩兑现期"正在临近。传导链条：技术突破→生态成熟→采购放量→业绩兑现。</div>
+<h4 class="perspective-domestic">国内视角</h4>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- <strong>国产AI芯片</strong>（昇腾产业链、寒武纪、海光信息）受益于大模型训练推理需求的国产化转移；</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- <strong>半导体设备/材料</strong>受益于国产芯片扩产带来的资本开支；</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- 与"十五五"规划中科技自立自强的政策方向高度一致，政策+产业双轮驱动。</p>
+<h4 class="perspective-intl">国际视角</h4>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- 国产芯片的崛起将改变全球AI芯片的竞争格局，英伟达在中国市场的份额可能进一步被压缩；</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- 需关注美国对华芯片出口政策的变化（黄仁勋听证会），这是国产替代节奏的关键外部变量；</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- 全球AI芯片从"英伟达单极"向"英伟达+华为双极"演变，对全球科技投资逻辑产生深远影响。</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- <strong>受益方向及个股</strong>:</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">1. <strong>国产AI芯片</strong>: 昇腾+寒武纪+海光 → 高新发展(000628)、寒武纪(688256)、海光信息(688041)</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">2. <strong>半导体设备</strong>: 扩产+国产替代 → 北方华创(002371)、中微公司(688012)</p>
+<h4>韭研公社热议</h4><p style="font-size:14px;margin:2px 0 6px 16px;line-height:1.5">社区对中信证券的研判反应积极，讨论焦点在于"2027年国产芯片的性能能否真正对标国际龙头"。分歧点：国产芯片的"可用"与"好用"之间的差距。</p>
+<h4>券商研报视角</h4><p style="font-size:14px;margin:2px 0 6px 16px;line-height:1.5">中信证券自身即为研报来源，其观点代表了主流卖方对国产替代的中期乐观判断。</p>
+<h4>持续性判断</h4><p style="font-size:14px;margin:2px 0 6px 16px;line-height:1.5"><strong>长期赛道</strong>，与昇腾商用形成共振。</p>
+</div>
+<div class="analysis-card">
+<div class="card-title">13. <span class="card-level">C级</span> 前日本央行高管：日本央行可能在12月加息，明年利率或至2%+</div>
+<div class="card-meta"><span class="stars">★★★</span> <span>⏰ 2026年11月30日 2026年11月30日 06:02</span></div>
+<div class="logic">日本央行加息预期是全球流动性的"隐形炸弹"。若日本央行12月加息、明年利率升至2%+，日元套利交易的逆转可能引发全球资金回流日本，对新兴市场（包括A股）形成资金面扰动。传导链条：日央行加息→日元升值→套利交易平仓→全球风险资产承压。</div>
+<h4 class="perspective-domestic">国内视角</h4>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- 短期对A股影响有限（国内政策面强势对冲），但需关注北向资金中的日元套利盘动向；</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- 若日元持续升值，中日出口竞争格局可能变化，中国出口链（汽车、电子）的相对竞争力提升；</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- 与美联储加息形成"全球央行紧缩共振"的尾部风险，但当前A股的核心矛盾在国内政策，外部扰动为次要因素。</p>
+<h4 class="perspective-intl">国际视角</h4>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- 日本央行加息+美联储加息=全球流动性"双紧缩"，这是2027年全球宏观的最大风险场景；</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- 日元套利交易规模估计超过1万亿美元，逆转可能引发全球债市/股市的连锁反应；</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- 黄金的强势部分反映了对这一风险的定价。</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- <strong>受益方向及个股</strong>:</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">1. <strong>避险资产</strong>: 全球紧缩风险 → 黄金ETF(518880)、山东黄金(600547)</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">2. <strong>出口竞争力提升</strong>: 日元升值→中国出口相对受益 → 比亚迪(002594)、海尔智家(600690)</p>
+<h4>韭研公社热议</h4><p style="font-size:14px;margin:2px 0 6px 16px;line-height:1.5">社区对日本加息关注度一般，主流观点认为"国内政策面强势，外部扰动有限"。分歧点：日元套利逆转的冲击是否被低估。</p>
+<h4>券商研报视角</h4><p style="font-size:14px;margin:2px 0 6px 16px;line-height:1.5">卖方普遍将日本加息视为"尾部风险"，短期不构成A股的主要矛盾。</p>
+<h4>持续性判断</h4><p style="font-size:14px;margin:2px 0 6px 16px;line-height:1.5"><strong>中期宏观背景</strong>，需持续跟踪但短期影响有限。</p>
+</div>
+<div class="analysis-card">
+<div class="card-title">14. <span class="card-level">C级</span> 新型浮动费率基金达200只，首批业绩首尾差超100个百分点</div>
+<div class="card-meta"><span class="stars">★★★</span> <span>⏰ 2026年11月30日 2026年11月30日 07:31</span></div>
+<div class="logic">浮动费率基金从首批26只扩容至200只、规模从259亿增至1285亿，是公募基金行业生态变革的缩影。业绩首尾差超100个百分点，意味着"选基"的重要性远超"选市"，资金向头部管理人集中的趋势加速。传导链条：费率改革→管理人分化→头部集中→市场风格更趋机构化。</div>
+<h4 class="perspective-domestic">国内视角</h4>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- 头部基金公司的规模优势进一步强化，中小基金公司面临生存压力；</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- 浮动费率机制将管理人利益与投资者利益更深度绑定，长期有利于提升A股机构化程度；</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- 对市场风格的影响：机构化程度提升→基本面投资权重上升→题材炒作空间压缩（但短期政策催化下题材仍活跃）。</p>
+<h4 class="perspective-intl">国际视角</h4>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- 中国公募基金费率改革是全球资管行业"降费让利"趋势的一部分，有助于提升A股对全球长期资金的吸引力；</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- 与国常会"壮大中长期投资力量"的政策方向一致，公募基金是中长期资金入市的重要载体。</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- <strong>受益方向及个股</strong>:</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">1. <strong>头部基金公司/券商资管</strong>: 规模集中 → 东方财富(300059)、广发证券(000776)</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">2. <strong>金融IT/基金服务</strong>: 系统改造+运营服务 → 恒生电子(600570)</p>
+<h4>韭研公社热议</h4><p style="font-size:14px;margin:2px 0 6px 16px;line-height:1.5">社区讨论"浮动费率基金是否值得买"——主流观点认为头部管理人的浮动费率产品更具性价比。分歧点：费率改革能否真正提升长期收益。</p>
+<h4>券商研报视角</h4><p style="font-size:14px;margin:2px 0 6px 16px;line-height:1.5">卖方关注费率改革对基金公司盈利模式的影响，认为头部公司受益于"以量补价"。</p>
+<h4>持续性判断</h4><p style="font-size:14px;margin:2px 0 6px 16px;line-height:1.5"><strong>长期趋势</strong>，短期对市场直接影响有限。</p>
+</div>
+<div class="analysis-card">
+<div class="card-title">15. <span class="card-level">C级</span> 今日12家公司解禁77.97亿元，京仪装备、甘李药业居前</div>
+<div class="card-meta"><span class="stars">★★☆</span> <span>⏰ 2026年11月30日 2026年11月30日 07:35</span></div>
+<div class="logic">单日解禁市值77.97亿元，规模中等。京仪装备（半导体设备）、甘李药业（胰岛素）解禁量居前，需关注相关个股的短期抛压。但在当前市场情绪强势（创业板+11.61%）的背景下，解禁冲击可能被大幅消化。传导链条：解禁→潜在减持→个股短期承压→但市场情绪强势下冲击有限。</div>
+<h4 class="perspective-domestic">国内视角</h4>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- <strong>京仪装备</strong>：半导体设备赛道，解禁4725万股，需关注股东减持意愿。但半导体板块当前景气度高，减持可能被承接；</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- <strong>甘李药业</strong>：胰岛素集采压力下基本面一般，解禁2850万股可能带来短期压力；</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- 整体来看，77.97亿的解禁规模在當前日均成交额（预计万亿级别）面前占比极小，系统性冲击有限。</p>
+<h4 class="perspective-intl">国际视角</h4>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- 解禁是A股特有的市场微观结构事件，外资对此关注度较低；</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- 但在MSCI半年度审议结果即将公布的背景下（新闻[3]），需关注解禁个股是否涉及指数调整，可能放大波动。</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- <strong>受益方向及个股</strong>:</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">1. <strong>解禁冲击有限的高景气赛道</strong>: 半导体设备 → 京仪装备(688652)（短期谨慎，中期看基本面）</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">2. <strong>对冲方向</strong>: 市场情绪强势下的普涨 → 宽基ETF(510300)</p>
+<h4>韭研公社热议</h4><p style="font-size:14px;margin:2px 0 6px 16px;line-height:1.5">社区对解禁关注度一般，主流观点认为"当前市场情绪下解禁冲击有限"。分歧点：甘李药业的基本面能否支撑当前估值。</p>
+<h4>券商研报视角</h4><p style="font-size:14px;margin:2px 0 6px 16px;line-height:1.5">卖方通常建议"解禁前回避，解禁后视基本面决定"。</p>
+<h4>持续性判断</h4><p style="font-size:14px;margin:2px 0 6px 16px;line-height:1.5"><strong>一日游</strong>（短期事件），不构成中期主线。</p>
+</div>
+<h2 class="section-title">三、全量电报排序（参考等级+分享+评论综合指标）</h2>
+
+<table class="rank-table">
+<thead><tr>
+<th class="">排序</th>
+<th class="">时间</th>
+<th class="">等级</th>
+<th class="">标题概述</th>
+<th class="">分享/评论</th>
+<th class="">综合热度</th>
+</tr></thead>
+<tbody>
+<tr>
+<td class=""><span class="rank-num">1</span></td>
+<td class="">21:36</td>
+<td class=""><span class="tag tag-b">B</span></td>
+<td class="title-col">下周资本市场大事提醒（两融新规/黄仁勋听证会/财报）</td>
+<td class="">2552/6</td>
+<td class="impact-col">★★★★★</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">2</span></td>
+<td class="">08:03</td>
+<td class=""><span class="tag tag-b">B</span></td>
+<td class="title-col">早间新闻精选（国常会稳市/两融新规）</td>
+<td class="">1208/8</td>
+<td class="impact-col">★★★★★</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">3</span></td>
+<td class="">08:18</td>
+<td class=""><span class="tag tag-b">B</span></td>
+<td class="title-col">投资日历（昇腾950全球商用/MSCI审议）</td>
+<td class="">357/2</td>
+<td class="impact-col">★★★★</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">4</span></td>
+<td class="">08:11</td>
+<td class=""><span class="tag tag-b">B</span></td>
+<td class="title-col">韩国KOSPI涨3%，SK海力士涨近7%</td>
+<td class="">126/6</td>
+<td class="impact-col">★★★★</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">5</span></td>
+<td class="">06:13</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="title-col">美联储12月加息25bp概率98.9%</td>
+<td class="">348/28</td>
+<td class="impact-col">★★★★</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">6</span></td>
+<td class="">21:11</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="title-col">东方财富陈果：市场最悲观阶段已过去</td>
+<td class="">213/6</td>
+<td class="impact-col">★★★☆</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">7</span></td>
+<td class="">08:36</td>
+<td class=""><span class="tag tag-b">B</span></td>
+<td class="title-col">新华时评：稳市场才能更好稳预期强信心</td>
+<td class="">127/0</td>
+<td class="impact-col">★★★☆</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">8</span></td>
+<td class="">06:23</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="title-col">胡塞武装对停火倡议作出"积极回应"</td>
+<td class="">162/8</td>
+<td class="impact-col">★★★</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">9</span></td>
+<td class="">00:15</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="title-col">玉米价格承压，美国农民推动E15汽油</td>
+<td class="">124/4</td>
+<td class="impact-col">★★★</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">10</span></td>
+<td class="">22:19</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="title-col">CoreWeave和Nebius面临被剔除纳指100风险</td>
+<td class="">152/2</td>
+<td class="impact-col">★★★</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">11</span></td>
+<td class="">05:35</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="title-col">特朗普：黄仁勋将推出新芯片</td>
+<td class="">118/4</td>
+<td class="impact-col">★★★</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">12</span></td>
+<td class="">07:44</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="title-col">韩国总统李在明誓言"动用一切力量"发展AI</td>
+<td class="">112/3</td>
+<td class="impact-col">★★★</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">13</span></td>
+<td class="">23:50</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="title-col">神舟二十三号载人飞船顺利撤离空间站</td>
+<td class="">114/2</td>
+<td class="impact-col">★★★</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">14</span></td>
+<td class="">06:24</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="title-col">机构看好A股修复行情延续</td>
+<td class="">81/4</td>
+<td class="impact-col">★★★</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">15</span></td>
+<td class="">07:02</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="title-col">用植物生产抗癌药有新方式</td>
+<td class="">67/4</td>
+<td class="impact-col">★★☆</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">16</span></td>
+<td class="">07:25</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="title-col">现货黄金触及3700美元</td>
+<td class="">52/5</td>
+<td class="impact-col">★★☆</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">17</span></td>
+<td class="">07:35</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="title-col">今日12家公司解禁77.97亿元</td>
+<td class="">35/0</td>
+<td class="impact-col">★★</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">18</span></td>
+<td class="">06:53</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="title-col">持续完善稳市机制，A股韧性有望增强</td>
+<td class="">62/3</td>
+<td class="impact-col">★★☆</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">19</span></td>
+<td class="">05:46</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="title-col">神舟二十三号返回任务圆满成功</td>
+<td class="">74/2</td>
+<td class="impact-col">★★</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">20</span></td>
+<td class="">07:01</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="title-col">活细胞DNA存储技术实现信息加密</td>
+<td class="">52/4</td>
+<td class="impact-col">★★</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">21</span></td>
+<td class="">05:22</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="title-col">神舟二十三号返回舱着陆</td>
+<td class="">86/1</td>
+<td class="impact-col">★★</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">22</span></td>
+<td class="">07:31</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="title-col">新型浮动费率基金达200只</td>
+<td class="">41/5</td>
+<td class="impact-col">★★</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">23</span></td>
+<td class="">22:14</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="title-col">奕境汽车与宇树科技战略合作</td>
+<td class="">112/0</td>
+<td class="impact-col">★★☆</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">24</span></td>
+<td class="">07:07</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="title-col">酷芯微电子香港IPO拟筹资4.5亿港元</td>
+<td class="">38/5</td>
+<td class="impact-col">★★</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">25</span></td>
+<td class="">01:00</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="title-col">SpaceX回应"伊朗部队使用星链"报道</td>
+<td class="">57/2</td>
+<td class="impact-col">★★</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">26</span></td>
+<td class="">06:26</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="title-col">黄仁勋预计不出席GTC公开活动</td>
+<td class="">57/2</td>
+<td class="impact-col">★★</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">27</span></td>
+<td class="">06:18</td>
+<td class=""><span class="tag tag-b">B</span></td>
+<td class="title-col">融资保证金比例降至80%今起施行</td>
+<td class="">113/0</td>
+<td class="impact-col">★★★</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">28</span></td>
+<td class="">01:52</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="title-col">西班牙大选投票率67.7%</td>
+<td class="">55/2</td>
+<td class="impact-col">★★</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">29</span></td>
+<td class="">00:31</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="title-col">三艘油轮在沙特波斯湾出口设施装载原油</td>
+<td class="">69/1</td>
+<td class="impact-col">★★</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">30</span></td>
+<td class="">23:24</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="title-col">刚果（金）埃博拉疫情死亡超6000例</td>
+<td class="">95/0</td>
+<td class="impact-col">★★</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">31</span></td>
+<td class="">08:10</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="title-col">十余家轮胎企业集体提价</td>
+<td class="">43/3</td>
+<td class="impact-col">★★☆</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">32</span></td>
+<td class="">21:13</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="title-col">伊朗里亚尔跌至历史低点</td>
+<td class="">83/0</td>
+<td class="impact-col">★★</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">33</span></td>
+<td class="">23:44</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="title-col">欧佩克+：产量决定将于2027年6月或更早做出</td>
+<td class="">83/0</td>
+<td class="impact-col">★★</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">34</span></td>
+<td class="">23:09</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="title-col">日媒民调：高市内阁不支持率创新高</td>
+<td class="">80/0</td>
+<td class="impact-col">★★</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">35</span></td>
+<td class="">21:29</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="title-col">OPEC+工作组停止月度产量会议</td>
+<td class="">80/0</td>
+<td class="impact-col">★★</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">36</span></td>
+<td class="">21:05</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="title-col">刘国中在山东调研冬季农业生产</td>
+<td class="">80/0</td>
+<td class="impact-col">★★</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">37</span></td>
+<td class="">22:42</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="title-col">巴基斯坦矿工车辆遇袭致11人死亡</td>
+<td class="">75/0</td>
+<td class="impact-col">★★</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">38</span></td>
+<td class="">06:50</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="title-col">公募REITs近一年分红近130亿元</td>
+<td class="">41/2</td>
+<td class="impact-col">★★</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">39</span></td>
+<td class="">03:15</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="title-col">欧佩克+主要产油国呼吁确保能源供应安全</td>
+<td class="">80/0</td>
+<td class="impact-col">★★</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">40</span></td>
+<td class="">22:23</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="title-col">欧佩克+声明未提及产量配额变动</td>
+<td class="">72/0</td>
+<td class="impact-col">★★</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">41</span></td>
+<td class="">06:00</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="title-col">周一重点关注财经事件和经济数据</td>
+<td class="">80/0</td>
+<td class="impact-col">★★</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">42</span></td>
+<td class="">03:24</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="title-col">飞往以色列客机因机组人员国籍被迫返航</td>
+<td class="">79/0</td>
+<td class="impact-col">★★</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">43</span></td>
+<td class="">22:13</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="title-col">俄军袭击乌克兰哈尔科夫烟草工厂</td>
+<td class="">69/0</td>
+<td class="impact-col">★★</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">44</span></td>
+<td class="">06:13</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="title-col">百度集团考虑宣派首次现金股息</td>
+<td class="">48/1</td>
+<td class="impact-col">★★</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">45</span></td>
+<td class="">07:03</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="title-col">中国资产价值重估逻辑渐清晰</td>
+<td class="">55/5</td>
+<td class="impact-col">★★</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">46</span></td>
+<td class="">06:02</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="title-col">前日本央行高管：日央行可能12月加息</td>
+<td class="">70/0</td>
+<td class="impact-col">★★</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">47</span></td>
+<td class="">05:41</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="title-col">SpaceX和特斯拉可能在年底前合并</td>
+<td class="">71/0</td>
+<td class="impact-col">★★</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">48</span></td>
+<td class="">02:04</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="title-col">厄瓜多尔提前举行地方选举</td>
+<td class="">44/1</td>
+<td class="impact-col">★★</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">49</span></td>
+<td class="">22:01</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="title-col">巴基斯坦矿工遇袭致11人死亡（重复）</td>
+<td class="">58/0</td>
+<td class="impact-col">★★</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">50</span></td>
+<td class="">08:00</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="title-col">韩国KOSPI开盘涨1.98%，日经高开0.99%</td>
+<td class="">61/0</td>
+<td class="impact-col">★★</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">51</span></td>
+<td class="">03:04</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="title-col">苏丹西部遭无人机袭击致14人死亡</td>
+<td class="">60/0</td>
+<td class="impact-col">★★</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">52</span></td>
+<td class="">03:03</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="title-col">胡塞武装称袭击沙特吉达港</td>
+<td class="">39/1</td>
+<td class="impact-col">★★</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">53</span></td>
+<td class="">06:11</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="title-col">以色列允许国际稳定部队首批人员进入加沙</td>
+<td class="">59/0</td>
+<td class="impact-col">★★</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">54</span></td>
+<td class="">03:43</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="title-col">利库德集团否认内塔尼亚胡提议轮流执政</td>
+<td class="">58/0</td>
+<td class="impact-col">★★</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">55</span></td>
+<td class="">05:16</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="title-col">西班牙人民党宣布赢得议会选举</td>
+<td class="">58/0</td>
+<td class="impact-col">★★</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">56</span></td>
+<td class="">04:46</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="title-col">伊朗称又一艘油轮在霍尔木兹海峡触雷</td>
+<td class="">58/0</td>
+<td class="impact-col">★★</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">57</span></td>
+<td class="">04:55</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="title-col">西班牙大选初步结果：人民党成第一大党</td>
+<td class="">56/0</td>
+<td class="impact-col">★★</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">58</span></td>
+<td class="">03:58</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="title-col">以色列将允许首批外国维和部队进驻加沙</td>
+<td class="">54/0</td>
+<td class="impact-col">★★</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">59</span></td>
+<td class="">04:57</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="title-col">神舟二十三号飞船推进舱与返回舱分离</td>
+<td class="">53/0</td>
+<td class="impact-col">★★</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">60</span></td>
+<td class="">02:43</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="title-col">阿尔及利亚：欧佩克+决定维持产量目标不变</td>
+<td class="">49/0</td>
+<td class="impact-col">★★</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">61</span></td>
+<td class="">07:41</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="title-col">纳指期货涨幅扩大至0.6%</td>
+<td class="">28/1</td>
+<td class="impact-col">★☆</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">62</span></td>
+<td class="">06:51</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="title-col">西班牙首相桑切斯承认选举落败</td>
+<td class="">45/0</td>
+<td class="impact-col">★☆</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">63</span></td>
+<td class="">01:22</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="title-col">缅甸客车侧翻致22死14伤</td>
+<td class="">43/0</td>
+<td class="impact-col">★☆</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">64</span></td>
+<td class="">23:44</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="title-col">俄副总理：欧佩克+讨论产能问题</td>
+<td class="">37/0</td>
+<td class="impact-col">★☆</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">65</span></td>
+<td class="">03:49</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="title-col">佩斯科夫：俄对乌克兰问题谈判持开放态度</td>
+<td class="">38/0</td>
+<td class="impact-col">★☆</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">66</span></td>
+<td class="">08:15</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="title-col">中信证券：2027年国产芯片满足更多大模型需求</td>
+<td class="">37/0</td>
+<td class="impact-col">★☆</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">67</span></td>
+<td class="">08:30</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="title-col">中信建投：市场有望从存量博弈转向增量修复</td>
+<td class="">34/0</td>
+<td class="impact-col">★☆</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">68</span></td>
+<td class="">08:18</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="title-col">欧洲斯托克50指数期货涨0.6%</td>
+<td class="">15/2</td>
+<td class="impact-col">★☆</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">69</span></td>
+<td class="">07:51</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="title-col">日本10月零售销售同比增长3.6%</td>
+<td class="">28/0</td>
+<td class="impact-col">★☆</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">70</span></td>
+<td class="">07:00</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="title-col">美股股指期货高开，纳指期货涨0.5%</td>
+<td class="">26/0</td>
+<td class="impact-col">★☆</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">71</span></td>
+<td class="">08:10</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="title-col">华泰证券：市场情绪修复，反弹可期</td>
+<td class="">24/0</td>
+<td class="impact-col">★☆</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">72</span></td>
+<td class="">04:32</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="title-col">神舟二十三号轨道舱与返回舱分离</td>
+<td class="">22/0</td>
+<td class="impact-col">★☆</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">73</span></td>
+<td class="">08:14</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="title-col">铠侠股价上涨7%</td>
+<td class="">19/0</td>
+<td class="impact-col">★☆</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">74</span></td>
+<td class="">08:18</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="title-col">韩国金融服务委员会讨论扩大股票稳定基金</td>
+<td class="">12/1</td>
+<td class="impact-col">★☆</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">75</span></td>
+<td class="">08:29</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="title-col">全国大部天气晴朗干燥</td>
+<td class="">19/0</td>
+<td class="impact-col">★☆</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">76</span></td>
+<td class="">08:17</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="title-col">MSCI亚太指数上涨1%</td>
+<td class="">17/0</td>
+<td class="impact-col">★☆</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">77</span></td>
+<td class="">07:50</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="title-col">日经225指数期货早盘涨1.1%</td>
+<td class="">14/0</td>
+<td class="impact-col">★☆</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">78</span></td>
+<td class="">07:45</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="title-col">澳大利亚ASX 200指数涨1%</td>
+<td class="">7/0</td>
+<td class="impact-col">★☆</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">79</span></td>
+<td class="">08:28</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="title-col">黄海部分海域军事演习</td>
+<td class="">12/0</td>
+<td class="impact-col">★☆</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">80</span></td>
+<td class="">08:35</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="title-col">特高压交流线路工程开工，招标金额超去年全年</td>
+<td class="">0/0</td>
+<td class="impact-col">★</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">81</span></td>
+<td class="">08:18</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="title-col">DeepSeek×昇腾950适配提升，国产算力加速</td>
+<td class="">0/0</td>
+<td class="impact-col">★</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">82</span></td>
+<td class="">07:41</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="title-col">PCB+数据中心，HDI印制板扩产</td>
+<td class="">0/0</td>
+<td class="impact-col">★</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">83</span></td>
+<td class="">07:04</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="title-col">上海将物理AI纳入省级产业政策</td>
+<td class="">0/0</td>
+<td class="impact-col">★</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">84</span></td>
+<td class="">22:10</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="title-col">光刻机+先进封装+举牌+HBM+存储芯片</td>
+<td class="">0/0</td>
+<td class="impact-col">★</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">85</span></td>
+<td class="">21:45</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="title-col">超跌反弹买什么；3D打印材料涨价</td>
+<td class="">0/0</td>
+<td class="impact-col">★</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">86</span></td>
+<td class="">21:27</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="title-col">麦角硫因获准进入国产普通食品</td>
+<td class="">0/0</td>
+<td class="impact-col">★</td>
+</tr>
+</tbody></table>
+
+
+<h2 class="section-title">三、今日策略总结</h2>
+
+<p style="margin:4px 0;font-size:13px"><strong>风格判断</strong>：政策底确认+两融杠杆释放+全球半导体共振，<strong>科技成长（半导体/算力/机器人）&gt; 券商 &gt; 黄金 &gt; 中游制造涨价链</strong>。创业板+11.61%的极端弹性暗示融资盘集中回补成长股，短期风格偏向高弹性。</p>
+
+<p style="margin:4px 0;font-size:13px"><strong>节奏判断</strong>：今日为两融新规落地首日，情绪面集中释放，需关注午后两融余额数据的实时验证。若两融余额单日增长超预期（如+200亿以上），反弹持续性可看高一线；若低于预期，则需警惕"利好兑现"后的回落。</p>
+
+<p style="margin:4px 0;font-size:13px"><strong>风险提示</strong>：①黄仁勋12月3日听证会可能引发AI芯片政策变数；②日本央行12月加息预期升温，日元套利逆转的尾部风险；③今日解禁个股（京仪装备、甘李药业）的短期抛压；④两融杠杆双刃剑——若市场回调，杠杆平仓的负反馈可能放大波动。</p>
+
+<p style="margin:4px 0;font-size:13px"><strong>配置建议</strong>：</p>
+<li style="font-size:13px;margin:2px 0"><strong>进攻端</strong>（60%）：半导体（存储/设备）、AI算力（光模块/昇腾链）、券商；</li>
+<li style="font-size:13px;margin:2px 0"><strong>防御端</strong>（30%）：黄金、高分红蓝筹（汇金偏好）；</li>
+<li style="font-size:13px;margin:2px 0"><strong>主题端</strong>（10%）：人形机器人、轮胎涨价链。</li>
+
+<hr style="border:none;border-top:1px solid #ddd;margin:24px 0">
+
+<p style="margin:4px 0;font-size:13px">*本报告基于2026年11月30日08:45前86条财联社电报生成，不构成投资建议。市场有风险，投资需谨慎。*</p>
+
+<h2 class="section-title">三、全量电报列表（精简）</h2>
+<table class="telegram-table">
+<thead><tr>
+<th class="">序号</th>
+<th class="">时间</th>
+<th class="">Lv</th>
+<th class="">分享</th>
+<th class="">评论</th>
+<th class="">内容摘要40字</th>
+</tr></thead>
+<tbody>
+<tr>
+<td class=""><span class="rank-num">1</span></td>
+<td class="">21:36</td>
+<td class=""><span class="tag tag-b">B</span></td>
+<td class="">2552</td>
+<td class="">6</td>
+<td class="content-col">【下周资本市场大事提醒：两融新规落地在即；黄仁勋将出席参议院听证会；迈威尔科技、</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">2</span></td>
+<td class="">08:03</td>
+<td class=""><span class="tag tag-b">B</span></td>
+<td class="">1208</td>
+<td class="">8</td>
+<td class="content-col">【财联社11月30日早间新闻精选】  1、国务院总理李强11月27日主持召开国务</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">3</span></td>
+<td class="">08:18</td>
+<td class=""><span class="tag tag-b">B</span></td>
+<td class="">357</td>
+<td class="">2</td>
+<td class="content-col">【投资日历：周一资本市场大事提醒】 ①今日暂无新股申购。 ②粤港澳大湾区国际人工</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">4</span></td>
+<td class="">08:11</td>
+<td class=""><span class="tag tag-b">B</span></td>
+<td class="">126</td>
+<td class="">6</td>
+<td class="content-col">【韩国KOSPI指数涨幅扩大至3%】财联社11月30日电，韩国KOSPI指数涨幅</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">5</span></td>
+<td class="">08:36</td>
+<td class=""><span class="tag tag-b">B</span></td>
+<td class="">127</td>
+<td class="">0</td>
+<td class="content-col">【新华时评｜稳市场才能更好稳预期强信心】财联社11月30日电，新华社发布时评文章</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">6</span></td>
+<td class="">06:13</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">348</td>
+<td class="">28</td>
+<td class="content-col">【美联储12月加息25个基点的概率为98.9%】财联社11月30日电，据CME“</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">7</span></td>
+<td class="">21:11</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">213</td>
+<td class="">6</td>
+<td class="content-col">【东方财富策略陈果团队：上周五市场已开启反弹行情 市场最悲观的阶段或已过去】财联</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">8</span></td>
+<td class="">06:23</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">162</td>
+<td class="">8</td>
+<td class="content-col">【也门胡塞武装称对停火倡议作出“积极回应”】财联社11月30日电，也门胡塞武装“</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">9</span></td>
+<td class="">22:19</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">152</td>
+<td class="">2</td>
+<td class="content-col">【英伟达支持的CoreWeave和Nebius面临被剔除纳斯达克100指数风险】</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">10</span></td>
+<td class="">00:15</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">124</td>
+<td class="">4</td>
+<td class="content-col">【玉米价格持续承压 美国农民推动E15汽油全年销售】财联社11月30日电，美国玉</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">11</span></td>
+<td class="">05:35</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">118</td>
+<td class="">4</td>
+<td class="content-col">【特朗普：英伟达CEO黄仁勋将推出新芯片】财联社11月30日电，美国总统特朗普称</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">12</span></td>
+<td class="">23:50</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">114</td>
+<td class="">2</td>
+<td class="content-col">【神舟二十三号载人飞船顺利撤离空间站组合体】财联社11月29日电，据中国载人航天</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">13</span></td>
+<td class="">07:44</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">112</td>
+<td class="">3</td>
+<td class="content-col">【韩国总统李在明誓言“动用一切力量”发展AI】财联社11月30日电，综合韩联社等</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">14</span></td>
+<td class="">06:18</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">113</td>
+<td class="">0</td>
+<td class="content-col">【融资保证金比例降至80%今起施行 新老合约同步适用】财联社11月30日电，经中</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">15</span></td>
+<td class="">22:14</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">112</td>
+<td class="">0</td>
+<td class="content-col">【独家 奕境汽车将与宇树科技达成战略合作 涉终端场景融合、产品研发共创、智慧工厂</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">16</span></td>
+<td class="">23:24</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">95</td>
+<td class="">0</td>
+<td class="content-col">【刚果（金）本轮埃博拉疫情死亡病例超6000例】财联社11月29日电，刚果（金）</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">17</span></td>
+<td class="">05:22</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">86</td>
+<td class="">1</td>
+<td class="content-col">【神舟二十三号载人飞船返回舱着陆】财联社11月30日电，今天，航天员张志远、黎家</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">18</span></td>
+<td class="">06:24</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">81</td>
+<td class="">4</td>
+<td class="content-col">【稳市政策增强信心 机构看好A股修复行情延续】财联社11月30日电，过去一周，A</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">19</span></td>
+<td class="">21:13</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">83</td>
+<td class="">0</td>
+<td class="content-col">财联社11月29日电，据伊朗货币追踪平台Bonbast数据，伊朗里亚尔兑美元汇率</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">20</span></td>
+<td class="">23:44</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">83</td>
+<td class="">0</td>
+<td class="content-col">【欧佩克+：关于所需石油产量水平的决定将于2027年6月或更早做出】财联社11月</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">21</span></td>
+<td class="">23:09</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">80</td>
+<td class="">0</td>
+<td class="content-col">【日媒民调：高市内阁不支持率创新高】财联社11月29日电，日本《每日新闻》11月</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">22</span></td>
+<td class="">21:29</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">80</td>
+<td class="">0</td>
+<td class="content-col">财联社11月29日电，据代表透露，OPEC+旗下一个工作组将停止每月举行有关产量</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">23</span></td>
+<td class="">21:05</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">80</td>
+<td class="">0</td>
+<td class="content-col">【刘国中在山东调研时强调 扎实做好冬季农业生产工作】财联社11月29日电，中共中</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">24</span></td>
+<td class="">03:15</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">80</td>
+<td class="">0</td>
+<td class="content-col">【“欧佩克+”主要产油国呼吁确保能源供应安全】财联社11月30日电，石油输出国组</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">25</span></td>
+<td class="">06:00</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">80</td>
+<td class="">0</td>
+<td class="content-col">【周一（11月30日）重点关注财经事件和经济数据】 ①09:05 日本央行行长植</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">26</span></td>
+<td class="">03:24</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">79</td>
+<td class="">0</td>
+<td class="content-col">【因机上有未建交国家机组人员 一架飞往以色列的客机被迫返航】财联社11月30日电</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">27</span></td>
+<td class="">05:46</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">74</td>
+<td class="">2</td>
+<td class="content-col">【神舟二十三号返回任务取得圆满成功】财联社11月30日电，航天员张志远、黎家盈、</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">28</span></td>
+<td class="">22:42</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">75</td>
+<td class="">0</td>
+<td class="content-col">【巴基斯坦西南部矿工车辆遇袭 致11人死亡】财联社11月29日电，巴基斯坦警方当</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">29</span></td>
+<td class="">22:23</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">72</td>
+<td class="">0</td>
+<td class="content-col">财联社11月29日电，欧佩克+七个成员国在会议结束后发布声明，声明中未提及任何石</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">30</span></td>
+<td class="">07:02</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">67</td>
+<td class="">4</td>
+<td class="content-col">【用植物生产抗癌药有新方式】财联社11月30日电，紫杉醇是全球最重要的化疗药物之</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">31</span></td>
+<td class="">05:41</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">71</td>
+<td class="">0</td>
+<td class="content-col">财联社11月30日电，据报道，SPACEX和特斯拉可能在年底前达成合并协议。</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">32</span></td>
+<td class="">00:31</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">69</td>
+<td class="">1</td>
+<td class="content-col">财联社11月30日电，据报道，三艘油轮出现在沙特位于波斯湾的主要出口设施处装载原</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">33</span></td>
+<td class="">06:02</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">70</td>
+<td class="">0</td>
+<td class="content-col">【前日本央行高管前田荣治：若无股市的严重回调 日本央行可能在12月加息】财联社1</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">34</span></td>
+<td class="">22:13</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">69</td>
+<td class="">0</td>
+<td class="content-col">财联社11月29日电，俄罗斯方面表示，俄军袭击了位于乌克兰哈尔科夫州的菲利普莫里</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">35</span></td>
+<td class="">06:53</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">62</td>
+<td class="">3</td>
+<td class="content-col">【持续完善稳市机制 A股韧性有望进一步增强】财联社11月30日电，11月27日召</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">36</span></td>
+<td class="">08:00</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">61</td>
+<td class="">0</td>
+<td class="content-col">财联社11月30日电，韩国KOSPI指数开盘上涨1.98%报5012.87点；日</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">37</span></td>
+<td class="">07:03</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">55</td>
+<td class="">5</td>
+<td class="content-col">【估值调整叠加基本面支撑 中国资产价值重估逻辑渐清晰】财联社11月30日电，11</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">38</span></td>
+<td class="">03:04</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">60</td>
+<td class="">0</td>
+<td class="content-col">【苏丹西部遭无人机袭击 致14人死亡】财联社11月30日电，苏丹民间机构“科尔多</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">39</span></td>
+<td class="">01:00</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">57</td>
+<td class="">2</td>
+<td class="content-col">财联社11月30日电，SpaceX回应《华盛顿邮报》关于“伊朗部队使用星链”的报</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">40</span></td>
+<td class="">06:26</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">57</td>
+<td class="">2</td>
+<td class="content-col">财联社11月30日电，据报道，英伟达CEO黄仁勋预计不会出席即将在美国华盛顿特区</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">41</span></td>
+<td class="">06:11</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">59</td>
+<td class="">0</td>
+<td class="content-col">【以色列安全内阁允许国际稳定部队首批试点人员进入加沙】财联社11月30日电，以色</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">42</span></td>
+<td class="">22:01</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">58</td>
+<td class="">0</td>
+<td class="content-col">财联社11月29日电，巴基斯坦警方29日说，两辆载有煤矿工人的车辆当天在该国西南</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">43</span></td>
+<td class="">03:43</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">58</td>
+<td class="">0</td>
+<td class="content-col">【利库德集团否认内塔尼亚胡向埃森科特提议轮流执政】财联社11月30日电，以色列看</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">44</span></td>
+<td class="">05:16</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">58</td>
+<td class="">0</td>
+<td class="content-col">【西班牙人民党宣布赢得议会选举】财联社11月30日电，西班牙人民党当地时间11月</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">45</span></td>
+<td class="">04:46</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">58</td>
+<td class="">0</td>
+<td class="content-col">【伊朗称又有一艘油轮在霍尔木兹海峡触雷起火】财联社11月30日电，伊朗伊斯兰革命</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">46</span></td>
+<td class="">07:25</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">52</td>
+<td class="">5</td>
+<td class="content-col">财联社11月30日电，现货黄金向上触及3700美元，日内上涨1.31%。</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">47</span></td>
+<td class="">01:52</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">55</td>
+<td class="">2</td>
+<td class="content-col">财联社11月30日电，西班牙内政部初步数据显示，截至下午6点，西班牙大选投票率为</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">48</span></td>
+<td class="">07:01</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">52</td>
+<td class="">4</td>
+<td class="content-col">【活细胞DNA存储技术实现信息加密】财联社11月30日电，美国得克萨斯大学达拉斯</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">49</span></td>
+<td class="">04:55</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">56</td>
+<td class="">0</td>
+<td class="content-col">【西班牙大选初步结果显示人民党成为议会第一大党】财联社11月30日电，西班牙内政</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">50</span></td>
+<td class="">03:58</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">54</td>
+<td class="">0</td>
+<td class="content-col">财联社11月30日电，据报道，以色列将允许首批外国维和部队进驻加沙。</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">51</span></td>
+<td class="">04:57</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">53</td>
+<td class="">0</td>
+<td class="content-col">【神舟二十三号飞船推进舱与返回舱分离】财联社11月30日电，今天，航天员张志远、</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">52</span></td>
+<td class="">06:13</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">48</td>
+<td class="">1</td>
+<td class="content-col">【百度集团：考虑宣派公司首次现金股息】财联社11月30日电，百度集团在港交所公告</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">53</span></td>
+<td class="">02:43</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">49</td>
+<td class="">0</td>
+<td class="content-col">财联社11月30日电，阿尔及利亚能源部发表声明称，欧佩克+在周日的会议上决定维持</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">54</span></td>
+<td class="">07:31</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">41</td>
+<td class="">5</td>
+<td class="content-col">【新型浮动费率基金达200只 首批产品业绩首尾相差超100个百分点】财联社11月</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">55</span></td>
+<td class="">08:10</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">43</td>
+<td class="">3</td>
+<td class="content-col">【十余家轮胎企业集体提价 行业盈利修复趋势明确】财联社11月30日电，据轮胎报报</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">56</span></td>
+<td class="">02:04</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">44</td>
+<td class="">1</td>
+<td class="content-col">【受厄尔尼诺现象影响 厄瓜多尔提前举行地方选举】财联社11月30日电，厄瓜多尔2</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">57</span></td>
+<td class="">06:51</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">45</td>
+<td class="">0</td>
+<td class="content-col">【西班牙首相桑切斯承认在议会选举中落败】财联社11月30日电，西班牙首相桑切斯当</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">58</span></td>
+<td class="">07:07</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">38</td>
+<td class="">5</td>
+<td class="content-col">【酷芯微电子香港IPO拟筹资不超过4.503亿港元】财联社11月30日电，据港交</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">59</span></td>
+<td class="">06:50</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">41</td>
+<td class="">2</td>
+<td class="content-col">【高分红导向获认可 公募REITs近一年收益分配近130亿元】财联社11月30日</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">60</span></td>
+<td class="">01:22</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">43</td>
+<td class="">0</td>
+<td class="content-col">【缅甸中部一客车侧翻坠入山谷 致22死14伤】财联社11月30日电，缅甸消防部门</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">61</span></td>
+<td class="">03:03</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">39</td>
+<td class="">1</td>
+<td class="content-col">财联社11月30日电，也门胡塞武装称袭击了沙特阿拉伯吉达港，沙特方面未予证实。</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">62</span></td>
+<td class="">03:49</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">38</td>
+<td class="">0</td>
+<td class="content-col">【佩斯科夫：就乌克兰问题与欧洲国家开展谈判 俄持开放态度】财联社11月30日电，</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">63</span></td>
+<td class="">23:44</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">37</td>
+<td class="">0</td>
+<td class="content-col">财联社11月29日电，俄罗斯副总理诺瓦克称，今天讨论了欧佩克+的产能问题；将在6</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">64</span></td>
+<td class="">08:15</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">37</td>
+<td class="">0</td>
+<td class="content-col">【中信证券：预计2027年国产芯片将满足更多大型模型的训练和推理需求】财联社11</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">65</span></td>
+<td class="">07:35</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">35</td>
+<td class="">0</td>
+<td class="content-col">【A股限售股解禁一览：77.97亿元市值限售股今日解禁】财联社11月30日电，W</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">66</span></td>
+<td class="">08:30</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">34</td>
+<td class="">0</td>
+<td class="content-col">【中信建投：市场有望从存量博弈转向增量修复】财联社11月30日电，中信建投研报指</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">67</span></td>
+<td class="">07:41</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">28</td>
+<td class="">1</td>
+<td class="content-col">财联社11月30日电，纳斯达克指数期货涨幅扩大至0.6%，标普500指数期货上涨</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">68</span></td>
+<td class="">07:51</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">28</td>
+<td class="">0</td>
+<td class="content-col">财联社11月30日电，日本10月零售销售同比增长3.6%，预期2.7%，前值由2</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">69</span></td>
+<td class="">07:00</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">26</td>
+<td class="">0</td>
+<td class="content-col">财联社11月30日电，美股股指期货高开，其中纳指期货涨0.5%。</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">70</span></td>
+<td class="">08:10</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">24</td>
+<td class="">0</td>
+<td class="content-col">【华泰证券：市场情绪修复 后续进一步反弹可期】财联社11月30日电，华泰证券研报</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">71</span></td>
+<td class="">04:32</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">22</td>
+<td class="">0</td>
+<td class="content-col">【神舟二十三号载人飞船轨道舱与返回舱分离】财联社11月30日电，神舟二十三号载人</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">72</span></td>
+<td class="">08:14</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">19</td>
+<td class="">0</td>
+<td class="content-col">【铠侠股价上涨7%】财联社11月30日电，日本股市走高，芯片相关股票领涨。铠侠上</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">73</span></td>
+<td class="">08:29</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">19</td>
+<td class="">0</td>
+<td class="content-col">【全国大部天气晴朗干燥 南方多地将挑战12月最暖纪录】财联社11月30日电，据中</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">74</span></td>
+<td class="">08:18</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">15</td>
+<td class="">2</td>
+<td class="content-col">财联社11月30日电，欧洲斯托克50指数期货上涨0.6%，德国DAX指数期货上涨</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">75</span></td>
+<td class="">08:17</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">17</td>
+<td class="">0</td>
+<td class="content-col">财联社11月30日电，MSCI亚太指数上涨1%至244.74点。</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">76</span></td>
+<td class="">07:50</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">14</td>
+<td class="">0</td>
+<td class="content-col">财联社11月30日电，日经225指数期货早盘上涨1.1%</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">77</span></td>
+<td class="">08:18</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">12</td>
+<td class="">1</td>
+<td class="content-col">财联社11月30日电，韩国金融服务委员会表示，将讨论扩大股票稳定基金的规模。</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">78</span></td>
+<td class="">08:28</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">12</td>
+<td class="">0</td>
+<td class="content-col">【黄海部分海域进行军事演习 禁止驶入】财联社11月30日电，据中国海事局网站消息</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">79</span></td>
+<td class="">07:45</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">7</td>
+<td class="">0</td>
+<td class="content-col">财联社11月30日电，澳大利亚S&amp;P/ASX 200指数上涨1%。</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">80</span></td>
+<td class="">08:35</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">0</td>
+<td class="">0</td>
+<td class="content-col">又一特高压交流线路工程开工，今年第六批特高压设备招标金额超去年全年，这家公司上半</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">81</span></td>
+<td class="">08:18</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">0</td>
+<td class="">0</td>
+<td class="content-col">①DeepSeek×昇腾950适配再提升，分析师认为国产算力主题仍在加速期，看好</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">82</span></td>
+<td class="">07:41</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">0</td>
+<td class="">0</td>
+<td class="content-col">①PCB+数据中心，PCB产品可应用于低空卫星、数据中心领域，这家公司已启动高性</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">83</span></td>
+<td class="">07:04</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">0</td>
+<td class="">0</td>
+<td class="content-col">①上海将物理AI纳入省级产业政策，五大服务方向对应五条产业链； ②国产云端AI芯</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">84</span></td>
+<td class="">22:10</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">0</td>
+<td class="">0</td>
+<td class="content-col">①光刻机+先进封装+举牌+HBM+存储芯片！这家公司获科创半导体ETF华夏“举牌</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">85</span></td>
+<td class="">21:45</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">0</td>
+<td class="">0</td>
+<td class="content-col">①超跌反弹买什么；②15天连续3张调价函，这个3D打印上游细分材料需求旺盛进入涨</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">86</span></td>
+<td class="">21:27</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">0</td>
+<td class="">0</td>
+<td class="content-col">①麦角硫因获准进入国产普通食品，乳品、饮片为主要新增场景，这家企业已提前推出含有</td>
+</tr>
+</tbody></table>
+
+<div class="footer">Generated by CLS Daily Summary Tool &copy; 2026年11月30日</div>
+</div>
+</body>
+</html>
