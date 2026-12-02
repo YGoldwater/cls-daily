@@ -1,0 +1,4336 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CLS 早报</title>
+<style>
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+    background: #f4f5f7;
+    color: #1a1a2e;
+    line-height: 1.6;
+}
+.container { max-width: 1200px; margin: 0 auto; padding: 30px 24px; }
+
+/* Header */
+.header {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    color: #fff; padding: 30px 36px; border-radius: 8px; margin-bottom: 24px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.15);
+}
+.header h1 { font-size: 26px; font-weight: 700; margin-bottom: 8px; letter-spacing: 1px; }
+.header .meta { font-size: 13px; opacity: 0.85; margin-top: 10px; }
+.header .meta span { margin-right: 20px; }
+.header .verdict {
+    margin-top: 18px; padding: 14px 18px; background: rgba(255,255,255,0.1);
+    border-left: 3px solid #e94560; border-radius: 0 6px 6px 0;
+    font-size: 14px; line-height: 1.7;
+}
+
+/* Core verdict banner */
+.verdict-banner {
+    background: #fff5f5; padding: 16px 20px; border-radius: 8px;
+    border-left: 4px solid #e94560; margin: 12px 0 20px;
+    font-size: 18px; line-height: 1.8; color: #e94560;
+    box-shadow: 0 1px 6px rgba(233,69,96,0.1);
+}
+
+/* Verdict section (## 核心判断) */
+.verdict-section {
+    background: #fff; border-radius: 8px; padding: 24px 28px;
+    margin: 16px 0 24px; box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+    border-top: 4px solid #e94560;
+}
+.verdict-section .section-title {
+    border-bottom: none; margin-top: 0; margin-bottom: 14px;
+    color: #e94560; font-size: 22px;
+}
+.verdict-content p { font-size: 15px; line-height: 1.8; margin: 6px 0; }
+.verdict-content strong { color: #0f3460; }
+.verdict-content ul, .verdict-content ol { margin: 8px 0 8px 20px; font-size: 15px; line-height: 1.7; }
+.verdict-content li { margin-bottom: 4px; }
+
+/* Section titles */
+.section-title {
+    font-size: 20px; font-weight: 700; color: #0f3460;
+    border-bottom: 3px solid #e94560; padding-bottom: 8px;
+    margin: 28px 0 16px;
+}
+
+/* Ranking table */
+.rank-table {
+    width: 100%; border-collapse: collapse; margin: 16px 0 24px;
+    background: #fff; border-radius: 8px; overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06); font-size: 14px;
+}
+.rank-table thead th {
+    background: #0f3460; color: #fff; padding: 10px 10px;
+    font-weight: 600; text-align: center; font-size: 13px;
+}
+.rank-table thead th.th-important {
+    color: #ff6b6b; font-size: 15px; font-weight: 800;
+}
+.rank-table tbody td {
+    padding: 8px 10px; border-bottom: 1px solid #eee;
+    text-align: center; vertical-align: middle;
+}
+.rank-table tbody tr:hover { background: #f8f9ff; }
+.rank-table .rank-num { font-weight: 700; color: #e94560; font-size: 16px; }
+.rank-table .title-col { text-align: left; font-weight: 500; }
+.rank-table .impact-col { text-align: left; font-size: 14px; color: #444; max-width: 400px; }
+.rank-table .stars { color: #f5a623; white-space: nowrap; font-size: 14px; letter-spacing: 1px; }
+
+/* Analysis card */
+.analysis-card {
+    background: #fff; border-radius: 8px; padding: 22px 28px;
+    margin: 16px 0; box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+    border-top: 4px solid #e94560;
+}
+.analysis-card .card-title {
+    font-size: 17px; font-weight: 700; color: #1a1a2e; margin-bottom: 12px;
+}
+.analysis-card .card-level {
+    display: inline-block; padding: 3px 10px; border-radius: 3px;
+    font-size: 16px; font-weight: 800; color: #e94560;
+    background: #fff5f5; border: 1px solid #e94560;
+    margin-right: 4px;
+}
+.analysis-card .card-meta {
+    display: flex; align-items: center; gap: 16px; margin-bottom: 10px;
+    font-size: 13px; color: #777;
+    line-height: 1.4;
+}
+.analysis-card .card-meta-inline {
+    display: inline-block; margin-right: 18px; margin-bottom: 8px;
+    font-size: 13px; color: #777; line-height: 1.4;
+}
+.analysis-card .card-meta .stars { color: #f5a623; font-size: 16px; }
+.analysis-card .logic {
+    background: #fff8f0; padding: 12px 16px; border-radius: 6px;
+    font-size: 14px; color: #8b4513; margin-bottom: 14px;
+    border-left: 3px solid #f5a623;
+}
+.analysis-card h4 {
+    font-size: 15px; font-weight: 700; color: #0f3460;
+    margin: 10px 0 4px; padding-bottom: 2px; border-bottom: 1px dashed #ddd;
+    line-height: 1.4;
+}
+.analysis-card h4.perspective-domestic {
+    color: #c0392b; border-bottom-color: #e94560; font-size: 17px;
+}
+.analysis-card h4.perspective-intl {
+    color: #0e8c6a; border-bottom-color: #0e8c6a; font-size: 17px;
+}
+/* When a perspective h4 is immediately followed by another h4, make it inline */
+.analysis-card h4.perspective-domestic + h4,
+.analysis-card h4.perspective-intl + h4 {
+    margin-top: 0; padding-top: 0; border-top: none;
+}
+.analysis-card h4.perspective-domestic + h4::before {
+    content: 'B8  ';
+    color: #c0392b;
+}
+.analysis-card h4.perspective-intl + h4::before {
+    content: 'B8  ';
+    color: #0e8c6a;
+}
+.analysis-card ul { margin: 4px 0 8px 18px; font-size: 14px; line-height: 1.5; }
+.analysis-card ul li { margin-bottom: 2px; }
+.bull { color: #e94560; font-weight: 600; }
+.bear { color: #2ecc71; font-weight: 600; }
+
+/* Sector tags */
+.tag { display: inline-block; padding: 2px 8px; border-radius: 3px;
+    font-size: 11px; font-weight: 600; margin-right: 4px; }
+.tag-a { background: #ffe0e0; color: #c0392b; }
+.tag-b { background: #fff3cd; color: #856404; }
+.tag-c { background: #e8e8e8; color: #555; }
+
+/* Emotion section */
+.emotion-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 12px; margin: 16px 0;
+}
+.emotion-item {
+    background: #fff; padding: 18px 20px; border-radius: 8px;
+    box-shadow: 0 1px 8px rgba(0,0,0,0.04);
+}
+.emotion-item .label { font-size: 11px; color: #999; text-transform: uppercase; }
+.emotion-item .value { font-size: 16px; font-weight: 700; color: #0f3460; margin-top: 4px; }
+
+/* Risk list */
+.risk-list { list-style: none; }
+.risk-list li {
+    padding: 10px 14px; margin: 6px 0; background: #fff5f5;
+    border-left: 3px solid #e94560; border-radius: 0 6px 6px 0;
+    font-size: 13px;
+}
+.risk-list li::before { content: '⚠ '; }
+
+.risk-item {
+    padding: 6px 12px; margin: 3px 0; background: #fff5f5;
+    border-left: 3px solid #e94560; border-radius: 0 6px 6px 0;
+    font-size: 13px; line-height: 1.5;
+}
+.risk-heading {
+    font-size: 15px; font-weight: 800; color: #e94560;
+    margin: 10px 0 4px;
+}
+
+/* Full telegram table */
+.telegram-table {
+    width: 100%; border-collapse: collapse; font-size: 12px;
+    background: #fff; border-radius: 6px; overflow: hidden;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.04);
+}
+.telegram-table thead th {
+    background: #16213e; color: #fff; padding: 10px 8px;
+    font-weight: 500; font-size: 12px;
+}
+.telegram-table thead th:first-child { width: 42px; }
+.telegram-table thead th:nth-child(2) { width: 48px; }
+.telegram-table thead th:nth-child(3) { width: 38px; }
+.telegram-table thead th:nth-child(4) { width: 48px; }
+.telegram-table thead th:nth-child(5) { width: 48px; }
+.telegram-table thead th:last-child { width: auto; }
+.telegram-table tbody td {
+    padding: 5px 8px; border-bottom: 1px solid #f0f0f0;
+    vertical-align: middle;
+}
+.telegram-table tbody td:first-child,
+.telegram-table tbody td:nth-child(2),
+.telegram-table tbody td:nth-child(3),
+.telegram-table tbody td:nth-child(4),
+.telegram-table tbody td:nth-child(5) {
+    text-align: center;
+}
+.telegram-table tbody td:last-child {
+    text-align: left; white-space: normal; word-break: break-all;
+}
+.telegram-table tbody tr:nth-child(even) { background: #fafafa; }
+.telegram-table .lv-S { background: #c0392b; color: #fff; padding: 1px 5px; border-radius: 2px; font-size: 10px; }
+.telegram-table .lv-A { background: #e74c3c; color: #fff; padding: 1px 5px; border-radius: 2px; font-size: 10px; }
+.telegram-table .lv-B { background: #f39c12; color: #fff; padding: 1px 5px; border-radius: 2px; font-size: 10px; }
+.telegram-table .lv-C { background: #bbb; color: #fff; padding: 1px 5px; border-radius: 2px; font-size: 10px; }
+
+.footer {
+    text-align: center; margin-top: 40px; padding: 20px;
+    color: #999; font-size: 12px; border-top: 1px solid #eee;
+}
+
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header"><h1>每日早报深度分析：2026年12月02日（周三）交易日 ｜ 覆盖区间 2026-12-01 15:00 → 2026-12-02 08:45</h1></div>
+
+<div class="verdict-section">
+<h2 class="section-title" style="margin-top:0">核心判断</h2>
+<div class="verdict-content">
+<p><strong>一句话定调</strong>：今日市场核心矛盾是"海外AI叙事再加速（英伟达5000亿美元本土制造+太空计算+美国政府入股传闻）与国内AI算力链"去伪存真"的激烈碰撞——指数缩量调整、高位连板股大面积退潮，但尾盘宽基ETF逆势放量托底，市场正从"概念普涨"切换至"订单与业绩验证"阶段。</p>
+<p><strong>3个关键信号</strong>：</p>
+<p>1. <strong>英伟达5000亿美元美国AI基础设施计划+费半指数暴涨5%</strong>：全球AI资本开支叙事未证伪，但产业链利润正被"美国本土制造"虹吸，国产算力必须靠DeepSeek开源昇腾推理代码这类"商业化兑现"证明自己。</p>
+<p>2. <strong>行云科技/迈信林8.9亿算力合同解除+证通电子5连板后澄清"未与华为合作"</strong>：算力租赁与华为链的"伪逻辑"开始被监管与基本面双重出清，高位股风险加速释放。</p>
+<p>3. <strong>融资保证金比例下调首日两融余额重回2.2万亿+尾盘宽基ETF 15分钟放量超40亿</strong>：政策托底资金与杠杆资金形成对冲，指数下行空间有限，但结构分化将极致演绎。</p>
+<p><strong>策略一句话</strong>：弃"伪"守"真"——回避无订单支撑的算力租赁/华为概念高位股，聚焦DeepSeek昇腾生态（真国产算力商业化）、液冷/光通信（英伟达链确定性外溢）、稀土永磁（逆势涨停+机器人定点）三条有基本面锚的线索，利用ETF托底窗口做结构调仓。</p>
+</div></div>
+<h2 class="section-title">一、重要性排序总览</h2>
+
+<table class="rank-table">
+<thead><tr>
+<th class="">排名</th>
+<th class="">时间</th>
+<th class="">等级</th>
+<th class="">标题概述</th>
+<th class="">重要度</th>
+<th class="th-important">核心影响</th>
+</tr></thead>
+<tbody>
+<tr>
+<td class=""><span class="rank-num">1</span></td>
+<td class="">20:36</td>
+<td class=""><span class="tag tag-b">B</span></td>
+<td class="title-col">DeepSeek开源生产级昇腾推理代码，国产算力商业化验证</td>
+<td class=""><span class="stars">★★★★★</span></td>
+<td class="impact-col">国产AI算力从"自主可控"叙事转向"商业化兑现"，昇腾生态链价值重估</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">2</span></td>
+<td class="">18:02</td>
+<td class=""><span class="tag tag-b">B</span></td>
+<td class="title-col">英伟达及伙伴计划在美生产最高5000亿美元AI基础设施</td>
+<td class=""><span class="stars">★★★★★</span></td>
+<td class="impact-col">全球AI资本开支再确认，但产业链利润向美国本土制造集中</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">3</span></td>
+<td class="">18:00</td>
+<td class=""><span class="tag tag-b">B</span></td>
+<td class="title-col">特朗普考虑美国政府入股英伟达，英伟达盘前涨5%</td>
+<td class=""><span class="stars">★★★★★</span></td>
+<td class="impact-col">"国家资本主义"式AI扶持，全球科技股风险偏好抬升，但地缘含义复杂</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">4</span></td>
+<td class="">17:21</td>
+<td class=""><span class="tag tag-b">B</span></td>
+<td class="title-col">英伟达高端芯片租赁价暴跌40%，"大空头"警告才刚开始</td>
+<td class=""><span class="stars">★★★★★</span></td>
+<td class="impact-col">AI算力供需拐点信号，直接冲击算力租赁板块估值逻辑</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">5</span></td>
+<td class="">20:44</td>
+<td class=""><span class="tag tag-b">B</span></td>
+<td class="title-col">行云科技或与迈信林解除8.9亿算力服务器销售协议</td>
+<td class=""><span class="stars">★★★★☆</span></td>
+<td class="impact-col">算力租赁"伪订单"暴雷第一案，板块信用风险重定价</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">6</span></td>
+<td class="">15:03</td>
+<td class=""><span class="tag tag-b">B</span></td>
+<td class="title-col">尾盘多只宽基ETF显著放量，中证1000ETF 15分钟成交超40亿</td>
+<td class=""><span class="stars">★★★★☆</span></td>
+<td class="impact-col">国家队/机构托底信号，指数下行有支撑，风格偏向中小盘</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">7</span></td>
+<td class="">23:56</td>
+<td class=""><span class="tag tag-b">B</span></td>
+<td class="title-col">广电总局部署微短剧专项治理，年底前取消"看剧送现金"</td>
+<td class=""><span class="stars">★★★★☆</span></td>
+<td class="impact-col">短剧/抖音概念监管收紧，流量变现模式受冲击</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">8</span></td>
+<td class="">17:48</td>
+<td class=""><span class="tag tag-b">B</span></td>
+<td class="title-col">5连板证通电子澄清：未与华为就昇腾、欧拉合作</td>
+<td class=""><span class="stars">★★★★☆</span></td>
+<td class="impact-col">华为链高位股"证伪"，连板退潮加速</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">9</span></td>
+<td class="">21:02</td>
+<td class=""><span class="tag tag-b">B</span></td>
+<td class="title-col">华勤技术拟定增50亿投建AI算力基础设施</td>
+<td class=""><span class="stars">★★★★☆</span></td>
+<td class="impact-col">算力基建资本开支仍在扩张，但需甄别"真投资"与"炒概念"</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">10</span></td>
+<td class="">23:08</td>
+<td class=""><span class="tag tag-b">B</span></td>
+<td class="title-col">WTI原油期货涨幅扩大至5%，报86.6美元</td>
+<td class=""><span class="stars">★★★★☆</span></td>
+<td class="impact-col">地缘（伊朗）驱动油价飙升，输入性通胀与石化链异动</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">11</span></td>
+<td class="">07:06</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="title-col">巴菲特去世，享年96岁</td>
+<td class=""><span class="stars">★★★★☆</span></td>
+<td class="impact-col">全球价值投资符号落幕，伯克希尔持仓动向受关注</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">12</span></td>
+<td class="">18:45</td>
+<td class=""><span class="tag tag-b">B</span></td>
+<td class="title-col">申菱环境拟20亿建液冷算力基础设施智造基地</td>
+<td class=""><span class="stars">★★★★☆</span></td>
+<td class="impact-col">液冷赛道资本开支验证，英伟达链确定性外溢</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">13</span></td>
+<td class="">17:37</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="title-col">算力告急：腾讯、阿里、字节、DeepSeek密集出招</td>
+<td class=""><span class="stars">★★★★☆</span></td>
+<td class="impact-col">国内算力紧缺叙事延续，但需与"租赁价暴跌"辩证看待</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">14</span></td>
+<td class="">17:46</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="title-col">金力永磁具身机器人电机转子获世界知名科技公司定点</td>
+<td class=""><span class="stars">★★★☆☆</span></td>
+<td class="impact-col">机器人链"真订单"落地，稀土永磁逆势涨停的产业注脚</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">15</span></td>
+<td class="">15:02</td>
+<td class=""><span class="tag tag-b">B</span></td>
+<td class="title-col">收评：创业板跌2.88%，成交额缩量4242亿，超3900股下跌</td>
+<td class=""><span class="stars">★★★☆☆</span></td>
+<td class="impact-col">缩量调整+结构分化，市场进入"去伪存真"验证期</td>
+</tr>
+</tbody></table>
+
+
+<h2 class="section-title">二、TOP 15 重要新闻深度分析</h2>
+
+<div class="analysis-card">
+<div class="card-title">1. <span class="card-level">B级</span> DeepSeek开源生产级昇腾推理代码，国产算力商业化验证</div>
+<div class="card-meta"><span class="stars">★★★★★</span> <span>⏰ 2026年12月02日 2026年12月1日 20:36</span></div>
+<div class="logic">这是国产AI算力叙事的关键转折——DeepSeek将DeepInfer在华为昇腾平台的生产级推理代码开源，且已在生产环境承载DeepSeek V4服务，意味着昇腾芯片不再是"能用"而是"好用且经济"。传导链条：开源→开发者生态迁移→昇腾采购需求刚性化→国产算力链从政策驱动转向商业驱动。</div>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- <strong>国内视角</strong>：直接利好昇腾生态链——服务器整机、液冷配套、光模块、电源管理。与证通电子"伪华为链"澄清形成鲜明对比，资金将从"蹭概念"转向"真适配"。政策面"人工智能+"产业生态大会同步召开（核心产业规模超1.2万亿），形成共振。资金面看，高位连板退潮释放的流动性有望回流有实质业务支撑的昇腾链标的。</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- <strong>国际视角</strong>：在英伟达5000亿美元美国本土制造、芯片租赁价暴跌40%的背景下，DeepSeek开源昇腾代码是中国对"算力自主"最有力的商业化回应。全球AI算力格局正分裂为"英伟达生态"与"昇腾生态"双轨，外资对中国AI资产的定价将从"主题"转向"生态位"评估。若昇腾推理经济性被验证，国产算力出海（一带一路市场）想象空间打开。</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- <strong>受益方向及个股</strong>:</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">1. <strong>昇腾服务器整机与适配</strong>: 拓维信息(002261)、常山北明(000158)、神州数码(000034)</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">2. <strong>液冷与电源配套</strong>: 申菱环境(301018)、英维克(002837)、高澜股份(300499)</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">3. <strong>国产算力芯片配套光通信</strong>: 天孚通信(300394)、光迅科技(002281)</p>
+<h4>韭研公社热议</h4><p style="font-size:14px;margin:2px 0 6px 16px;line-height:1.5">社区聚焦"开源是否等于订单"——乐观派认为生产级验证是里程碑，悲观派担忧昇腾产能与良率瓶颈；分歧点在于DeepSeek自身算力采购是否已转向昇腾。</p>
+<h4>券商研报视角</h4><p style="font-size:14px;margin:2px 0 6px 16px;line-height:1.5">中信建投研报明确"国产算力迎来密集利好"，认为产业逻辑由自主可控向商业化兑现延伸；预期差在于市场尚未充分定价"开源生态→开发者迁移→采购放量"的时滞。</p>
+<h4>持续性判断</h4><p style="font-size:14px;margin:2px 0 6px 16px;line-height:1.5">中期主线（国产算力商业化的起点，非一日游）</p>
+</div>
+<div class="analysis-card">
+<div class="card-title">2. <span class="card-level">B级</span> 英伟达及伙伴计划在美生产最高5000亿美元AI基础设施</div>
+<div class="card-meta"><span class="stars">★★★★★</span> <span>⏰ 2026年12月02日 2026年12月1日 18:02</span></div>
+<div class="logic">英伟达联合台积电、富士康、纬创、康宁、Lumentum、Coherent、Amkor，计划在美生产最高5000亿美元AI基础设施，涵盖半导体制造、先进封装、服务器组装、数据中心。这是"AI资本开支未见顶"的最强背书（英伟达CFO同步表态"没有证据表明AI支出见顶"），但产业链利润正被"美国本土制造"政策虹吸。</div>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- <strong>国内视角</strong>：对A股是"双刃剑"——一方面确认全球AI资本开支强度，利好光通信（Coherent、Lumentum在美扩产映射中际旭创、天孚通信）、先进封装（通富微电）；另一方面，"美国本土制造"意味着部分服务器组装订单从中国代工转移，华勤技术等ODM厂商的北美业务面临份额压力（但其50亿定增投向国内算力，形成对冲）。费半指数暴涨5%、存储/光通信股大涨，A股映射标的今日有望高开。</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- <strong>国际视角</strong>：这是特朗普"制造业回流+AI霸权"组合拳的核心落子，与"美国政府入股英伟达"传闻形成政策闭环——美国正以国家力量重塑AI产业链地理分布。对台积电、富士康是订单利好但地缘风险上升；对欧洲、日韩半导体设备商是"跟随建厂"机会。美元资产吸引力上升，新兴市场科技股面临资金分流。</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- <strong>受益方向及个股</strong>:</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">1. <strong>光通信（英伟达链确定性外溢）</strong>: 中际旭创(300308)、天孚通信(300394)、新易盛(300502)</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">2. <strong>先进封装</strong>: 通富微电(002156)、长电科技(600584)</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">3. <strong>液冷温控</strong>: 申菱环境(301018)、英维克(002837)</p>
+<h4>韭研公社热议</h4><p style="font-size:14px;margin:2px 0 6px 16px;line-height:1.5">讨论焦点是"5000亿是增量还是存量转移"——多数认为对光模块/液冷是增量，对服务器代工是存量博弈；分歧在于A股映射标的的高开是否可持续。</p>
+<h4>券商研报视角</h4><p style="font-size:14px;margin:2px 0 6px 16px;line-height:1.5">主流卖方将英伟达本土制造解读为"算力需求持续强劲"的确认，但鲜有研报深入分析"中国代工份额流失"的负面效应，这是预期差所在。</p>
+<h4>持续性判断</h4><p style="font-size:14px;margin:2px 0 6px 16px;line-height:1.5">中期主线（AI资本开支叙事延续，但需甄别受益环节）</p>
+</div>
+<div class="analysis-card">
+<div class="card-title">3. <span class="card-level">B级</span> 特朗普考虑美国政府入股英伟达，英伟达盘前涨5%</div>
+<div class="card-meta"><span class="stars">★★★★★</span> <span>⏰ 2026年12月02日 2026年12月1日 18:00</span></div>
+<div class="logic">特朗普"认真考虑"让白宫入股英伟达（尚未正式提出），这是"国家资本主义"式AI扶持的极致演绎。传导链条：政府入股→英伟达获得准主权信用背书→AI基础设施投资风险溢价下降→全球科技股风险偏好抬升。但深层含义是AI产业与地缘政治深度绑定，英伟达成为"国家冠军"。</div>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- <strong>国内视角</strong>：短期提振全球科技股情绪，A股AI链（尤其光通信、算力硬件）风险偏好受益。但中期看，英伟达"国家队化"意味着美国对AI芯片出口管制可能进一步收紧，国产替代逻辑反而强化——这与DeepSeek开源昇腾形成"外部压力→内部突破"的经典叙事。资金面，费半暴涨5%、纳指三连涨，北向资金对A股科技板块的配置意愿有望改善。</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- <strong>国际视角</strong>：这是全球科技产业政策的范式转变——从"自由市场"转向"国家资本+产业政策"。对美股是短期利好（英伟达获信用背书），但长期引发"政府干预定价"担忧（"大空头"伯里已在警告芯片租赁价暴跌）。对欧洲、日韩是"被迫跟进"压力，全球AI军备竞赛升级。美元、美债收益率同步走高（10年期升至5.016%），反映市场对"财政扩张+AI投资"的通胀预期。</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- <strong>受益方向及个股</strong>:</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">1. <strong>A股AI硬件映射</strong>: 工业富联(601138)、沪电股份(002463)、胜宏科技(300476)</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">2. <strong>国产算力自主（对冲逻辑）</strong>: 海光信息(688041)、寒武纪(688256)</p>
+<h4>韭研公社热议</h4><p style="font-size:14px;margin:2px 0 6px 16px;line-height:1.5">社区调侃"巴菲特刚走，美国政府就要当'股神'"；实质讨论聚焦"政府入股是否意味着英伟达游说能力增强、出口管制更难松动"，对国产替代是"短空长多"。</p>
+<h4>券商研报视角</h4><p style="font-size:14px;margin:2px 0 6px 16px;line-height:1.5">卖方普遍视为"AI政策红利"利好，但对"政府入股→定价扭曲→泡沫风险"的警示不足，伯里的警告是重要反指。</p>
+<h4>持续性判断</h4><p style="font-size:14px;margin:2px 0 6px 16px;line-height:1.5">3-5天事件驱动（传闻阶段，落地前反复发酵）</p>
+</div>
+<div class="analysis-card">
+<div class="card-title">4. <span class="card-level">B级</span> 英伟达高端芯片租赁价暴跌40%，"大空头"警告才刚开始</div>
+<div class="card-meta"><span class="stars">★★★★★</span> <span>⏰ 2026年12月02日 2026年12月1日 17:21</span></div>
+<div class="logic">英伟达最先进服务器芯片多年期合同租赁价几周内暴跌30%-40%，迈克尔·伯里警告"下跌才刚开始"。这是AI算力供需拐点的最强信号——与"算力告急"叙事形成尖锐对立。传导链条：租赁价暴跌→算力租赁商资产减值→算力租赁板块估值逻辑崩塌→资金从"租赁概念"转向"真需求硬件"。</div>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- <strong>国内视角</strong>：直接冲击A股算力租赁板块（行云科技、莲花控股、南凌科技等"采购服务器做租赁"模式），与行云科技8.9亿合同解除形成"基本面+信用"双杀。莲花控股公告"20亿采购服务器致资金周转压力"、南凌科技5.15亿采购合同，均面临"租赁价下跌→回本周期拉长→资金链紧张"的质疑。反向利好：真需求方（云厂商、大模型公司）议价能力提升，DeepSeek开源昇腾的经济性优势更突出。</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- <strong>国际视角</strong>：伯里的警告与英伟达"AI支出未见顶"表态正面交锋，这是当前全球AI交易最大的分歧点。若租赁价持续下跌，将证伪"算力永远紧缺"，冲击CoreWeave等算力租赁商估值，并可能引发AI资本开支的"明斯基时刻"。但需注意：租赁价下跌也可能反映"供给放量"而非"需求萎缩"，需结合英伟达5000亿扩产计划辩证看待。</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- <strong>受益方向及个股</strong>:</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">1. <strong>规避算力租赁伪逻辑</strong>: 警惕行云科技(300209)、莲花控股(600186)、南凌科技(300921)等"采购转租"模式</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">2. <strong>真需求硬件受益</strong>: 中际旭创(300308)、天孚通信(300394)（云厂商资本开支刚性）</p>
+<h4>韭研公社热议</h4><p style="font-size:14px;margin:2px 0 6px 16px;line-height:1.5">社区激烈辩论"租赁价暴跌是供给放量还是需求见顶"——乐观派认为是英伟达产能释放，悲观派认为是AI泡沫破裂前兆；共识是"算力租赁概念股不能再碰"。</p>
+<h4>券商研报视角</h4><p style="font-size:14px;margin:2px 0 6px 16px;line-height:1.5">卖方对此报道覆盖不足，多数研报仍在推荐算力租赁板块，这是重大预期差——伯里的警告与行云科技暴雷形成交叉验证。</p>
+<h4>持续性判断</h4><p style="font-size:14px;margin:2px 0 6px 16px;line-height:1.5">中期主线（AI算力供需再平衡的核心矛盾，将持续发酵）</p>
+</div>
+<div class="analysis-card">
+<div class="card-title">5. <span class="card-level">B级</span> 行云科技或与迈信林解除8.9亿算力服务器销售协议</div>
+<div class="card-meta"><span class="stars">★★★★☆</span> <span>⏰ 2026年12月02日 2026年12月1日 20:44</span></div>
+<div class="logic">行云科技因"上游供应商供应情况"未能按期交付128台算力服务器，迈信林解除8.9亿合同并要求返还2.67亿订金。这是算力租赁"伪订单"暴雷第一案——揭示部分公司"签合同→炒股价→无法交付"的套路。传导链条：合同解除→预付款退回+赔偿→短期流动性压力→算力租赁板块信用风险重定价。</div>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- <strong>国内视角</strong>：直接利空算力租赁概念股，尤其"轻资产采购转租"模式（行云科技、莲花控股、南凌科技、申昊科技出售服务器资产）。与证通电子澄清"未与华为合作"、先导基电澄清"SOFC无订单"、吉大正元"无抗量子收入"形成"澄清潮"，监管对概念炒作的容忍度下降。资金面，高位连板股（证通电子5连板、常山北明4连板）退潮加速，流动性向有真实业绩的标的集中。</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- <strong>国际视角</strong>：与英伟达芯片租赁价暴跌40%形成国内外共振——全球算力租赁商业模式均面临"供给放量→价格下跌→回本困难"的质疑。外资对中国算力租赁类公司的定价将更趋谨慎，偏好"有真实云业务/大模型需求"的标的（如阿里、腾讯产业链）。</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- <strong>受益方向及个股</strong>:</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">1. <strong>规避算力租赁伪逻辑</strong>: 行云科技(300209)、莲花控股(600186)、南凌科技(300921)、申昊科技(300853)</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">2. <strong>真算力需求方/云产业链</strong>: 浪潮信息(000977)、紫光股份(000938)</p>
+<h4>韭研公社热议</h4><p style="font-size:14px;margin:2px 0 6px 16px;line-height:1.5">社区称"算力租赁的雷开始爆了"，讨论哪些公司是"下一个行云科技"；共识是"采购金额/货币资金比"过高的公司风险最大（莲花控股20亿采购vs 10.45亿货币资金被点名）。</p>
+<h4>券商研报视角</h4><p style="font-size:14px;margin:2px 0 6px 16px;line-height:1.5">卖方对此覆盖滞后，多数仍将算力租赁视为"AI受益方向"，预期差极大——信用风险重定价尚未被充分定价。</p>
+<h4>持续性判断</h4><p style="font-size:14px;margin:2px 0 6px 16px;line-height:1.5">3-5天事件驱动（但信用风险发酵可能延续，需持续跟踪）</p>
+</div>
+<div class="analysis-card">
+<div class="card-title">6. <span class="card-level">B级</span> 尾盘多只宽基ETF显著放量，中证1000ETF 15分钟成交超40亿</div>
+<div class="card-meta"><span class="stars">★★★★☆</span> <span>⏰ 2026年12月02日 2026年12月1日 15:03</span></div>
+<div class="logic">尾盘15分钟内，中证1000ETF南方成交超40亿，沪深300ETF华泰柏瑞、科创50ETF易方达成交超30亿。这是典型的"国家队/机构托底"信号——在创业板跌2.88%、超3900股下跌的背景下，宽基ETF逆势放量，表明政策资金对指数下行空间的容忍度有限。传导链条：ETF托底→指数企稳→杠杆资金（两融重回2.2万亿）风险偏好修复→结构行情延续。</div>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- <strong>国内视角</strong>：托底信号明确，但需注意"托指数不托个股"——宽基ETF放量往往对应中小盘流动性危机时的"救市"，今日中证1000ETF放量最显著，说明中小盘抛压是主要矛盾。结合融资保证金比例下调首日两融余额重回2.2万亿（单日增量为"9·24"以来第二高），政策组合拳（降保证金+ETF托底）意在"稳杠杆、稳预期"。对A股，指数下行空间有限（3600点附近有支撑），但结构分化将极致——资金从高位连板股撤出，流向有基本面锚的标的。</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- <strong>国际视角</strong>：在全球科技股狂欢（费半+5%）背景下，A股逆势调整，ETF托底反映"中国资产定价的独立性"——外资对中国AI叙事的定价更谨慎（花旗称基金经理削减美股日股敞口，但对中国配置意愿待观察）。人民币汇率（6.65附近）稳定，为ETF托底提供外部条件。</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- <strong>受益方向及个股</strong>:</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">1. <strong>宽基ETF（托底直接受益）</strong>: 中证1000ETF南方(512100)、沪深300ETF华泰柏瑞(510300)、科创50ETF易方达(588080)</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">2. <strong>中小盘优质成长（托底后弹性）</strong>: 关注有业绩支撑的中证1000成分股</p>
+<h4>韭研公社热议</h4><p style="font-size:14px;margin:2px 0 6px 16px;line-height:1.5">社区将ETF放量解读为"国家队上班"，讨论"托底能否持续"；分歧在于"托指数"是否意味着"个股还要跌"。</p>
+<h4>券商研报视角</h4><p style="font-size:14px;margin:2px 0 6px 16px;line-height:1.5">卖方普遍将ETF放量视为"市场底"信号，但提示"政策底≠市场底"，需结合两融数据与成交量综合判断。</p>
+<h4>持续性判断</h4><p style="font-size:14px;margin:2px 0 6px 16px;line-height:1.5">3-5天事件驱动（政策托底窗口，但需观察后续量能）</p>
+</div>
+<div class="analysis-card">
+<div class="card-title">7. <span class="card-level">B级</span> 广电总局部署微短剧专项治理，年底前取消"看剧送现金"</div>
+<div class="card-meta"><span class="stars">★★★★☆</span> <span>⏰ 2026年12月02日 2026年12月1日 23:56</span></div>
+<div class="logic">广电总局部署八方面治理举措，整治拜金炫富、不良婚恋、渲染暴力等低俗内容，年底前全量取消"看剧送现金"功能。这是对微短剧行业"流量至上、过度娱乐化"的监管收紧。传导链条：取消"看剧送现金"→短剧获客成本上升→流量变现模式受冲击→短剧/抖音概念估值承压。</div>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- <strong>国内视角</strong>：直接利空短剧概念股（中文在线、掌阅科技、遥望科技等），尤其依赖"看剧送现金"拉新的平台。但需注意：监管意在"提质"而非"打压"，头部合规平台（有优质内容储备）反而受益于行业出清。与"中餐申遗成功"、文化出海政策形成对比——监管鼓励"有文化内涵"的内容，打压"低俗流量"。资金面，短剧板块近期已有调整，监管落地可能是"利空出尽"的观察点。</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- <strong>国际视角</strong>：这是中国对"注意力经济"监管的延续（此前游戏、直播均已规范），与全球对TikTok、Meta的"成瘾性设计"监管形成呼应。对海外投资者，中国内容监管的可预测性提升，但短剧出海（ReelShort等）模式可能受国内监管标准外溢影响。</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- <strong>受益方向及个股</strong>:</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">1. <strong>规避短剧流量概念</strong>: 中文在线(300364)、掌阅科技(603533)、遥望科技(002291)</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">2. <strong>合规头部内容平台</strong>: 芒果超媒(300413)、光线传媒(300251)</p>
+<h4>韭研公社热议</h4><p style="font-size:14px;margin:2px 0 6px 16px;line-height:1.5">社区讨论"短剧是不是要凉"——多数认为"监管常态化，行业从野蛮生长转向精品化"，分歧在于"利空是否已充分定价"。</p>
+<h4>券商研报视角</h4><p style="font-size:14px;margin:2px 0 6px 16px;line-height:1.5">卖方传媒团队普遍下调短剧板块评级，但认为"精品短剧"和"短剧出海"是长期方向，预期差在于"监管执行力度"。</p>
+<h4>持续性判断</h4><p style="font-size:14px;margin:2px 0 6px 16px;line-height:1.5">3-5天事件驱动（监管落地后的情绪冲击，但行业出清是中期逻辑）</p>
+</div>
+<div class="analysis-card">
+<div class="card-title">8. <span class="card-level">B级</span> 5连板证通电子澄清：未与华为就昇腾、欧拉合作</div>
+<div class="card-meta"><span class="stars">★★★★☆</span> <span>⏰ 2026年12月02日 2026年12月1日 17:48</span></div>
+<div class="logic">证通电子5连板后公告"未与华为就昇腾、欧拉业务领域开展合作"，算力业务收入占比小。这是华为链高位股"证伪"的标志性事件——市场炒作"华为昇腾"概念，但公司基本面无法支撑。传导链条：澄清→连板股退潮→华为链概念股分化→资金从"蹭概念"转向"真适配"（如DeepSeek开源昇腾生态的真受益标的）。</div>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- <strong>国内视角</strong>：直接冲击华为链高位股（证通电子、常山北明、拓维信息等连板股），连板晋级率仅一成、高位人气股大面积下挫已印证退潮。但与DeepSeek开源昇腾形成鲜明对比——真适配（拓维信息、常山北明有实际昇腾业务）与伪概念（证通电子）将加速分化。资金面，退潮释放的流动性有望回流有实质业务的昇腾链标的，形成"去伪存真"的结构切换。</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- <strong>国际视角</strong>：这是A股概念炒作监管趋严的缩影，与全球对"AI概念股"的审慎定价（伯里警告、租赁价暴跌）形成呼应。外资对A股华为链的定价将更看重"实际收入占比"而非"合作传闻"，有利于市场生态健康。</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- <strong>受益方向及个股</strong>:</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">1. <strong>规避伪华为链</strong>: 证通电子(002197)等澄清无合作的高位股</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">2. <strong>真昇腾生态</strong>: 拓维信息(002261)、常山北明(000158)、神州数码(000034)</p>
+<h4>韭研公社热议</h4><p style="font-size:14px;margin:2px 0 6px 16px;line-height:1.5">社区称"证通电子是华为链的'照妖镜'"，讨论哪些连板股是"真华为"哪些是"蹭概念"；共识是"澄清潮下，连板股风险大于机会"。</p>
+<h4>券商研报视角</h4><p style="font-size:14px;margin:2px 0 6px 16px;line-height:1.5">卖方对华为链的覆盖多聚焦"生态前景"，对个股"实际业务占比"提示不足，证通电子事件是风险教育。</p>
+<h4>持续性判断</h4><p style="font-size:14px;margin:2px 0 6px 16px;line-height:1.5">3-5天事件驱动（连板退潮加速，但真昇腾链中期受益）</p>
+</div>
+<div class="analysis-card">
+<div class="card-title">9. <span class="card-level">B级</span> 华勤技术拟定增50亿投建AI算力基础设施</div>
+<div class="card-meta"><span class="stars">★★★★☆</span> <span>⏰ 2026年12月02日 2026年12月1日 21:02</span></div>
+<div class="logic">华勤技术拟定增不超50亿，投向大规模AI集群高性能算力基础设施研发及产业化、智能网联汽车电子等。这是ODM龙头向AI算力基建的资本开支扩张，验证"算力基建投资仍在加速"。传导链条：定增→算力基建产能扩张→服务器/液冷/电源配套需求→产业链订单能见度提升。但需甄别"真投资"与"炒概念"——华勤有实际ODM业务支撑，与行云科技"采购转租"模式有本质区别。</div>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- <strong>国内视角</strong>：利好算力基建产业链（服务器代工、液冷、电源），华勤技术作为ODM龙头，其资本开支扩张反映"AI服务器需求真实"。与申菱环境20亿液冷基地、莲花控股20亿采购（但资金压力大）形成对比——有真实业务支撑的资本开支是利好，无业务支撑的采购是风险。资金面，定增可能带来短期股本摊薄压力，但中长期利好产能释放。</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- <strong>国际视角</strong>：在全球AI基础设施"美国本土制造"趋势下，华勤的国内算力投资是"中国AI基建自主"的组成部分。但需注意：华勤的北美ODM业务可能受"美国本土制造"政策分流，定增投向国内算力是"对冲"策略。外资对华勤的定价将权衡"国内算力增长"与"北美份额流失"。</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- <strong>受益方向及个股</strong>:</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">1. <strong>算力基建产业链</strong>: 华勤技术(603296)、浪潮信息(000977)、工业富联(601138)</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">2. <strong>液冷/电源配套</strong>: 申菱环境(301018)、英维克(002837)</p>
+<h4>韭研公社热议</h4><p style="font-size:14px;margin:2px 0 6px 16px;line-height:1.5">社区讨论"50亿定增是利好还是圈钱"——多数认为"有真实业务支撑的扩产是利好"，但提示"定增摊薄+算力租赁价下跌"的双重压力。</p>
+<h4>券商研报视角</h4><p style="font-size:14px;margin:2px 0 6px 16px;line-height:1.5">卖方普遍视为"AI算力需求强劲"的验证，但需关注定增价格与摊薄比例，预期差在于"国内算力订单的确定性"。</p>
+<h4>持续性判断</h4><p style="font-size:14px;margin:2px 0 6px 16px;line-height:1.5">中期主线（算力基建资本开支扩张，但需甄别个股）</p>
+</div>
+<div class="analysis-card">
+<div class="card-title">10. <span class="card-level">B级</span> WTI原油期货涨幅扩大至5%，报86.6美元</div>
+<div class="card-meta"><span class="stars">★★★★☆</span> <span>⏰ 2026年12月02日 2026年12月1日 23:08</span></div>
+<div class="logic">特朗普重申"不再寻求与伊朗达成协议"，伊朗称"已制定应对美国封锁的行动计划"，第三艘油轮在霍尔木兹海峡触雷。地缘冲突升级驱动油价飙升5%。传导链条：地缘风险→原油供给担忧→油价上涨→输入性通胀→石化链异动+航空/交运成本压力。</div>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- <strong>国内视角</strong>：利好石化链（中国石油、中国海油、油服）、煤炭（替代能源）；利空航空（燃油成本）、交运。但需注意：油价上涨可能加剧全球通胀，制约美联储降息空间（CME显示12月加息概率88.9%，美国10年期国债收益率升至5.016%），对成长股估值形成压制。与"虚拟电厂"政策（两部门印发工作指引）形成能源主题共振。</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- <strong>国际视角</strong>：霍尔木兹海峡（全球1/5原油运输通道）地缘风险是油价最大变量。特朗普"不寻求协议"+伊朗"行动计划"意味着冲突长期化，油价风险溢价上升。对美股，能源股受益但通胀担忧压制估值；对新兴市场，输入性通胀压力加大。美元走强（美元兑日元站上160）与油价上涨同步，反映"避险+通胀"双重逻辑。</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- <strong>受益方向及个股</strong>:</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">1. <strong>油气开采与油服</strong>: 中国海油(600938)、中国石油(601857)、中海油服(601808)</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">2. <strong>替代能源/煤炭</strong>: 中国神华(601088)、陕西煤业(601225)</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">3. <strong>虚拟电厂（政策共振）</strong>: 国电南瑞(600406)、朗新集团(300682)</p>
+<h4>韭研公社热议</h4><p style="font-size:14px;margin:2px 0 6px 16px;line-height:1.5">社区讨论"油价上涨是短期地缘还是长期趋势"——多数认为"霍尔木兹风险短期难消，油价易涨难跌"；分歧在于"对A股是利好石化还是利空整体"。</p>
+<h4>券商研报视角</h4><p style="font-size:14px;margin:2px 0 6px 16px;line-height:1.5">卖方石化团队上调油价预测，但提示"地缘溢价不可持续"；宏观团队警示"油价上涨→通胀→美联储加息"的传导。</p>
+<h4>持续性判断</h4><p style="font-size:14px;margin:2px 0 6px 16px;line-height:1.5">3-5天事件驱动（地缘冲突反复，油价高波动）</p>
+</div>
+<div class="analysis-card">
+<div class="card-title">11. <span class="card-level">C级</span> 巴菲特去世，享年96岁</div>
+<div class="card-meta"><span class="stars">★★★★☆</span> <span>⏰ 2026年12月02日 2026年12月2日 07:06</span></div>
+<div class="logic">伯克希尔公告巴菲特去世，全球价值投资符号落幕。传导链条：巴菲特去世→伯克希尔持仓动向受关注（继任者阿贝尔的政策）→价值投资风格的情绪冲击→但实质影响有限（伯克希尔运营稳定）。市场关注点在于：伯克希尔的巨额现金储备（超3000亿美元）将如何配置，是否会影响美股定价。</div>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- <strong>国内视角</strong>：对A股实质影响有限，但情绪面"价值投资标杆"落幕可能引发对"长期持有"策略的讨论。巴菲特此前对BYD的投资（已减持）是A股投资者熟悉的故事，其去世可能引发"BYD是否被重新审视"的讨论。资金面，伯克希尔持仓（苹果、美国银行、可口可乐等）可能短期波动，但对A股传导微弱。</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- <strong>国际视角</strong>：全球投资界"最后一位传奇"落幕，象征意义大于实质。伯克希尔的继任安排（阿贝尔）已明确，运营稳定。市场关注：1）伯克希尔是否加速回购/分红；2）巨额现金是否在美股高位入场；3）价值投资风格是否边缘化（在AI成长股狂欢中）。对美股，短期情绪冲击有限，长期看伯克希尔的"稳定器"角色是否弱化。</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- <strong>受益方向及个股</strong>:</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">1. <strong>价值风格（情绪面）</strong>: 低估值高股息（长江电力、中国神华）</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">2. <strong>伯克希尔持仓映射</strong>: 苹果产业链（立讯精密、蓝思科技）情绪面关注</p>
+<h4>韭研公社热议</h4><p style="font-size:14px;margin:2px 0 6px 16px;line-height:1.5">社区缅怀"股神"，讨论"巴菲特如果在中国会买什么"；实质讨论聚焦"价值投资在AI时代是否过时"。</p>
+<h4>券商研报视角</h4><p style="font-size:14px;margin:2px 0 6px 16px;line-height:1.5">卖方多发布"巴菲特投资理念回顾"，对市场实质影响判断为"情绪面&gt;基本面"。</p>
+<h4>持续性判断</h4><p style="font-size:14px;margin:2px 0 6px 16px;line-height:1.5">一日游（情绪冲击，实质影响有限）</p>
+</div>
+<div class="analysis-card">
+<div class="card-title">12. <span class="card-level">B级</span> 申菱环境拟20亿建液冷算力基础设施智造基地</div>
+<div class="card-meta"><span class="stars">★★★★☆</span> <span>⏰ 2026年12月02日 2026年12月1日 18:45</span></div>
+<div class="logic">申菱环境拟投资20亿建设"新一代液冷算力基础设施智造基地"，占地260亩，重点提升液冷温控产品研发制造能力。这是液冷赛道资本开支的验证——AI芯片功耗上升（英伟达Vera Rubin、昇腾）使液冷从"可选"变"必选"。传导链条：液冷资本开支→产能扩张→英伟达链/昇腾链液冷配套需求→液冷渗透率提升。</div>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- <strong>国内视角</strong>：直接利好液冷产业链（申菱环境、英维克、高澜股份），与英伟达5000亿AI基建、华勤50亿算力投资形成"算力基建→液冷配套"的产业链共振。液冷是AI算力中"确定性最高"的环节之一——无论英伟达链还是昇腾链，液冷都是刚需。资金面，液冷板块近期随AI调整，申菱的资本开支是"逆势扩张"信号，显示产业资本对液冷前景的信心。</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- <strong>国际视角</strong>：全球AI数据中心液冷渗透率快速提升（英伟达GB200/Rubin系列均需液冷），申菱的扩产是中国液冷企业"全球化竞争"的布局。与英伟达本土制造（可能带动美国液冷需求）形成"中国液冷出海"的想象空间。外资对液冷赛道的定价看重"技术壁垒+客户绑定"，申菱的产能扩张是正面信号。</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- <strong>受益方向及个股</strong>:</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">1. <strong>液冷温控</strong>: 申菱环境(301018)、英维克(002837)、高澜股份(300499)</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">2. <strong>液冷配套材料</strong>: 飞荣达(300602)、中石科技(300684)</p>
+<h4>韭研公社热议</h4><p style="font-size:14px;margin:2px 0 6px 16px;line-height:1.5">社区讨论"液冷是不是AI链最确定的环节"——多数认为"液冷渗透率提升是确定性趋势，但竞争加剧毛利率承压"；分歧在于"申菱20亿扩产是否过度"。</p>
+<h4>券商研报视角</h4><p style="font-size:14px;margin:2px 0 6px 16px;line-height:1.5">卖方普遍看好液冷赛道（AI算力刚需），申菱的扩产被视为"抢占份额"的积极信号，预期差在于"液冷价格战"风险。</p>
+<h4>持续性判断</h4><p style="font-size:14px;margin:2px 0 6px 16px;line-height:1.5">中期主线（液冷渗透率提升的长期趋势）</p>
+</div>
+<div class="analysis-card">
+<div class="card-title">13. <span class="card-level">C级</span> 算力告急：腾讯、阿里、字节、DeepSeek密集出招</div>
+<div class="card-meta"><span class="stars">★★★★☆</span> <span>⏰ 2026年12月02日 2026年12月1日 17:37</span></div>
+<div class="logic">腾讯前三季度资本开支1661亿（接近过去三年总和）但算力仍吃紧，阿里CEO称"算力还会紧缺两年"，字节AI投入行业头部。这与"英伟达芯片租赁价暴跌40%"形成尖锐对立——国内算力紧缺vs海外租赁价下跌，反映"中国算力供给受制于芯片管制"的结构性矛盾。传导链条：国内算力紧缺→国产算力（昇腾）需求刚性→DeepSeek开源昇腾的经济性优势凸显。</div>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- <strong>国内视角</strong>：利好国产算力链（昇腾生态、液冷、光通信），但需与"租赁价暴跌"辩证看待——国内紧缺是"供给受限"（芯片管制），海外下跌是"供给放量"（英伟达产能释放），两者逻辑不同。腾讯"要求员工使用自研混元模型"、阿里"算力紧缺两年"的表态，验证国内AI算力需求的真实性。资金面，国产算力链（DeepSeek昇腾生态）是"真需求"逻辑，与算力租赁"伪逻辑"形成对比。</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- <strong>国际视角</strong>：中国算力紧缺与海外租赁价下跌的"剪刀差"，反映全球AI算力市场的"分裂"——美国芯片管制使中国算力供给刚性，国产替代是唯一出路。外资对中国AI资产的定价将更看重"国产算力自主"的进展（DeepSeek开源昇腾是关键里程碑）。</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- <strong>受益方向及个股</strong>:</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">1. <strong>国产算力（昇腾生态）</strong>: 拓维信息(002261)、常山北明(000158)、神州数码(000034)</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">2. <strong>液冷/光通信（算力基建）</strong>: 申菱环境(301018)、中际旭创(300308)</p>
+<h4>韭研公社热议</h4><p style="font-size:14px;margin:2px 0 6px 16px;line-height:1.5">社区讨论"国内算力紧缺vs海外租赁价暴跌，到底信谁"——多数认为"国内紧缺是芯片管制导致，国产算力逻辑更硬"；分歧在于"昇腾产能能否满足需求"。</p>
+<h4>券商研报视角</h4><p style="font-size:14px;margin:2px 0 6px 16px;line-height:1.5">卖方普遍强调"国内算力紧缺"的持续性，推荐国产算力链，但对"昇腾产能瓶颈"提示不足。</p>
+<h4>持续性判断</h4><p style="font-size:14px;margin:2px 0 6px 16px;line-height:1.5">中期主线（国产算力自主的长期逻辑）</p>
+</div>
+<div class="analysis-card">
+<div class="card-title">14. <span class="card-level">C级</span> 金力永磁具身机器人电机转子获世界知名科技公司定点</div>
+<div class="card-meta"><span class="stars">★★★☆☆</span> <span>⏰ 2026年12月02日 2026年12月1日 17:46</span></div>
+<div class="logic">金力永磁具身机器人电机转子模组产品加工精度达微米级，获世界知名科技公司定点，2027年产能规划5-6万吨。这是机器人链"真订单"落地——与光洋股份"机器人业务占比1.06%"、飞亚达"不足5%"形成对比。传导链条：定点→量产→稀土永磁需求→稀土板块（今日逆势涨停）的产业注脚。</div>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- <strong>国内视角</strong>：直接利好稀土永磁（金力永磁、北方稀土、中科磁业），今日稀土永磁概念逆势拉升（九菱科技30CM涨停、中科磁业20CM涨停、北方稀土涨停）已有反应。机器人链"真订单"（金力永磁定点）与"伪概念"（光洋股份、飞亚达澄清）分化，资金流向有实质业务支撑的标的。与智元机器人600亿估值融资形成"机器人产业化"共振。</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- <strong>国际视角</strong>：具身机器人是全球AI"物理落地"的核心方向（英伟达物理AI、特斯拉Optimus），金力永磁获"世界知名科技公司"定点（市场猜测特斯拉），是中国机器人链"全球化"的信号。稀土永磁是中国优势产业，机器人需求打开第二增长曲线，外资对稀土板块的定价从"周期"转向"成长"。</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- <strong>受益方向及个股</strong>:</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">1. <strong>稀土永磁（机器人+新能源双驱动）</strong>: 金力永磁(300748)、北方稀土(600111)、中科磁业(301141)</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">2. <strong>机器人核心零部件</strong>: 关注有实际定点的标的（绿的谐波、双环传动）</p>
+<h4>韭研公社热议</h4><p style="font-size:14px;margin:2px 0 6px 16px;line-height:1.5">社区讨论"金力永磁的定点是不是特斯拉"——多数认为"世界知名科技公司大概率是特斯拉Optimus"；分歧在于"机器人量产时间表"。</p>
+<h4>券商研报视角</h4><p style="font-size:14px;margin:2px 0 6px 16px;line-height:1.5">卖方机器人团队看好"具身机器人产业化1-10阶段"，金力永磁定点是"真订单"验证，预期差在于"机器人对稀土永磁需求的弹性测算"。</p>
+<h4>持续性判断</h4><p style="font-size:14px;margin:2px 0 6px 16px;line-height:1.5">中期主线（机器人产业化的长期趋势）</p>
+</div>
+<div class="analysis-card">
+<div class="card-title">15. <span class="card-level">B级</span> 收评：创业板跌2.88%，成交额缩量4242亿，超3900股下跌</div>
+<div class="card-meta"><span class="stars">★★★☆☆</span> <span>⏰ 2026年12月02日 2026年12月1日 15:02</span></div>
+<div class="logic">市场震荡调整，科创50跌超3%，创业板跌2.88%，成交额1.9万亿（缩量4242亿），超3900股下跌。但房地产（万科A涨停）、稀土永磁（九菱科技30CM涨停）逆势走强。这是"缩量调整+结构分化"的典型特征——高位连板股退潮（连板晋级率仅一成），资金向有基本面支撑的板块（地产、稀土）切换。传导链条：缩量→存量博弈→结构分化→"去伪存真"。</div>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- <strong>国内视角</strong>：缩量调整反映市场情绪谨慎（等待中央经济工作会议政策信号），但尾盘ETF放量托底显示下行空间有限。结构上，房地产（万科A涨停，政策预期）、稀土永磁（机器人+新能源，基本面支撑）逆势走强，与AI算力租赁（行云科技暴雷）、短剧（监管收紧）形成"新旧切换"。资金面，两融重回2.2万亿（降保证金首日），杠杆资金活跃但集中于有逻辑的板块。</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- <strong>国际视角</strong>：A股逆全球科技股狂欢（费半+5%）而调整，反映"中国资产定价的独立性"——外资对中国AI叙事更谨慎（算力租赁暴雷、监管收紧），但对"国产算力自主"（DeepSeek昇腾）和"机器人产业化"（金力永磁）的长期逻辑认可。人民币汇率稳定（6.65），为结构性行情提供外部条件。</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">- <strong>受益方向及个股</strong>:</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">1. <strong>逆势走强（地产/稀土）</strong>: 万科A(000002)、北方稀土(600111)</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5">2. <strong>规避高位连板退潮</strong>: 证通电子(002197)等澄清概念股</p>
+<h4>韭研公社热议</h4><p style="font-size:14px;margin:2px 0 6px 16px;line-height:1.5">社区讨论"缩量调整是洗盘还是变盘"——多数认为"ETF托底+两融回升，指数下行空间有限，但结构分化极致"；分歧在于"地产涨停是否可持续"。</p>
+<h4>券商研报视角</h4><p style="font-size:14px;margin:2px 0 6px 16px;line-height:1.5">卖方策略团队认为"市场进入验证期，业绩兑现是核心"，推荐"有订单支撑的AI算力（昇腾生态）、机器人（稀土永磁）、地产（政策预期）"。</p>
+<h4>持续性判断</h4><p style="font-size:14px;margin:2px 0 6px 16px;line-height:1.5">3-5天事件驱动（缩量调整后的结构切换，需观察政策信号）</p>
+<p style="font-size:14px;margin:2px 0;line-height:1.5"><strong>风险提示</strong>：以上分析基于公开信息，不构成投资建议。需重点关注：1）英伟达芯片租赁价暴跌的后续发酵；2）算力租赁板块信用风险扩散；3）美联储加息预期（12月概率88.9%）对全球成长股估值的压制；4）中央经济工作会议政策信号。</p>
+</div>
+<h2 class="section-title">三、全量电报列表（精简）</h2>
+<table class="telegram-table">
+<thead><tr>
+<th class="">序号</th>
+<th class="">时间</th>
+<th class="">Lv</th>
+<th class="">分享</th>
+<th class="">评论</th>
+<th class="">内容摘要40字</th>
+</tr></thead>
+<tbody>
+<tr>
+<td class=""><span class="rank-num">1</span></td>
+<td class="">20:36</td>
+<td class=""><span class="tag tag-b">B</span></td>
+<td class="">4884</td>
+<td class="">223</td>
+<td class="content-col">【DeepSeek开源生产级昇腾推理代码：新一代国产算力按最高标准提供AI推理服</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">2</span></td>
+<td class="">06:04</td>
+<td class=""><span class="tag tag-b">B</span></td>
+<td class="">2541</td>
+<td class="">5</td>
+<td class="content-col">【周三你需要知道的隔夜全球要闻：美国政府或将入股英伟达，欧美股市全线上涨、道指日</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">3</span></td>
+<td class="">23:56</td>
+<td class=""><span class="tag tag-b">B</span></td>
+<td class="">2269</td>
+<td class="">48</td>
+<td class="content-col">【广电总局部署微短剧专项治理：整治拜金炫富、不良婚恋、渲染暴力、封建糟粕等低俗内</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">4</span></td>
+<td class="">18:00</td>
+<td class=""><span class="tag tag-b">B</span></td>
+<td class="">1908</td>
+<td class="">42</td>
+<td class="content-col">【英伟达盘前拉升现涨2% 消息称特朗普提出了美国政府入股英伟达的想法】财联社12</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">5</span></td>
+<td class="">20:44</td>
+<td class=""><span class="tag tag-b">B</span></td>
+<td class="">1390</td>
+<td class="">78</td>
+<td class="content-col">【行云科技：受上游供应商供应情况影响 或与迈信林解除算力服务器销售协议】财联社1</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">6</span></td>
+<td class="">08:01</td>
+<td class=""><span class="tag tag-b">B</span></td>
+<td class="">1370</td>
+<td class="">2</td>
+<td class="content-col">【财联社12月2日早间新闻精选】  1、伯克希尔·哈撒韦公司当地时间12月1日发</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">7</span></td>
+<td class="">21:02</td>
+<td class=""><span class="tag tag-b">B</span></td>
+<td class="">1217</td>
+<td class="">6</td>
+<td class="content-col">【美股盘前要闻一览：英伟达及合作伙伴拟在美生产5000亿美元AI基础设施；晶圆级</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">8</span></td>
+<td class="">19:36</td>
+<td class=""><span class="tag tag-b">B</span></td>
+<td class="">964</td>
+<td class="">39</td>
+<td class="content-col">【英伟达盘前涨幅扩大至5% AI产业链多领域合作进展密集落地】财联社12月1日电</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">9</span></td>
+<td class="">21:46</td>
+<td class=""><span class="tag tag-b">B</span></td>
+<td class="">990</td>
+<td class="">5</td>
+<td class="content-col">【财联社12月1日晚间新闻精选】 1、外交部：中方决定将对法国等49国单方面免签</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">10</span></td>
+<td class="">15:02</td>
+<td class=""><span class="tag tag-b">B</span></td>
+<td class="">796</td>
+<td class="">70</td>
+<td class="content-col">【收评：创业板指震荡调整跌2.88% 沪深两市成交额萎缩超4200亿】财联社12</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">11</span></td>
+<td class="">05:00</td>
+<td class=""><span class="tag tag-b">B</span></td>
+<td class="">844</td>
+<td class="">8</td>
+<td class="content-col">【美股收盘：三大指数集体收涨、道指日线六连涨 存储芯片、光通信股大涨】财联社12</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">12</span></td>
+<td class="">15:03</td>
+<td class=""><span class="tag tag-b">B</span></td>
+<td class="">786</td>
+<td class="">42</td>
+<td class="content-col">【尾盘多只宽基ETF显著放量 中证1000ETF南方（512100）15分钟成交</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">13</span></td>
+<td class="">18:02</td>
+<td class=""><span class="tag tag-b">B</span></td>
+<td class="">686</td>
+<td class="">24</td>
+<td class="content-col">【英伟达及合作伙伴计划在美国生产最高5000亿美元AI基础设施】财联社12月1日</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">14</span></td>
+<td class="">17:21</td>
+<td class=""><span class="tag tag-b">B</span></td>
+<td class="">674</td>
+<td class="">18</td>
+<td class="content-col">【英伟达高端芯片租赁价暴跌40% "大空头"警告：下跌或才刚开始】财联社12月1</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">15</span></td>
+<td class="">21:02</td>
+<td class=""><span class="tag tag-b">B</span></td>
+<td class="">547</td>
+<td class="">28</td>
+<td class="content-col">【华勤技术：拟定增募资不超50亿元 投建面向大规模AI集群的算力基础设施等项目】</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">16</span></td>
+<td class="">18:03</td>
+<td class=""><span class="tag tag-b">B</span></td>
+<td class="">559</td>
+<td class="">11</td>
+<td class="content-col">【英伟达与SpaceX合作 将Vera Rubin NVL72计算平台引入太空】</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">17</span></td>
+<td class="">22:05</td>
+<td class=""><span class="tag tag-b">B</span></td>
+<td class="">488</td>
+<td class="">0</td>
+<td class="content-col">【12月1日周二《新闻联播》要闻18条】财联社12月1日电，今天《新闻联播》主要</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">18</span></td>
+<td class="">20:52</td>
+<td class=""><span class="tag tag-b">B</span></td>
+<td class="">407</td>
+<td class="">18</td>
+<td class="content-col">【迈信林：解除与行云科技8.9亿元采购合同 要求返还订金2.67亿元】财联社12</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">19</span></td>
+<td class="">15:21</td>
+<td class=""><span class="tag tag-b">B</span></td>
+<td class="">383</td>
+<td class="">0</td>
+<td class="content-col">【外交部：中方决定将对法国等49国单方面免签政策延长至2028年12月31日】财</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">20</span></td>
+<td class="">22:30</td>
+<td class=""><span class="tag tag-b">B</span></td>
+<td class="">346</td>
+<td class="">10</td>
+<td class="content-col">【美股纳指高开0.3% 英伟达涨超3% 芯片股普涨】财联社12月1日电，美股三大</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">21</span></td>
+<td class="">17:48</td>
+<td class=""><span class="tag tag-b">B</span></td>
+<td class="">304</td>
+<td class="">34</td>
+<td class="content-col">【5连板证通电子：目前未与华为公司就昇腾、欧拉业务领域开展合作】财联社12月1日</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">22</span></td>
+<td class="">16:55</td>
+<td class=""><span class="tag tag-b">B</span></td>
+<td class="">325</td>
+<td class="">2</td>
+<td class="content-col">【三六零：张海龙申请辞任董事会秘书职务 同意谢成佰接任】财联社12月1日电，三六</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">23</span></td>
+<td class="">19:09</td>
+<td class=""><span class="tag tag-b">B</span></td>
+<td class="">307</td>
+<td class="">5</td>
+<td class="content-col">【英伟达美股盘前涨超4% 与SpaceX合作推出太空计算平台】财联社12月1日电</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">24</span></td>
+<td class="">15:18</td>
+<td class=""><span class="tag tag-b">B</span></td>
+<td class="">302</td>
+<td class="">7</td>
+<td class="content-col">【12月1日涨停分析】财联社12月1日电，今日全市场共65股涨停，连板股总数21</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">25</span></td>
+<td class="">07:59</td>
+<td class=""><span class="tag tag-b">B</span></td>
+<td class="">254</td>
+<td class="">2</td>
+<td class="content-col">【投资日历：周三资本市场大事提醒】 ①今日共有1只新股申购，为北交所的邦泽创科（</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">26</span></td>
+<td class="">23:08</td>
+<td class=""><span class="tag tag-b">B</span></td>
+<td class="">244</td>
+<td class="">9</td>
+<td class="content-col">【WTI原油期货涨幅扩大至5%】财联社12月1日电，国际油价持续走高，WTI原油</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">27</span></td>
+<td class="">19:32</td>
+<td class=""><span class="tag tag-b">B</span></td>
+<td class="">236</td>
+<td class="">10</td>
+<td class="content-col">【莲花控股：近期使用自有资金及外部融资大额采购服务器设备 将对公司日常资金周转带</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">28</span></td>
+<td class="">02:40</td>
+<td class=""><span class="tag tag-b">B</span></td>
+<td class="">231</td>
+<td class="">4</td>
+<td class="content-col">【OpenAI预计今年现金消耗将飙升至450亿美元 远高于年初预计的250亿美元</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">29</span></td>
+<td class="">03:21</td>
+<td class=""><span class="tag tag-b">B</span></td>
+<td class="">226</td>
+<td class="">7</td>
+<td class="content-col">【费城半导体指数日内涨幅扩大至5%】财联社12月2日电，费城半导体指数日内涨幅扩</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">30</span></td>
+<td class="">17:34</td>
+<td class=""><span class="tag tag-b">B</span></td>
+<td class="">217</td>
+<td class="">0</td>
+<td class="content-col">【中方将对49国单方面免签政策延期至2028年底 名单公布】财联社12月1日电，</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">31</span></td>
+<td class="">18:45</td>
+<td class=""><span class="tag tag-b">B</span></td>
+<td class="">182</td>
+<td class="">5</td>
+<td class="content-col">【申菱环境：拟投资20亿元建设新一代液冷算力基础设施智造基地项目】财联社12月1</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">32</span></td>
+<td class="">19:44</td>
+<td class=""><span class="tag tag-b">B</span></td>
+<td class="">150</td>
+<td class="">6</td>
+<td class="content-col">【嘉和美康：因涉嫌信息披露违法违规被证监会立案】财联社12月1日电，嘉和美康(6</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">33</span></td>
+<td class="">17:09</td>
+<td class=""><span class="tag tag-b">B</span></td>
+<td class="">144</td>
+<td class="">2</td>
+<td class="content-col">【南凌科技：签署5.15亿元高性能服务器采购合同 拟用于开展算力设备供应业务】财</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">34</span></td>
+<td class="">18:04</td>
+<td class=""><span class="tag tag-b">B</span></td>
+<td class="">133</td>
+<td class="">8</td>
+<td class="content-col">【天孚通信：截至11月30日已累计回购102万股耗资1.26亿元 成交价103.</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">35</span></td>
+<td class="">18:38</td>
+<td class=""><span class="tag tag-b">B</span></td>
+<td class="">119</td>
+<td class="">11</td>
+<td class="content-col">【胜宏科技：截至11月30日耗资1503万元累计回购12万股 成交价114.88</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">36</span></td>
+<td class="">20:41</td>
+<td class=""><span class="tag tag-b">B</span></td>
+<td class="">124</td>
+<td class="">3</td>
+<td class="content-col">【硕世生物：控股股东相关案件被立案侦查】财联社12月1日电，硕世生物(68839</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">37</span></td>
+<td class="">18:10</td>
+<td class=""><span class="tag tag-b">B</span></td>
+<td class="">114</td>
+<td class="">13</td>
+<td class="content-col">财联社12月1日电，英伟达盘前涨幅扩大至3.3%。</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">38</span></td>
+<td class="">15:22</td>
+<td class=""><span class="tag tag-b">B</span></td>
+<td class="">76</td>
+<td class="">0</td>
+<td class="content-col">【外交部：中方将就中朝关系和共同关心的问题同朝方交换意见】财联社12月1日电，外</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">39</span></td>
+<td class="">08:40</td>
+<td class=""><span class="tag tag-b">B</span></td>
+<td class="">24</td>
+<td class="">1</td>
+<td class="content-col">【韩国KOSPI指数涨幅扩大至3%】财联社12月2日电，韩国KOSPI指数涨幅扩</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">40</span></td>
+<td class="">07:06</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">11333</td>
+<td class="">468</td>
+<td class="content-col">【沃伦·巴菲特去世 享年96岁】财联社12月2日电，伯克希尔·哈撒韦公司当地时间</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">41</span></td>
+<td class="">17:37</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">465</td>
+<td class="">18</td>
+<td class="content-col">【算力告急 腾讯、阿里、字节、DeepSeek密集出招】财联社12月1日电，腾讯</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">42</span></td>
+<td class="">19:59</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">235</td>
+<td class="">1</td>
+<td class="content-col">【英伟达加码全栈AI布局 从算力基础设施向模型、智能体及物理AI延伸】财联社12</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">43</span></td>
+<td class="">18:23</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">211</td>
+<td class="">3</td>
+<td class="content-col">【英伟达推出轨道数据中心基础设施 利用太空太阳能和辐射散热】财联社12月1日电，</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">44</span></td>
+<td class="">01:53</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">201</td>
+<td class="">1</td>
+<td class="content-col">【特朗普：美国已无意与伊朗达成协议以结束冲突】财联社12月2日电，美国总统特朗普</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">45</span></td>
+<td class="">15:33</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">173</td>
+<td class="">0</td>
+<td class="content-col">【今日投资舆情热点】 1）医药生物：工信部等四部门联合印发《生物制造产业发展“十</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">46</span></td>
+<td class="">18:22</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">145</td>
+<td class="">1</td>
+<td class="content-col">【英伟达将Vera Rubin计算系统改造为太空版本 体积缩至地面系统三分之一】</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">47</span></td>
+<td class="">22:26</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">130</td>
+<td class="">0</td>
+<td class="content-col">【马斯克称SpaceX与英伟达联合开发太空超级计算平台 性能将显著高于标准Ver</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">48</span></td>
+<td class="">06:10</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">125</td>
+<td class="">2</td>
+<td class="content-col">【美联储12月加息25个基点的概率为88.9%】财联社12月2日电，据CME“美</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">49</span></td>
+<td class="">21:25</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">115</td>
+<td class="">0</td>
+<td class="content-col">【益海嘉里金龙鱼公告：不认可二审裁定 依法全力支持广州益海申诉】12月1日，益海</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">50</span></td>
+<td class="">23:01</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">113</td>
+<td class="">0</td>
+<td class="content-col">【美国10月职位空缺数升至773.9万 高于所有预期】财联社12月1日电，美国劳</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">51</span></td>
+<td class="">21:07</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">104</td>
+<td class="">8</td>
+<td class="content-col">【3连板先导基电：SOFC业务未签署正式采购订单 市场传闻内容与公司实际业务不符</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">52</span></td>
+<td class="">18:08</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">103</td>
+<td class="">3</td>
+<td class="content-col">【英伟达：美光宣布在美国投资超2500亿美元建设先进半导体制造及研发设施】财联社</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">53</span></td>
+<td class="">16:02</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">104</td>
+<td class="">1</td>
+<td class="content-col">【12月1日连板股分析：连板股晋级率仅一成 高位人气股大面积下挫】今日共65股涨</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">54</span></td>
+<td class="">23:35</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">102</td>
+<td class="">0</td>
+<td class="content-col">【摩根资管：美联储加息前 目前美国债券市场“好得不能再好”】财联社12月1日电，</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">55</span></td>
+<td class="">17:46</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">87</td>
+<td class="">3</td>
+<td class="content-col">【金力永磁：具身机器人电机转子模组产品获世界知名科技公司定点】财联社12月1日电</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">56</span></td>
+<td class="">16:18</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">86</td>
+<td class="">3</td>
+<td class="content-col">【豆包工作医生工作台全面上线：十余项专业技能覆盖临床循证、科研与科普】财联社12</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">57</span></td>
+<td class="">22:03</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">88</td>
+<td class="">1</td>
+<td class="content-col">【奔驰与Meta达成战略合作 将AI眼镜融入汽车数字化体验】财联社12月1日电，</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">58</span></td>
+<td class="">18:12</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">86</td>
+<td class="">1</td>
+<td class="content-col">【英伟达Groq 3 LPX实现量子纠错突破 解码准确率提高5倍、速度提升14倍</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">59</span></td>
+<td class="">23:12</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">87</td>
+<td class="">0</td>
+<td class="content-col">【美国制造业保持扩张势头 新订单和招聘增长提供支撑】财联社12月1日电，美国制造</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">60</span></td>
+<td class="">23:04</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">84</td>
+<td class="">2</td>
+<td class="content-col">【美国国债收益率在经济数据公布后走高 10年期收益率升至5.016%】财联社12</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">61</span></td>
+<td class="">05:54</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">84</td>
+<td class="">1</td>
+<td class="content-col">【美国利率未平仓合约显示：交易员押注美联储最快于2027年底降息】财联社12月2</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">62</span></td>
+<td class="">01:03</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">85</td>
+<td class="">0</td>
+<td class="content-col">【英伟达携手富士康在休斯敦生产模块化AI计算单元 预计2027年初交付】财联社1</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">63</span></td>
+<td class="">06:03</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">82</td>
+<td class="">0</td>
+<td class="content-col">财联社12月2日电，国际贵金属期货普遍收跌，COMEX黄金期货跌0.92%，报3</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">64</span></td>
+<td class="">18:05</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">81</td>
+<td class="">0</td>
+<td class="content-col">【英伟达：AI基础设施建设预计2026年为美国GDP贡献4850亿美元 支持超1</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">65</span></td>
+<td class="">03:33</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">78</td>
+<td class="">2</td>
+<td class="content-col">【国际原油期货结算价大涨近5%】财联社12月2日电，国际原油期货结算价大涨近5%</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">66</span></td>
+<td class="">08:20</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">79</td>
+<td class="">1</td>
+<td class="content-col">【中信建投：海外AI产业链企稳 国产算力迎来密集利好】财联社12月2日电，中信建</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">67</span></td>
+<td class="">07:53</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">75</td>
+<td class="">2</td>
+<td class="content-col">【AI算力建设催生高端电子树脂需求 多家上市公司抛扩产计划】财联社12月2日电，</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">68</span></td>
+<td class="">15:46</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">77</td>
+<td class="">0</td>
+<td class="content-col">【《虚拟电厂参与电力市场交易工作指引》印发：推动虚拟电厂调节能力分级】财联社12</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">69</span></td>
+<td class="">01:50</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">77</td>
+<td class="">0</td>
+<td class="content-col">【亚马逊推出6款全新Graviton5实例和Nitro V7】财联社12月2日电</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">70</span></td>
+<td class="">18:10</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">71</td>
+<td class="">5</td>
+<td class="content-col">【英伟达扩展本地AI系统生态 推动开源模型及智能体在设备端安全运行】财联社12月</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">71</span></td>
+<td class="">18:13</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">75</td>
+<td class="">1</td>
+<td class="content-col">【英伟达与美国东北大学计划建设6G超算测试平台 可服务最多3000名研究人员】财</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">72</span></td>
+<td class="">23:12</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">75</td>
+<td class="">0</td>
+<td class="content-col">【蔚来李斌：大圆柱电池明年四季度投产 目标2028年全部电池包切换为大圆柱方案】</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">73</span></td>
+<td class="">23:49</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">74</td>
+<td class="">0</td>
+<td class="content-col">【查克·舒默当选美国国会参议院多数党领袖】财联社12月1日电，民主党人查克·舒默</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">74</span></td>
+<td class="">23:00</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">74</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，美国11月份ISM制造业指数降至55.4，预估为55.0。</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">75</span></td>
+<td class="">06:50</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">74</td>
+<td class="">0</td>
+<td class="content-col">【赎回冲击或接近尾声 债市延续回暖势头】财联社12月2日电，12月首个交易日，债</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">76</span></td>
+<td class="">18:11</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">72</td>
+<td class="">1</td>
+<td class="content-col">【英伟达与Cerebras合作加速AI智能体推理 采用双阶段计算架构】财联社12</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">77</span></td>
+<td class="">18:08</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">73</td>
+<td class="">0</td>
+<td class="content-col">【英伟达推出Aerial Sense开源技术 利用5G和6G信号实现无线感知】财</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">78</span></td>
+<td class="">23:53</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">73</td>
+<td class="">0</td>
+<td class="content-col">【美国天然气期货日内大涨6%】财联社12月1日电，美国天然气期货日内大涨6%，现</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">79</span></td>
+<td class="">18:09</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">69</td>
+<td class="">3</td>
+<td class="content-col">【英伟达：德州仪器计划投资超600亿美元建设美国芯片工厂】财联社12月1日电，英</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">80</span></td>
+<td class="">22:45</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">72</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，美国11月份制造业采购经理指数报53.8，初步数据为54.5</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">81</span></td>
+<td class="">22:39</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">68</td>
+<td class="">2</td>
+<td class="content-col">财联社12月1日电，英伟达首席财务官表示，没有证据表明AI支出正在见顶。AI企业</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">82</span></td>
+<td class="">15:56</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">69</td>
+<td class="">1</td>
+<td class="content-col">【机构：2026年全球半导体市场规模达1.8万亿美元 2027年冲击2.6万亿美</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">83</span></td>
+<td class="">00:15</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">69</td>
+<td class="">1</td>
+<td class="content-col">财联社12月2日电，特朗普称今天将签署一项重大贸易协议。</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">84</span></td>
+<td class="">16:04</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">68</td>
+<td class="">1</td>
+<td class="content-col">【中钨高新：实控人中国五矿筹划无偿划转公司30.6%股份】财联社12月1日电，中</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">85</span></td>
+<td class="">05:00</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">68</td>
+<td class="">1</td>
+<td class="content-col">【利弗莫尔中概股龙头指数收涨1.44%】财联社12月2日电，利弗莫尔中概股龙头指</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">86</span></td>
+<td class="">22:56</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">69</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，Cerebras日内涨幅扩大至25%。</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">87</span></td>
+<td class="">15:03</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">67</td>
+<td class="">1</td>
+<td class="content-col">【ETF两市成交额5679.84亿 同比减少1294.72亿】财联社12月1日电</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">88</span></td>
+<td class="">15:51</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">67</td>
+<td class="">0</td>
+<td class="content-col">【两部门：支持具备条件的地区探索虚拟电厂报量报价参与实时现货市场】财联社12月1</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">89</span></td>
+<td class="">07:54</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">63</td>
+<td class="">3</td>
+<td class="content-col">【苹果CEO特努斯悼念巴菲特：他是我们所有人向往成为的那种领导者】财联社12月2</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">90</span></td>
+<td class="">19:27</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">66</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，Cerebras Systems美股盘前上涨18%，此前公司</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">91</span></td>
+<td class="">22:12</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">66</td>
+<td class="">0</td>
+<td class="content-col">【瑞银将2027年黄金年均价格预测从每盎司4800美元下调至4600美元】财联社</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">92</span></td>
+<td class="">01:15</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">66</td>
+<td class="">0</td>
+<td class="content-col">【谷歌推出全新开放模型CellGemma】财联社12月2日电，谷歌推出全新开放模</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">93</span></td>
+<td class="">20:18</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">65</td>
+<td class="">0</td>
+<td class="content-col">【泰达股份：拟5.95亿元收购四家固废公司100%股权】财联社12月1日电，泰达</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">94</span></td>
+<td class="">20:52</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">65</td>
+<td class="">0</td>
+<td class="content-col">【美国人口今年料出现历史上首次下降 移民净流出成主因】财联社12月1日电，受特朗</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">95</span></td>
+<td class="">06:01</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">65</td>
+<td class="">0</td>
+<td class="content-col">【周三（12月2日）重点关注财经事件和经济数据】 ①08:30 澳大利亚第三季度</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">96</span></td>
+<td class="">15:15</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">63</td>
+<td class="">2</td>
+<td class="content-col">【耐克官方奥莱店将关闭 耐克在华渠道持续调整】财联社12月1日电，天猫NIKE官</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">97</span></td>
+<td class="">18:07</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">63</td>
+<td class="">1</td>
+<td class="content-col">【英伟达推出两项数据中心认证 涵盖供电冷却及机架安装】财联社12月1日电，英伟达</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">98</span></td>
+<td class="">08:01</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">63</td>
+<td class="">1</td>
+<td class="content-col">财联社12月2日电，韩国KOSPI指数开盘上涨1.9%报5383.17点。日经2</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">99</span></td>
+<td class="">18:11</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">64</td>
+<td class="">0</td>
+<td class="content-col">【英伟达推出cuPlasma软件 加速聚变能源研究】财联社12月1日电，英伟达推</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">100</span></td>
+<td class="">15:30</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">57</td>
+<td class="">6</td>
+<td class="content-col">【“中餐”申遗成功】财联社12月1日电，我国申报的“中餐——中国人关于食物烹饪及</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">101</span></td>
+<td class="">18:06</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">63</td>
+<td class="">0</td>
+<td class="content-col">【英伟达推出cuPlasma计算库 加速核聚变研究及新能源开发】财联社12月1日</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">102</span></td>
+<td class="">19:35</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">62</td>
+<td class="">0</td>
+<td class="content-col">【比亚迪：2026年11月新能源汽车销量50.02万辆】财联社12月1日电，比亚</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">103</span></td>
+<td class="">19:09</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">62</td>
+<td class="">0</td>
+<td class="content-col">【东阳光：控股股东一致行动人拟增持5亿至10亿元股份】财联社12月1日电，东阳光</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">104</span></td>
+<td class="">18:07</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">60</td>
+<td class="">2</td>
+<td class="content-col">【英伟达：美国数据中心投资有望带动超30万个制造业就业岗位】财联社12月1日电，</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">105</span></td>
+<td class="">21:45</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">62</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，美国天然气期货涨幅扩大至5%，报每百万英热单位3.55美元。</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">106</span></td>
+<td class="">02:18</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">62</td>
+<td class="">0</td>
+<td class="content-col">财联社12月2日电，周二（12月1日），美联储隔夜逆回购协议（RRP）使用规模为</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">107</span></td>
+<td class="">19:37</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">57</td>
+<td class="">4</td>
+<td class="content-col">【2连板吉大正元：截至目前 公司没有抗量子密码方面的收入】财联社12月1日电，吉</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">108</span></td>
+<td class="">19:40</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">58</td>
+<td class="">3</td>
+<td class="content-col">【光洋股份：目前机器人零部件相关业务尚处于市场拓展阶段 前三季度营收占比仅为1.</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">109</span></td>
+<td class="">15:08</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">61</td>
+<td class="">0</td>
+<td class="content-col">【上海：重点推进旧住房成套改造 加大城镇危旧住房排查和改造力度】财联社12月1日</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">110</span></td>
+<td class="">02:09</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">59</td>
+<td class="">1</td>
+<td class="content-col">【谷歌基础设施负责人：公司预计将建立更多合作伙伴关系来销售其TPU芯片】财联社1</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">111</span></td>
+<td class="">03:57</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">60</td>
+<td class="">0</td>
+<td class="content-col">【特朗普：土耳其将放弃俄S-400以换取美F-35】财联社12月2日电，美国总统</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">112</span></td>
+<td class="">07:48</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">58</td>
+<td class="">1</td>
+<td class="content-col">【电子布供需紧平衡延续 企业聚力特种高端赛道】财联社12月2日电，近期，电子布概</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">113</span></td>
+<td class="">15:48</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">59</td>
+<td class="">0</td>
+<td class="content-col">【《虚拟电厂参与电力市场交易工作指引》印发：虚拟电厂自主参与电力市场交易】财联社</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">114</span></td>
+<td class="">17:59</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">55</td>
+<td class="">3</td>
+<td class="content-col">【美的集团：截至12月1日完成121.06亿元回购并注销减少注册资本】财联社12</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">115</span></td>
+<td class="">21:12</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">56</td>
+<td class="">2</td>
+<td class="content-col">【CrowdStrike与AWS扩大战略合作 达成数十亿美元承诺以保障全球AI安</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">116</span></td>
+<td class="">04:15</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">57</td>
+<td class="">1</td>
+<td class="content-col">财联社12月2日电，参议员Kennedy称，卢特尼克不再愿意出席听证会。</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">117</span></td>
+<td class="">23:13</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">58</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，Coinbase表示，Anthropic的量子计算研究成果不</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">118</span></td>
+<td class="">18:36</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">55</td>
+<td class="">2</td>
+<td class="content-col">【6天4板天创股份：“公司拥有美国Drake高精度螺纹磨床资源”为不实信息】财联</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">119</span></td>
+<td class="">02:56</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">57</td>
+<td class="">0</td>
+<td class="content-col">【古特雷斯称不会留任联合国秘书长】财联社12月2日电，联合国秘书长古特雷斯当地时</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">120</span></td>
+<td class="">07:03</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">57</td>
+<td class="">0</td>
+<td class="content-col">财联社12月2日电，据报道，韩国考虑将市净率0.85倍设为股市救市基金启动门槛。</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">121</span></td>
+<td class="">06:46</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">57</td>
+<td class="">0</td>
+<td class="content-col">【北京前11个月二手房成交量达近10年同期次高】财联社12月2日电，据北京市住建</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">122</span></td>
+<td class="">00:28</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">55</td>
+<td class="">1</td>
+<td class="content-col">财联社12月2日电，特朗普表示，希望伊朗战争能够长期结束，而非短期结束。</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">123</span></td>
+<td class="">19:18</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">56</td>
+<td class="">0</td>
+<td class="content-col">【英伟达新设首席合规官 要向黄仁勋汇报】财联社12月1日电，美东时间周一，英伟达</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">124</span></td>
+<td class="">21:00</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">56</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，国内商品期货夜盘开盘多数上涨，丙烯涨2.64%，沪银涨2.4</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">125</span></td>
+<td class="">05:07</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">56</td>
+<td class="">0</td>
+<td class="content-col">【迈威尔科技2027财年Q3营收31.55亿美元 同比增长52%】财联社12月2</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">126</span></td>
+<td class="">18:19</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">55</td>
+<td class="">0</td>
+<td class="content-col">【蔚来发布2026第三季度财报，净利润8.4亿元，连续四个季度盈利】财联社12月</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">127</span></td>
+<td class="">18:42</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">55</td>
+<td class="">0</td>
+<td class="content-col">【银河证券首席经济学家章俊：本轮AI调整是中场休息 而非终场哨声】财联社12月1</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">128</span></td>
+<td class="">23:20</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">50</td>
+<td class="">4</td>
+<td class="content-col">【美股三大股指回落 道指转跌】财联社12月1日电，美股三大股指回落，道琼斯指数跌</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">129</span></td>
+<td class="">15:10</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">54</td>
+<td class="">0</td>
+<td class="content-col">【上海：到2030年 人民群众关切的住房质量痛点和功能短板问题得到有效解决】财联</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">130</span></td>
+<td class="">17:03</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">54</td>
+<td class="">0</td>
+<td class="content-col">【四川省政府原党组成员、副省长，省公安厅原党委书记、厅长叶寒冰一审被判死缓】12</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">131</span></td>
+<td class="">20:33</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">54</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，美国10年期国债收益率回升至5%以上，日内上涨7.5个基点。</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">132</span></td>
+<td class="">16:16</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">50</td>
+<td class="">2</td>
+<td class="content-col">【君正股份：存储产品在海外收入占比超过60%】财联社12月1日电，君正股份在互动</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">133</span></td>
+<td class="">21:27</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">51</td>
+<td class="">1</td>
+<td class="content-col">【蔚来：内存等原材料涨价 Q3单车成本环比又涨2000元】财联社12月1日电，蔚</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">134</span></td>
+<td class="">18:38</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">52</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，Cerebras盘前涨幅扩大至13%，消息面上，英伟达与Ce</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">135</span></td>
+<td class="">03:08</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">52</td>
+<td class="">0</td>
+<td class="content-col">【在岸人民币兑美元较周一夜盘收盘跌104点】财联社12月2日电，在岸人民币兑美元</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">136</span></td>
+<td class="">20:27</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">52</td>
+<td class="">0</td>
+<td class="content-col">【商务部新闻发言人就美国发布中国商业风险提示答记者问】财联社12月1日电，商务部</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">137</span></td>
+<td class="">17:54</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">47</td>
+<td class="">4</td>
+<td class="content-col">【通富微电：拟1.5亿元至3亿元回购公司股份】财联社12月1日电，通富微电(00</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">138</span></td>
+<td class="">20:58</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">50</td>
+<td class="">1</td>
+<td class="content-col">【承德露露：拟2.5亿元至5亿元回购股份】财联社12月1日电，承德露露(0008</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">139</span></td>
+<td class="">17:26</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">51</td>
+<td class="">0</td>
+<td class="content-col">【山鹰国际：收到要约收购报告书 收购人程俊拟要约收购5%股份】财联社12月1日电</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">140</span></td>
+<td class="">17:03</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">51</td>
+<td class="">0</td>
+<td class="content-col">【长飞光纤：主营业务所处行业处于上行周期 与人工智能数据中心相关的新型光纤光缆产</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">141</span></td>
+<td class="">20:18</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">51</td>
+<td class="">0</td>
+<td class="content-col">【荣盛发展：被债权人申请重整及预重整 法院将召开听证会】财联社12月1日电，荣盛</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">142</span></td>
+<td class="">20:39</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">47</td>
+<td class="">4</td>
+<td class="content-col">【Hut 8股价盘前一度大涨约11% 签下72亿美元AI算力租赁长约】财联社12</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">143</span></td>
+<td class="">03:37</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">51</td>
+<td class="">0</td>
+<td class="content-col">【也门萨那传出巨大爆炸声】财联社12月2日电，也门萨那当地时间12月1日晚传出巨</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">144</span></td>
+<td class="">02:10</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">49</td>
+<td class="">1</td>
+<td class="content-col">财联社12月2日电，亚马逊云服务与英伟达推出搭载Vera Rubin的EC2 P</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">145</span></td>
+<td class="">15:52</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">50</td>
+<td class="">0</td>
+<td class="content-col">【智元完成新一轮数十亿元融资 最新估值已超过600亿元】《科创板日报》1日讯，《</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">146</span></td>
+<td class="">01:36</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">50</td>
+<td class="">0</td>
+<td class="content-col">【北约秘书长吕特：各成员国尚未就乌克兰入约达成共识】财联社12月2日电，北约秘书</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">147</span></td>
+<td class="">00:38</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">50</td>
+<td class="">0</td>
+<td class="content-col">财联社12月2日电，美国总统特朗普称，与黄仁勋讨论了即将推出的芯片。</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">148</span></td>
+<td class="">08:16</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">50</td>
+<td class="">0</td>
+<td class="content-col">财联社12月2日电，日本芯片相关股票大涨，铠侠股价上涨8.3%，爱德万测试涨8.</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">149</span></td>
+<td class="">21:31</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">48</td>
+<td class="">1</td>
+<td class="content-col">【WTI原油期货价格涨3%】财联社12月1日电，WTI原油期货价格涨3.02%，</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">150</span></td>
+<td class="">16:40</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">49</td>
+<td class="">0</td>
+<td class="content-col">【华大九天与国产头部大模型企业开展“AI+EDA”战略合作】财联社12月1日电，</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">151</span></td>
+<td class="">18:04</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">48</td>
+<td class="">0</td>
+<td class="content-col">【英伟达推出Model Risk Bench 联合微软构建AI模型风险评估体系】</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">152</span></td>
+<td class="">19:24</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">48</td>
+<td class="">0</td>
+<td class="content-col">【广东：研究扩大内需有关工作 加快应用新技术新产品新业态新模式】12月1日，广东</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">153</span></td>
+<td class="">20:12</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">48</td>
+<td class="">0</td>
+<td class="content-col">【机构：一线城市新房成交面积连续8个月同比正增长】财联社12月1日电，上海易居房</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">154</span></td>
+<td class="">06:57</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">48</td>
+<td class="">0</td>
+<td class="content-col">财联社12月2日电，美国众议院通过能源许可法案。</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">155</span></td>
+<td class="">15:36</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">46</td>
+<td class="">1</td>
+<td class="content-col">【奥来德：电子皮肤已签4家采购合同】财联社12月1日电，奥来德(688378.S</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">156</span></td>
+<td class="">20:36</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">42</td>
+<td class="">5</td>
+<td class="content-col">【强生口服药物ICOTYDE治疗克罗恩病IIb期研究达到主要终点 69.8%患者</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">157</span></td>
+<td class="">18:07</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">45</td>
+<td class="">2</td>
+<td class="content-col">【英伟达推出GeoNeMo开源工具包 利用AI智能体加速卫星地理空间数据分析】财</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">158</span></td>
+<td class="">00:18</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">46</td>
+<td class="">1</td>
+<td class="content-col">【伊朗议长：美军解除封锁是霍尔木兹海峡开放前提】财联社12月2日电，伊朗议会议长</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">159</span></td>
+<td class="">19:43</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">47</td>
+<td class="">0</td>
+<td class="content-col">【美股期货涨幅扩大 纳斯达克100指数期货涨1.1%】财联社12月1日电，美股期</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">160</span></td>
+<td class="">00:05</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">47</td>
+<td class="">0</td>
+<td class="content-col">财联社12月2日电，美国5年期国债收益率日内上涨10个基点，至4.88%。</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">161</span></td>
+<td class="">20:28</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">45</td>
+<td class="">0</td>
+<td class="content-col">【申昊科技：拟8820万元出售高性能服务器资产】财联社12月1日电，申昊科技(3</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">162</span></td>
+<td class="">18:11</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">45</td>
+<td class="">0</td>
+<td class="content-col">【中国有色金属工业协会：全力支持商务部就欧盟碳边境调节机制及其扩围提案可能造成的</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">163</span></td>
+<td class="">22:28</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">45</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，巴拉圭宣布进一步下调柴油价格，每升下调300瓜拉尼。</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">164</span></td>
+<td class="">04:35</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">45</td>
+<td class="">0</td>
+<td class="content-col">财联社12月2日电，沙特国防大臣称，沙特阿拉伯与卡塔尔签署防务合作协议。</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">165</span></td>
+<td class="">16:24</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">41</td>
+<td class="">3</td>
+<td class="content-col">【追觅关停MOVA商城“逛TA”APP CEO俞浩停更近4个月】财联社12月1日</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">166</span></td>
+<td class="">20:25</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">44</td>
+<td class="">0</td>
+<td class="content-col">【《牛津英语词典》选出年度词汇：“AI垃圾宣传”】财联社12月1日电，英国《牛津</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">167</span></td>
+<td class="">22:39</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">43</td>
+<td class="">0</td>
+<td class="content-col">【联邦快递将购买16架波音777货机 计划2032年前退役全部MD-11机队】财</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">168</span></td>
+<td class="">22:07</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">43</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，布伦特原油期货涨幅扩大至4%，报94.081美元/桶。</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">169</span></td>
+<td class="">07:45</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">43</td>
+<td class="">0</td>
+<td class="content-col">【私募调仓大开大合 材料板块成香饽饽】财联社12月2日电，A股市场的回购热潮，使</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">170</span></td>
+<td class="">07:15</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">43</td>
+<td class="">0</td>
+<td class="content-col">【新型超声波技术首次绘制人体肾脏完整血流图】财联社12月2日电，法国国家健康与医</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">171</span></td>
+<td class="">18:45</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">39</td>
+<td class="">3</td>
+<td class="content-col">【中材科技：取得2.25亿元股票回购专项贷款承诺函】财联社12月1日电，中材科技</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">172</span></td>
+<td class="">18:17</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">42</td>
+<td class="">0</td>
+<td class="content-col">【钶锐锶：2025年AI服务器、半导体、机器人领域数控机床收入占数控机床销售收入</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">173</span></td>
+<td class="">16:09</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">41</td>
+<td class="">1</td>
+<td class="content-col">【野村CEO：AI不会让工作更轻松 反而让决策量激增】财联社12月1日电，野村控</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">174</span></td>
+<td class="">00:34</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">41</td>
+<td class="">1</td>
+<td class="content-col">【OpenAI：公司与亚马逊AWS扩大合作伙伴关系】财联社12月2日电，Open</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">175</span></td>
+<td class="">23:31</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">42</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，美国达拉斯联储公布的数据显示，德州服务业商业活动展望指数11</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">176</span></td>
+<td class="">22:35</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">42</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，数据中心运营商Hut 8股价上涨11.4%，此前公司与一家前</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">177</span></td>
+<td class="">05:20</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">42</td>
+<td class="">0</td>
+<td class="content-col">财联社12月2日电，富时A50期指连续夜盘收涨0.04%，报13044点。</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">178</span></td>
+<td class="">18:26</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">38</td>
+<td class="">3</td>
+<td class="content-col">【ST沈化：12月3日起复牌并撤销其他风险警示 证券简称变更为“沈阳化工”】财联</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">179</span></td>
+<td class="">20:09</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">39</td>
+<td class="">2</td>
+<td class="content-col">财联社12月1日电，罗森布拉特证券将闪迪公司目标价从2400美元调整至300美元</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">180</span></td>
+<td class="">15:03</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">41</td>
+<td class="">0</td>
+<td class="content-col">【ETF收盘：稀土ETF华泰柏瑞领涨6.04% 科创半导体设备ETF华泰柏瑞领跌</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">181</span></td>
+<td class="">21:06</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">41</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，美国2年期国债收益率升至11月20日以来最高，最新上涨5.6</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">182</span></td>
+<td class="">00:53</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">41</td>
+<td class="">0</td>
+<td class="content-col">【费城半导体指数涨4%】财联社12月2日电，费城半导体指数涨4%，报9816.7</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">183</span></td>
+<td class="">05:08</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">41</td>
+<td class="">0</td>
+<td class="content-col">【Credo Technology第二财季营收5.402亿美元 高于市场预期】财</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">184</span></td>
+<td class="">23:01</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">40</td>
+<td class="">0</td>
+<td class="content-col">【低硫燃料油夜盘涨超4%】财联社12月1日电，国内期货主力合约涨多跌少，低硫燃料</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">185</span></td>
+<td class="">00:43</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">40</td>
+<td class="">0</td>
+<td class="content-col">【AMD与Waymo今日宣布建立多年战略合作伙伴关系】财联社12月2日电，AMD</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">186</span></td>
+<td class="">18:40</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">37</td>
+<td class="">2</td>
+<td class="content-col">【飞亚达：机器人领域业务仍处培育发展期 前三季收入占比不足5%】财联社12月1日</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">187</span></td>
+<td class="">18:07</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">37</td>
+<td class="">2</td>
+<td class="content-col">财联社12月1日电，NVIDIA通过Groq 3 LPX在量子纠错领域取得突破，</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">188</span></td>
+<td class="">07:19</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">36</td>
+<td class="">3</td>
+<td class="content-col">财联社12月2日电，据报道，三星电子考虑裁减设备体验部门1万名员工。</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">189</span></td>
+<td class="">08:21</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">38</td>
+<td class="">1</td>
+<td class="content-col">【联合国报告：全球人类发展进程放缓至历史最低点】财联社12月2日电，联合国开发计</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">190</span></td>
+<td class="">18:36</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">39</td>
+<td class="">0</td>
+<td class="content-col">【上海：支持银行业金融机构按照规定向保障性租赁住房自持主体提供长期贷款】财联社1</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">191</span></td>
+<td class="">22:07</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">39</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，WTI原油期货涨幅扩大至4%，报85.76美元/桶。</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">192</span></td>
+<td class="">20:16</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">39</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，TrendForce预计到2027年第四季度，NAND平均售</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">193</span></td>
+<td class="">00:52</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">39</td>
+<td class="">0</td>
+<td class="content-col">【本田汽车11月汽车销量同比增长3.1%】财联社12月2日电，本田汽车11月汽车</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">194</span></td>
+<td class="">06:59</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">39</td>
+<td class="">0</td>
+<td class="content-col">【DNA“积木”搭出复杂三维纳米结构】财联社12月2日电，美国亚利桑那州立大学团</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">195</span></td>
+<td class="">06:47</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">39</td>
+<td class="">0</td>
+<td class="content-col">【核心区项目走出“独立行情” 广深楼市逐步转向缩量稳价】财联社12月2日电，临近</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">196</span></td>
+<td class="">05:04</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">39</td>
+<td class="">0</td>
+<td class="content-col">【NetAPP第二财季净营收23亿美元 高于市场预期】财联社12月2日电，Net</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">197</span></td>
+<td class="">07:03</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">39</td>
+<td class="">0</td>
+<td class="content-col">财联社12月2日电，携程集团第三季度营收192.5亿元，同比增长4.8%，预估1</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">198</span></td>
+<td class="">17:19</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">37</td>
+<td class="">1</td>
+<td class="content-col">【力量钻石：拟3000万元至6000万元回购公司股份】财联社12月1日电，力量钻</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">199</span></td>
+<td class="">20:14</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">34</td>
+<td class="">4</td>
+<td class="content-col">【沪市新增回购增持计划1单、回购增持进展55单，对应累计回购金额超70亿】财联社</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">200</span></td>
+<td class="">20:05</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">38</td>
+<td class="">0</td>
+<td class="content-col">【英国黄牛倒卖门票将被认定违法】财联社12月1日电，综合英国《滚石》、美国《综艺</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">201</span></td>
+<td class="">18:48</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">38</td>
+<td class="">0</td>
+<td class="content-col">【上海：充分发挥国资在发展保障性租赁住房中的示范引领和“稳定器”“压舱石”作用】</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">202</span></td>
+<td class="">17:58</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">38</td>
+<td class="">0</td>
+<td class="content-col">【TVB在深圳落地前海总部 未来新剧将进驻大湾区拍摄】财联社12月1日电，无线集</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">203</span></td>
+<td class="">23:43</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">38</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，淡水河谷预计到2030年海运铁矿石需求将降至15.8亿吨。</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">204</span></td>
+<td class="">01:07</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">38</td>
+<td class="">0</td>
+<td class="content-col">【葡萄牙汽车协会：11月特斯拉汽车新注册量同比增长168.2%】财联社12月2日</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">205</span></td>
+<td class="">01:06</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">38</td>
+<td class="">0</td>
+<td class="content-col">【意大利交通部：特斯拉11月在意大利的新车注册量同比增长43.01%】财联社12</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">206</span></td>
+<td class="">07:18</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">38</td>
+<td class="">0</td>
+<td class="content-col">【制备高度有序的石墨负极材料仅需0.2秒】财联社12月2日电，美国莱斯大学研究团</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">207</span></td>
+<td class="">15:34</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">35</td>
+<td class="">2</td>
+<td class="content-col">【佰维存储：力争2027年度AI新兴端侧存储业务营业收入不低于100亿元】财联社</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">208</span></td>
+<td class="">17:37</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">36</td>
+<td class="">1</td>
+<td class="content-col">【东鹏饮料：累计回购金额达10.39亿元】财联社12月1日电，东鹏饮料(6054</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">209</span></td>
+<td class="">18:14</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">37</td>
+<td class="">0</td>
+<td class="content-col">【长白山：控股子公司与控股股东全资孙公司共同运营2026—2027雪季“云顶天宫</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">210</span></td>
+<td class="">20:00</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">37</td>
+<td class="">0</td>
+<td class="content-col">【俄40枚导弹近百架无人机空袭乌克兰】财联社12月1日电，乌克兰首都基辅当地时间</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">211</span></td>
+<td class="">22:19</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">37</td>
+<td class="">0</td>
+<td class="content-col">【伊拉克称不会允许任何因素阻碍外国石油公司运营 寻求扩大石油生产和出口】财联社1</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">212</span></td>
+<td class="">05:30</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">37</td>
+<td class="">0</td>
+<td class="content-col">【MongoDB三季度营收7.817亿美元 高于市场预期】财联社12月2日电，M</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">213</span></td>
+<td class="">06:51</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">37</td>
+<td class="">0</td>
+<td class="content-col">【公募加大逆周期布局力度 权益类基金密集“上新”】财联社12月2日电，距离年终仅</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">214</span></td>
+<td class="">18:42</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">36</td>
+<td class="">1</td>
+<td class="content-col">【银河证券策略首席杨超：2027年A股定价重心转向业绩兑现】财联社12月1日电，</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">215</span></td>
+<td class="">19:10</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">35</td>
+<td class="">1</td>
+<td class="content-col">财联社12月1日电，伊朗伊斯兰革命卫队政治顾问表示，德黑兰已制定应对美国封锁的行</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">216</span></td>
+<td class="">22:49</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">36</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，国际货币基金组织预计乌兹别克斯坦2026年GDP增长8%，2</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">217</span></td>
+<td class="">01:15</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">36</td>
+<td class="">0</td>
+<td class="content-col">财联社12月2日电，淡水河谷执行副总裁表示，当前铁矿石价格低迷将在6至8个月内促</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">218</span></td>
+<td class="">06:27</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">36</td>
+<td class="">0</td>
+<td class="content-col">【北交所分红回购增持齐升温】财联社12月2日电，年内260家公司披露现金分红预案</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">219</span></td>
+<td class="">18:12</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">32</td>
+<td class="">3</td>
+<td class="content-col">【三未信安：公司抗量子密码产品尚未形成规模化收入】财联社12月1日电，三未信安(</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">220</span></td>
+<td class="">16:41</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">34</td>
+<td class="">1</td>
+<td class="content-col">【凯盛科技：拟投资2.7亿元建设超薄复合柔性玻璃盖板生产线项目】财联社12月1日</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">221</span></td>
+<td class="">18:22</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">35</td>
+<td class="">0</td>
+<td class="content-col">【东方证券：拟变更6154.65万股A股回购股份用途并注销】财联社12月1日电，</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">222</span></td>
+<td class="">18:53</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">35</td>
+<td class="">0</td>
+<td class="content-col">【格科微：0.5微米2亿像素图像传感器产品实现量产出货】财联社12月1日电，格科</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">223</span></td>
+<td class="">15:44</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">35</td>
+<td class="">0</td>
+<td class="content-col">【德赛西威与阿里云达成战略合作】财联社12月1日电，德赛西威与阿里云正式签署AI</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">224</span></td>
+<td class="">16:09</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">35</td>
+<td class="">0</td>
+<td class="content-col">【香港恒生指数收跌0.44% 恒生科技指数跌2.31%】财联社12月1日电，香港</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">225</span></td>
+<td class="">21:35</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">35</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，3M高管表示，亚马逊认为该公司扩展的Beam Optics及</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">226</span></td>
+<td class="">05:54</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">35</td>
+<td class="">0</td>
+<td class="content-col">【迈威尔科技：预计与Lumentum合并后的公司到2031财年营收将达到约115</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">227</span></td>
+<td class="">05:39</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">35</td>
+<td class="">0</td>
+<td class="content-col">财联社12月2日电，美国至11月27日当周API原油库存减少119.1万桶，预期</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">228</span></td>
+<td class="">18:53</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">34</td>
+<td class="">0</td>
+<td class="content-col">【双杰电气：国家电网恢复公司投标资格】财联社12月1日电，双杰电气(300444</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">229</span></td>
+<td class="">16:07</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">34</td>
+<td class="">0</td>
+<td class="content-col">【华康洁净：中标7037万元杭州昆元量子外延、芯片、封测FAB厂房EPC总承包项</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">230</span></td>
+<td class="">18:06</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">33</td>
+<td class="">1</td>
+<td class="content-col">【工信部：前10个月集成电路设计收入同比增长22.4%】财联社12月1日电，工信</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">231</span></td>
+<td class="">05:39</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">33</td>
+<td class="">1</td>
+<td class="content-col">财联社12月2日电，亚马逊将向AI初创公司Lila Sciences支付高达1亿</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">232</span></td>
+<td class="">18:00</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">34</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，欧元区11月CPI同比增长3.7%，预期3.9%，前值4.0</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">233</span></td>
+<td class="">06:26</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">34</td>
+<td class="">0</td>
+<td class="content-col">财联社12月2日电，美国证交会指控摩根士丹利相关实体违反基于证券的互换报告规定。</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">234</span></td>
+<td class="">17:52</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">33</td>
+<td class="">0</td>
+<td class="content-col">【7天4板通化金马：部分董事、高管拟合计300万元—600万元增持股份】财联社1</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">235</span></td>
+<td class="">16:41</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">33</td>
+<td class="">0</td>
+<td class="content-col">【美国汽油均价降至每加仑3.51美元 创3月以来新低】财联社12月1日电，根据美</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">236</span></td>
+<td class="">23:38</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">33</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，法国10年期国债收益率当日上涨11个基点，报4.75%，有望</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">237</span></td>
+<td class="">22:57</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">33</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，英伟达涨幅扩大至4.4%，刷新日高。</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">238</span></td>
+<td class="">22:56</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">33</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，费城半导体指数涨3%，报9734.98点。</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">239</span></td>
+<td class="">21:59</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">33</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，美股医药巨头艾伯维表示，将在年底前启动Bretisiloci</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">240</span></td>
+<td class="">00:07</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">33</td>
+<td class="">0</td>
+<td class="content-col">财联社12月2日电，据报道，莫迪赢得印度下议院批准，以扩大议会规模。</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">241</span></td>
+<td class="">00:08</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">33</td>
+<td class="">0</td>
+<td class="content-col">财联社12月2日电，美国3至10年期国债收益率日内上涨10个基点。</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">242</span></td>
+<td class="">07:21</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">33</td>
+<td class="">0</td>
+<td class="content-col">【今年前10个月 北京离境退税申请单同比增长近四倍】财联社12月2日电，据北京海</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">243</span></td>
+<td class="">06:00</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">33</td>
+<td class="">0</td>
+<td class="content-col">【GitLab公司三季度营收2.936亿美元 高于市场预期】财联社12月2日电，</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">244</span></td>
+<td class="">05:31</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">33</td>
+<td class="">0</td>
+<td class="content-col">财联社12月2日电，强生预计全年调整后每股收益10.15美元至10.25美元，仍</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">245</span></td>
+<td class="">00:39</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">33</td>
+<td class="">0</td>
+<td class="content-col">财联社12月2日电，特朗普谈干预英伟达事件时称，“我们阻止了一场市场崩盘”。</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">246</span></td>
+<td class="">18:19</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">31</td>
+<td class="">1</td>
+<td class="content-col">【立讯精密：截至11月30日耗资15亿元回购2862.12万股 成交价44.54</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">247</span></td>
+<td class="">17:38</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">32</td>
+<td class="">0</td>
+<td class="content-col">【东尼电子：12英寸碳化硅衬底已部分送样】财联社12月1日电，东尼电子(6035</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">248</span></td>
+<td class="">16:30</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">30</td>
+<td class="">2</td>
+<td class="content-col">【消息称SpaceX被踢出“金穹”天基拦截器项目】财联社12月1日电，据报道，美</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">249</span></td>
+<td class="">15:59</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">32</td>
+<td class="">0</td>
+<td class="content-col">【欧洲汽车协会：欧英电池原产地规则若落地将重创电动车出口】财联社12月1日电，欧</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">250</span></td>
+<td class="">01:04</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">32</td>
+<td class="">0</td>
+<td class="content-col">【欧洲主要股指集体收涨 德国DAX30指数涨0.8%】财联社12月2日电，欧洲主</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">251</span></td>
+<td class="">16:59</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">28</td>
+<td class="">3</td>
+<td class="content-col">【比特币价格向上触及61000美元 过去24小时上涨3.5%】财联社12月1日电</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">252</span></td>
+<td class="">00:30</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">30</td>
+<td class="">1</td>
+<td class="content-col">财联社12月2日电，恐慌指数VIX触及一周低点，最新下跌2.08点，报19.88</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">253</span></td>
+<td class="">17:15</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">26</td>
+<td class="">5</td>
+<td class="content-col">【赛力斯发布11月产销快报 新能源汽车销量24,093辆】财联社12月1日电，赛</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">254</span></td>
+<td class="">19:33</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">31</td>
+<td class="">0</td>
+<td class="content-col">【伊朗称已制定应对美国封锁的行动计划】财联社12月1日电，据伊朗方面12月1日消</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">255</span></td>
+<td class="">18:47</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">31</td>
+<td class="">0</td>
+<td class="content-col">【上海：推动多主体投资、多渠道供给保障性租赁住房】财联社12月1日电，上海市人民</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">256</span></td>
+<td class="">19:26</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">31</td>
+<td class="">0</td>
+<td class="content-col">【商务部：牛肉保障措施项下自阿根廷进口的牛肉11月24日已达到规定数量的80%】</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">257</span></td>
+<td class="">20:28</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">30</td>
+<td class="">0</td>
+<td class="content-col">【南网能源：董事长提议回购1亿元至1.5亿元股份用于注销】财联社12月1日电，南</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">258</span></td>
+<td class="">18:52</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">30</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，William O'Neil给予瑞芯微买进的初始评级。</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">259</span></td>
+<td class="">15:10</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">30</td>
+<td class="">0</td>
+<td class="content-col">【中国互联网协会宣布筹建智能互联网技术委员会】财联社12月1日电，在12月1日召</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">260</span></td>
+<td class="">15:02</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">30</td>
+<td class="">0</td>
+<td class="content-col">【国内商品期货多数收涨 液化气、甲醇、丙烯涨超5%】财联社12月1日电，国内商品</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">261</span></td>
+<td class="">16:55</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">30</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，国家新闻出版署公布2026年进口网络游戏审批信息，新增7款获</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">262</span></td>
+<td class="">22:52</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">30</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，伊拉克总理与美国总统特朗普就伊拉克及地区局势，以及伊拉克国内</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">263</span></td>
+<td class="">07:42</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">30</td>
+<td class="">0</td>
+<td class="content-col">【11月份公募基金调研逾5600次】财联社12月2日电，公募排排网数据显示，11</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">264</span></td>
+<td class="">19:49</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">30</td>
+<td class="">0</td>
+<td class="content-col">【国家能源局主要负责同志赴湖南调研能源新质生产力培育等工作】财联社12月1日电，</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">265</span></td>
+<td class="">19:22</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">30</td>
+<td class="">0</td>
+<td class="content-col">【中建五局：中标张雪机车年产50万辆摩托车研发生产基地项目】财联社12月1日电，</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">266</span></td>
+<td class="">15:34</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">28</td>
+<td class="">1</td>
+<td class="content-col">【生益电子：截至11月30日已累计回购180.35万股 支付金额1.3亿元】财联</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">267</span></td>
+<td class="">17:29</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">29</td>
+<td class="">0</td>
+<td class="content-col">【恒生电子：拟3亿元参投奥星贝斯A-1轮融资】财联社12月1日电，恒生电子(60</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">268</span></td>
+<td class="">19:57</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">28</td>
+<td class="">1</td>
+<td class="content-col">【追觅回应“停摆”传闻】财联社12月1日电，连日来，“追觅业务停摆两个月”的消息</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">269</span></td>
+<td class="">19:32</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">29</td>
+<td class="">0</td>
+<td class="content-col">【沪市主板新增60份回购增持公告 累计已回购金额超70亿元】财联社12月1日电，</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">270</span></td>
+<td class="">18:07</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">29</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，AI芯片公司Cerebras与英伟达合作加速智能体推理。</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">271</span></td>
+<td class="">21:23</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">29</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，新加坡航空公司将向印度航空注资约12.1亿新元。</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">272</span></td>
+<td class="">21:14</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">29</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，贝莱德投资研究院因财政担忧持续及政治前景不明朗，下调欧元区国</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">273</span></td>
+<td class="">21:10</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">29</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，据报道，Meta投资的Scale AI公司聘请了前Spoti</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">274</span></td>
+<td class="">19:59</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">29</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，巴西国家石油公司（Petrobras）将12月向分销商供应的</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">275</span></td>
+<td class="">23:28</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">29</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，杰富瑞将美国太阳能组件制造商First Solar目标价从1</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">276</span></td>
+<td class="">07:18</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">29</td>
+<td class="">0</td>
+<td class="content-col">财联社12月2日电，美国汽车协会AAA数据显示，全美汽油均价跌破3.5美元/加仑</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">277</span></td>
+<td class="">08:15</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">28</td>
+<td class="">1</td>
+<td class="content-col">【腾讯要求员工使用自研模型混元？知情人士回应】财联社12月2日电，记者了解到，腾</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">278</span></td>
+<td class="">15:52</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">28</td>
+<td class="">0</td>
+<td class="content-col">【亨通光电：截至11月30日已累计回购105万股 支付金额3853.48万元】财</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">279</span></td>
+<td class="">15:38</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">26</td>
+<td class="">1</td>
+<td class="content-col">【百度开源文心Unlimited SVG】财联社12月1日电，百度正式发布并开源</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">280</span></td>
+<td class="">17:09</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">27</td>
+<td class="">0</td>
+<td class="content-col">【中原地产研究院：11月北京新建商品住宅网签套数同比上涨55.9%】财联社12月</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">281</span></td>
+<td class="">17:07</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">27</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，美股加密货币概念股盘前走高，Coinbase涨超5%，Str</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">282</span></td>
+<td class="">19:17</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">27</td>
+<td class="">0</td>
+<td class="content-col">【汇丰首次覆盖Anthropic 给予持有评级 目标价90美元】财联社12月1日</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">283</span></td>
+<td class="">23:05</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">27</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，美元兑日元站上160，为11月13日以来首次，日内涨0.25</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">284</span></td>
+<td class="">06:26</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">27</td>
+<td class="">0</td>
+<td class="content-col">财联社12月2日电，ROCKET COS股价盘后跃升8%，预计将纳入标普500指</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">285</span></td>
+<td class="">16:51</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">26</td>
+<td class="">0</td>
+<td class="content-col">【华光环能：控股孙公司丰联热电停产】财联社12月1日电，华光环能(600475.</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">286</span></td>
+<td class="">20:50</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">26</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，洲际交易所(ICE)棉花期货上涨近3%。</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">287</span></td>
+<td class="">21:18</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">26</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，纳斯达克100指数期货涨幅收窄至0.5%，此前一度上涨1.1</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">288</span></td>
+<td class="">00:49</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">26</td>
+<td class="">0</td>
+<td class="content-col">财联社12月2日电，美元/日元日内涨幅达0.5%，报160.43，创7月份以来新</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">289</span></td>
+<td class="">05:12</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">26</td>
+<td class="">0</td>
+<td class="content-col">财联社12月2日电，据报道，苹果正探索通过AI聊天机器人销售其产品。</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">290</span></td>
+<td class="">16:44</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">22</td>
+<td class="">3</td>
+<td class="content-col">【广期所：调整碳酸锂期货指定交割库】财联社12月1日电，广期所公告称，根据《广州</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">291</span></td>
+<td class="">18:06</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">25</td>
+<td class="">0</td>
+<td class="content-col">【工信部：前10个月我国软件业务收入132352亿元 同比增长8.1%】财联社1</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">292</span></td>
+<td class="">16:13</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">25</td>
+<td class="">0</td>
+<td class="content-col">【沙特阿拉伯对涉华聚氯乙烯涂层的纺织品或织物产品启动反规避调查】财联社12月1日</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">293</span></td>
+<td class="">15:23</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">25</td>
+<td class="">0</td>
+<td class="content-col">【日本或删除武器出口文件中涉核表述】财联社12月1日电，日本媒体今天（12月1日</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">294</span></td>
+<td class="">18:27</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">25</td>
+<td class="">0</td>
+<td class="content-col">【蔚来集团预计2026年第四季度汽车交付量10.1-10.4万辆】财联社12月1</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">295</span></td>
+<td class="">22:37</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">25</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，闪迪日内跌幅扩大至3.7%。</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">296</span></td>
+<td class="">19:46</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">25</td>
+<td class="">0</td>
+<td class="content-col">【强生将兑现550亿美元美国投资承诺 新增超8.5亿美元制造及研发投资】财联社1</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">297</span></td>
+<td class="">16:07</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">24</td>
+<td class="">1</td>
+<td class="content-col">【中信银行：11月来已为超30家上市公司提供回购增持贷款 两年来累计服务企业超2</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">298</span></td>
+<td class="">16:47</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">25</td>
+<td class="">0</td>
+<td class="content-col">【习近平同朝鲜劳动党总书记、国务委员长金正恩会谈】12月1日，中共中央总书记、国</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">299</span></td>
+<td class="">17:54</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">24</td>
+<td class="">0</td>
+<td class="content-col">【华丰科技：拟向定点帮扶地区捐赠200万元】财联社12月1日电，华丰科技(688</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">300</span></td>
+<td class="">19:39</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">24</td>
+<td class="">0</td>
+<td class="content-col">【智明达：在特种领域获取订单受限 未来业绩存在明显不确定性】财联社12月1日电，</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">301</span></td>
+<td class="">15:48</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">23</td>
+<td class="">1</td>
+<td class="content-col">财联社12月1日电，西门子、英伟达和斯图尔兹合作制定整体100兆瓦蓝图，以扩大人</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">302</span></td>
+<td class="">07:31</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">23</td>
+<td class="">1</td>
+<td class="content-col">【韩国拟改革电动汽车补贴及减税制度 】财联社12月2日电，韩国计划明年改革电动汽</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">303</span></td>
+<td class="">16:34</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">24</td>
+<td class="">0</td>
+<td class="content-col">【吉利汽车11月销量同比增长1%至31.22万辆 纯电车型销量增长54%】财联社</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">304</span></td>
+<td class="">15:47</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">24</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，摩根大通全球利率策略主管杰伊·巴里预计，美联储将继续加息，把</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">305</span></td>
+<td class="">15:46</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">24</td>
+<td class="">0</td>
+<td class="content-col">【花旗：基金经理削减美国和日本股票敞口】财联社12月1日电，花旗策略师写道，一些</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">306</span></td>
+<td class="">18:52</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">24</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，伊朗方面称，周二第三艘油轮在霍尔木兹海峡阿曼附近触雷。</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">307</span></td>
+<td class="">20:02</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">24</td>
+<td class="">0</td>
+<td class="content-col">【亚马逊拟发行130亿美元可转换优先票据 可额外增发最多20亿美元】财联社12月</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">308</span></td>
+<td class="">19:40</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">24</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，LME伦铜涨幅扩大，现涨2.01%，最新报12337.94美</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">309</span></td>
+<td class="">20:59</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">24</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，德国10年期国债收益率上涨6个基点，报3.32%，有望创下9</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">310</span></td>
+<td class="">07:34</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">24</td>
+<td class="">0</td>
+<td class="content-col">【韩国证券金融公司否认关于稳市基金门槛的报道】财联社12月2日电，韩国证券金融公</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">311</span></td>
+<td class="">07:00</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">24</td>
+<td class="">0</td>
+<td class="content-col">财联社12月2日电，美股股指期货低开，其中纳指期货跌0.35%。</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">312</span></td>
+<td class="">08:06</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">24</td>
+<td class="">0</td>
+<td class="content-col">【埃克森美孚计划明年提高油气产量10% 料创至少50年新高】财联社12月2日电，</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">313</span></td>
+<td class="">15:30</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">24</td>
+<td class="">0</td>
+<td class="content-col">【外交部：坚决反对美方抹黑中国营商环境】财联社12月1日电，外交部发言人毛宁1日</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">314</span></td>
+<td class="">15:07</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">24</td>
+<td class="">0</td>
+<td class="content-col">【美国对进口自中国的胆碱盐作出反补贴初裁】财联社12月1日电，美国商务部发布公告</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">315</span></td>
+<td class="">15:45</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">23</td>
+<td class="">0</td>
+<td class="content-col">【北汽蓝谷：子公司11月销量48007辆 同比增长48.5%】财联社12月1日电</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">316</span></td>
+<td class="">18:13</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">23</td>
+<td class="">0</td>
+<td class="content-col">【海天味业：截至11月底已累计回购约9.81亿元A股股份】财联社12月1日电，海</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">317</span></td>
+<td class="">17:46</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">23</td>
+<td class="">0</td>
+<td class="content-col">【以防长重申解除哈马斯武装前加沙不会开始重建】财联社12月1日电，以色列看守政府</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">318</span></td>
+<td class="">22:33</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">23</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，费城半导体指数盘初涨2%，报9630点。</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">319</span></td>
+<td class="">20:23</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">23</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，巴基斯坦11月CPI同比上涨9.7%。</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">320</span></td>
+<td class="">20:05</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">23</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，亚马逊美股盘前转跌，此前一度涨超1%；公司计划发行价值130</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">321</span></td>
+<td class="">21:31</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">23</td>
+<td class="">0</td>
+<td class="content-col">【航行警告 渤海到黄海执行军事任务】财联社12月1日电，据中国海事局网站消息，大</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">322</span></td>
+<td class="">15:03</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">22</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，伊朗革命卫队海军称，周二早些时候，两艘油轮在阿曼卡萨布以北海</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">323</span></td>
+<td class="">16:38</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">22</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，现货黄金价格涨0.65%，报3650.13美元/盎司；现货白</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">324</span></td>
+<td class="">19:49</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">22</td>
+<td class="">0</td>
+<td class="content-col">【西班牙11月特斯拉新车注册量同比增长109.7%至3193辆】财联社12月1日</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">325</span></td>
+<td class="">07:01</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">22</td>
+<td class="">0</td>
+<td class="content-col">财联社12月2日电，埃克森美孚石油计划2027年回购200亿美元股票。</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">326</span></td>
+<td class="">15:28</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">21</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，南部半岛棕榈油压榨商协会（SPPOMA）数据显示，2026年</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">327</span></td>
+<td class="">20:59</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">21</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，波罗的海干散货运价指数跌0.97%，至3049点。</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">328</span></td>
+<td class="">20:17</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">21</td>
+<td class="">0</td>
+<td class="content-col">【淡水河谷预计2026财年资本支出54亿美元】财联社12月1日电，淡水河谷预计2</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">329</span></td>
+<td class="">19:10</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">21</td>
+<td class="">0</td>
+<td class="content-col">【星展银行Eugene Leow：2027年人民币利率有望稳定 贸易顺差及人民币</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">330</span></td>
+<td class="">22:44</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">21</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，一艘移民船在毛里塔尼亚海岸附近沉没，造成至少100人死亡。</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">331</span></td>
+<td class="">08:34</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">21</td>
+<td class="">0</td>
+<td class="content-col">【我国人工智能核心产业规模超1.2万亿元】财联社12月2日电，记者从正在北京举行</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">332</span></td>
+<td class="">16:04</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">20</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，据报道，日本政府将首次为国防装备出口设定数字目标，计划到20</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">333</span></td>
+<td class="">15:02</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">20</td>
+<td class="">0</td>
+<td class="content-col">【多项技术填补国内空白 中核集团田湾核电7号机组正式投产】财联社12月1日电，中</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">334</span></td>
+<td class="">21:35</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">20</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，法国国债延续跌势，10年期国债收益率上升10个基点至4.72</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">335</span></td>
+<td class="">21:21</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">20</td>
+<td class="">0</td>
+<td class="content-col">【3M上调全年油价相关成本预期至1.85亿美元】财联社12月2日电，3M首席执行</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">336</span></td>
+<td class="">19:57</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">20</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，土耳其主要股指涨幅扩大至2.1%。</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">337</span></td>
+<td class="">18:51</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">20</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，巴西批准对来自三个国家的金属箔实施反倾销。</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">338</span></td>
+<td class="">07:58</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">20</td>
+<td class="">0</td>
+<td class="content-col">【巴西延长中国公民赴巴短期免签政策至2028年底】财联社12月2日电，巴西外交部</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">339</span></td>
+<td class="">16:03</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">17</td>
+<td class="">2</td>
+<td class="content-col">【欧股开盘集体上涨】财联社12月1日电，欧股开盘集体上涨，欧洲斯托克50指数涨0</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">340</span></td>
+<td class="">07:36</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">18</td>
+<td class="">1</td>
+<td class="content-col">【11月份私募机构调研偏爱电子、机械设备和医药生物三大行业】财联社12月2日电，</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">341</span></td>
+<td class="">19:25</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">19</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，谷歌宣布将在印度安得拉邦设立新的制造、物流及人工智能聚焦社区</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">342</span></td>
+<td class="">17:52</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">19</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，印度尼西亚预计2027年镍矿石产量为2.25亿至2.5亿吨。</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">343</span></td>
+<td class="">21:58</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">19</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，WTI原油期货向上触及85美元/桶，最新报85.003美元/</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">344</span></td>
+<td class="">07:58</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">19</td>
+<td class="">0</td>
+<td class="content-col">【今日申购指南及新股定位分析】财联社12月2日电，今日有1只新股申购，为北交所的</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">345</span></td>
+<td class="">08:08</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">19</td>
+<td class="">0</td>
+<td class="content-col">财联社12月2日电，韩国央行称，核心通胀率将维持在约3%的高位。</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">346</span></td>
+<td class="">16:06</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">19</td>
+<td class="">0</td>
+<td class="content-col">【商务部就欧盟碳边境调节机制及其扩大适用范围提案对中国贸易的影响公开征求意见】财</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">347</span></td>
+<td class="">15:14</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">18</td>
+<td class="">0</td>
+<td class="content-col">【首款本迪布焦型埃博拉候选疫苗启动有效性试验】财联社12月1日电，流行病防范创新</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">348</span></td>
+<td class="">15:25</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">18</td>
+<td class="">0</td>
+<td class="content-col">【大和：维持优必选“买入”评级 维持2026年出货量指引】财联社12月1日电，大</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">349</span></td>
+<td class="">19:18</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">18</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，现货黄金日内涨幅扩大至1%，报3662.82美元/盎司。</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">350</span></td>
+<td class="">16:47</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">17</td>
+<td class="">0</td>
+<td class="content-col">【联诚精密：控股股东提议5000万元至1亿元回购股份】财联社12月1日电，联诚精</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">351</span></td>
+<td class="">07:56</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">16</td>
+<td class="">1</td>
+<td class="content-col">【长安汽车：11月销量24.22万辆】财联社12月2日电，长安汽车宣布，11月销</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">352</span></td>
+<td class="">17:44</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">17</td>
+<td class="">0</td>
+<td class="content-col">【南向资金今日净买入约13亿港元 康方生物获买入居前】财联社12月1日电，南向资</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">353</span></td>
+<td class="">16:15</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">17</td>
+<td class="">0</td>
+<td class="content-col">【巴基斯坦对印尼和美国悬浮级聚氯乙烯树脂作出反倾销终裁】财联社12月1日电，巴基</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">354</span></td>
+<td class="">15:58</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">17</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，摩根大通分析师表示，日本央行加息将使短期和中期日本国债收益率</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">355</span></td>
+<td class="">20:07</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">17</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，淡水河谷预计2026年铜产量为38万吨，2027年铜产量为3</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">356</span></td>
+<td class="">18:35</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">17</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，现货钯金日内涨幅扩大至2%，现报904.65美元/盎司。</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">357</span></td>
+<td class="">07:11</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">17</td>
+<td class="">0</td>
+<td class="content-col">财联社12月2日电，韩国11月CPI同比增长2.7%; 预估为2.8%。</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">358</span></td>
+<td class="">08:15</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">17</td>
+<td class="">0</td>
+<td class="content-col">【第四次全国农业普查将于明年1月1日启动入户登记】财联社12月2日电，记者从国家</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">359</span></td>
+<td class="">07:33</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">16</td>
+<td class="">0</td>
+<td class="content-col">【A股限售股解禁一览：40.8亿元市值限售股今日解禁】财联社12月2日电，Win</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">360</span></td>
+<td class="">18:22</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">16</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，英国10年期国债收益率上涨5个基点至5.22%。</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">361</span></td>
+<td class="">19:05</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">16</td>
+<td class="">0</td>
+<td class="content-col">【长城汽车11月销量同比增长2.15% 海外销量7.11万辆】财联社12月1日电</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">362</span></td>
+<td class="">07:53</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">16</td>
+<td class="">0</td>
+<td class="content-col">财联社12月2日电，埃克森美孚计划将石油和天然气产量提高10%，达到50年来的最</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">363</span></td>
+<td class="">15:40</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">16</td>
+<td class="">0</td>
+<td class="content-col">【建行欧洲发行首笔独立信用欧元公募债券】财联社12月1日电，中国建设银行（欧洲）</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">364</span></td>
+<td class="">17:19</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">15</td>
+<td class="">0</td>
+<td class="content-col">【奥海科技：董事长提议回购4000万至8000万元股份】财联社12月1日电，奥海</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">365</span></td>
+<td class="">16:59</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">15</td>
+<td class="">0</td>
+<td class="content-col">【大型海缆敷设船交付启航 刷新全球同类船舶载缆量纪录】财联社12月1日电，大型海</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">366</span></td>
+<td class="">16:30</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">15</td>
+<td class="">0</td>
+<td class="content-col">【中银国际：维持美团“买入”评级 高质量市占及效率提升为短中期战略重心】财联社1</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">367</span></td>
+<td class="">16:16</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">15</td>
+<td class="">0</td>
+<td class="content-col">【巴基斯坦对越南双向拉伸聚丙烯自粘胶带卷作出反倾销终裁】财联社12月1日电，巴基</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">368</span></td>
+<td class="">16:00</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">15</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，瑞典移动出行数据统计机构称，特斯拉11月在瑞典的新车注册量同</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">369</span></td>
+<td class="">15:52</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">15</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，广期所品种仓单及变化如下：碳酸锂期货仓单5293手，环比上个</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">370</span></td>
+<td class="">19:33</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">15</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，美国能源基础设施平台Hut 8将执行首个自建AI数据中心项目</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">371</span></td>
+<td class="">16:06</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">12</td>
+<td class="">2</td>
+<td class="content-col">财联社12月1日电，据美国国家公路交通安全管理局，克莱斯勒正在召回81,541辆</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">372</span></td>
+<td class="">15:14</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">14</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，丹麦特斯拉新车11月份注册量同比增长40.5%。</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">373</span></td>
+<td class="">16:31</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">14</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，香港10月零售销售额同比增长0.3%，预估为+5.0%。</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">374</span></td>
+<td class="">16:15</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">14</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，优艾智合机器人据悉寻求通过香港IPO筹集至多1亿美元。</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">375</span></td>
+<td class="">15:46</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">14</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，据报道，日本央行官员认为12月升息的可能性很高。</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">376</span></td>
+<td class="">17:52</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">14</td>
+<td class="">0</td>
+<td class="content-col">【蚂蚁旗下OceanBase首轮融资有望超40亿，或创中国数据库行业单轮融资纪录</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">377</span></td>
+<td class="">17:01</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">14</td>
+<td class="">0</td>
+<td class="content-col">【泰国对越南和埃及热轧钢卷材和非卷材启动第一次反倾销日落复审调查】财联社12月1</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">378</span></td>
+<td class="">18:41</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">13</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，投资机构CVC与新加坡政府投资公司（GIC）据悉正在考虑整合</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">379</span></td>
+<td class="">17:50</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">13</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，惠誉将马来西亚的评级展望调整为正面；确认评级为“BBB+”。</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">380</span></td>
+<td class="">17:30</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">13</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，英国11月制造业PMI终值为53，预期52.7，前值52.7</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">381</span></td>
+<td class="">16:30</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">13</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，在岸人民币兑美元收盘报6.6543，较上一交易日下降16点。</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">382</span></td>
+<td class="">20:03</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">13</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，礼来与Biolojic达成协议，共同开发多特异性抗体。</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">383</span></td>
+<td class="">08:12</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">13</td>
+<td class="">0</td>
+<td class="content-col">财联社12月2日电，日本10年期国债收益率上升6个基点至2.715%。</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">384</span></td>
+<td class="">17:50</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">13</td>
+<td class="">0</td>
+<td class="content-col">【2026年11月共清理电视剧侵权链接231万条 处理侵权账号271个】财联社1</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">385</span></td>
+<td class="">17:42</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">13</td>
+<td class="">0</td>
+<td class="content-col">【商务部欧洲司司长索鹏会见英中贸协主席吴思田一行】财联社12月1日电，商务部欧洲</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">386</span></td>
+<td class="">17:00</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">12</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，南非第三季度GDP环比增长0.4%，预计为0.3%。</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">387</span></td>
+<td class="">19:03</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">12</td>
+<td class="">0</td>
+<td class="content-col">【Yorkville Ives首次覆盖Anthropic 给予跑赢大盘评级 目标</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">388</span></td>
+<td class="">17:42</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">12</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，投行贝尔德（Baird）首次覆盖Anthropic，给予“跑</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">389</span></td>
+<td class="">19:04</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">12</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，纳指100ETF博时(513390)将于2026年12月2日</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">390</span></td>
+<td class="">17:48</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">7</td>
+<td class="">4</td>
+<td class="content-col">财联社12月1日电，花旗将埃森哲目标价从220美元上调至245美元。</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">391</span></td>
+<td class="">15:00</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">11</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，现货白银日内涨幅扩大至2%，报43.83美元/盎司。</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">392</span></td>
+<td class="">17:10</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">11</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，礼来与田边三菱制药（Tanabe Pharma）将限制日本市</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">393</span></td>
+<td class="">17:07</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">11</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，现货白银日内涨幅扩大至3%，报44.25美元/盎司。</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">394</span></td>
+<td class="">16:55</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">11</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，德国11月制造业PMI为55.1，预期55，前值55。</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">395</span></td>
+<td class="">16:50</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">11</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，拉加德势将于周五被任命为世界经济论坛负责人。</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">396</span></td>
+<td class="">15:49</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">11</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，美元兑日元短线下挫20点，消息面上，日本央行官员认为12月加</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">397</span></td>
+<td class="">18:48</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">11</td>
+<td class="">0</td>
+<td class="content-col">【福特宣布：将于2028年6月停止德国科隆工厂整车生产 约2300个岗位受影响】</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">398</span></td>
+<td class="">18:20</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">11</td>
+<td class="">0</td>
+<td class="content-col">【巴克莱下调Snowflake目标价至332美元：绩前预期拉满 上行空间有限】财</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">399</span></td>
+<td class="">19:06</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">11</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，纳指ETF国泰(513100)将于2026年12月2日开市起</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">400</span></td>
+<td class="">19:03</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">11</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，全球芯片LOF(501225)将于2026年12月2日开市起</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">401</span></td>
+<td class="">17:26</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">9</td>
+<td class="">1</td>
+<td class="content-col">财联社12月1日电，香港交易所信息显示，贝莱德在洛阳钼业H股的持股比例于11月2</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">402</span></td>
+<td class="">16:05</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">9</td>
+<td class="">1</td>
+<td class="content-col">财联社12月1日电，阿联酋正与印度深入谈判，拟以8亿美元购买“布拉莫斯”导弹系统</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">403</span></td>
+<td class="">17:05</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">9</td>
+<td class="">1</td>
+<td class="content-col">财联社12月1日电，香港交易所信息显示，摩根大通在中际旭创H股的持股比例于11月</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">404</span></td>
+<td class="">08:31</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">8</td>
+<td class="">2</td>
+<td class="content-col">财联社12月2日电，日经225指数涨幅扩大至2%。</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">405</span></td>
+<td class="">15:12</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">10</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，起亚汽车11月汽车销量为278,180辆，同比增长6%。</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">406</span></td>
+<td class="">17:29</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">10</td>
+<td class="">0</td>
+<td class="content-col">【福特汽车拟于2028年停止德国科隆工厂整车生产】财联社12月1日电，据报道，福</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">407</span></td>
+<td class="">16:23</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">10</td>
+<td class="">0</td>
+<td class="content-col">【澳洲联储主席布洛克：通胀仍然过高 10月数据高得令人不安】财联社12月1日电，</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">408</span></td>
+<td class="">19:37</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">10</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，阿布扎比的Lunate基金计划在新一轮融资中募集至少230亿</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">409</span></td>
+<td class="">18:15</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">10</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，美银全球研究将阿斯利康目标价从16500便士上调至17200</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">410</span></td>
+<td class="">08:34</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">10</td>
+<td class="">0</td>
+<td class="content-col">财联社12月2日电，曦智科技在港交所公告，将以每股198.5港元的价格配售400</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">411</span></td>
+<td class="">15:06</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">9</td>
+<td class="">0</td>
+<td class="content-col">【青海玉树州杂多县发生3.1级地震 震源深度10千米】财联社12月1日电，中国地</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">412</span></td>
+<td class="">15:02</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">9</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，土耳其第三季GDP同比增长3.0%；预估增长2.5%。</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">413</span></td>
+<td class="">16:51</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">9</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，法国11月制造业PMI为47.6，预期47.9，前值47.9</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">414</span></td>
+<td class="">15:48</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">9</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，杰富瑞经济学家莫希特·库马尔表示，欧洲央行预计将在12月加息</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">415</span></td>
+<td class="">15:40</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">9</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，SK海力士表示，尚未决定今年内在美国俄亥俄州开工建设DRAM</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">416</span></td>
+<td class="">08:32</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">8</td>
+<td class="">1</td>
+<td class="content-col">财联社12月2日电，据媒体报道，韩国将削减17.5万亿韩元国债净发行量。</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">417</span></td>
+<td class="">18:31</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">9</td>
+<td class="">0</td>
+<td class="content-col">【交通运输部召开全国公路领域低温雨雪冰冻灾害防范应对工作视频部署会】财联社12月</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">418</span></td>
+<td class="">17:35</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">9</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，钯金期货日内涨1%，现报896.50美元/盎司。</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">419</span></td>
+<td class="">17:34</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">9</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，亚马逊表示，自2027年2月27日起，Amazon.com上</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">420</span></td>
+<td class="">07:55</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">9</td>
+<td class="">0</td>
+<td class="content-col">【俄称打击乌交通设施 乌称击退俄军进攻】财联社12月2日电，俄罗斯国防部12月1</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">421</span></td>
+<td class="">19:06</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">9</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，纳斯达克ETF华夏(513300)将于2026年12月2日开</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">422</span></td>
+<td class="">17:36</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">9</td>
+<td class="">0</td>
+<td class="content-col">【王沪宁会见台企联第七届会员代表大会代表】财联社12月1日电，中共中央政治局常委</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">423</span></td>
+<td class="">15:27</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">8</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，标普全球数据显示，泰国11月制造业采购经理人指数（PMI）升</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">424</span></td>
+<td class="">15:23</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">8</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，印度放宽对炼油商紧急购汇的规定。</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">425</span></td>
+<td class="">17:25</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">8</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，香港交易所信息显示，贝莱德在中国铝业H股的持股比例于11月2</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">426</span></td>
+<td class="">17:06</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">8</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，香港交易所信息显示，贝莱德在宁德时代H股的持股比例于11月2</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">427</span></td>
+<td class="">16:36</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">8</td>
+<td class="">0</td>
+<td class="content-col">【泰国邦乍炼油厂因火灾停产至明年1月8日】财联社12月1日电，泰国能源企业邦乍公</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">428</span></td>
+<td class="">16:30</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">8</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，瑞士11月SVME采购经理人指数为56.7，预期56.6，前</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">429</span></td>
+<td class="">18:31</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">8</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，小米集团于12月1日回购38.8万股B股，耗资1000万港元</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">430</span></td>
+<td class="">08:30</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">8</td>
+<td class="">0</td>
+<td class="content-col">财联社12月2日电，澳大利亚第三季度GDP同比增长1.9%，预估为2.1%。</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">431</span></td>
+<td class="">19:06</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">8</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，纳指ETF汇添富(159660)将于2026年12月2日开市</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">432</span></td>
+<td class="">15:11</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">7</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，日美防长会谈将推迟。</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">433</span></td>
+<td class="">17:06</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">7</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，香港交易所信息显示，贝莱德在快手-WH股的持股比例于11月2</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">434</span></td>
+<td class="">17:05</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">7</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，香港交易所信息显示，摩根大通在网易-SH股的持股比例于11月</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">435</span></td>
+<td class="">17:02</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">7</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，Anthropic盘前下跌3.75%，报102.46美元。</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">436</span></td>
+<td class="">16:06</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">7</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，保时捷北美公司向美国国家公路交通安全管理局(NHTSA)提交</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">437</span></td>
+<td class="">18:32</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">7</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，巴基斯坦KSE-100指数初步收盘上涨0.6%，至177,7</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">438</span></td>
+<td class="">19:06</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">7</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，纳指ETF华泰柏瑞(513110)将于2026年12月2日开</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">439</span></td>
+<td class="">17:23</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">6</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，纳指ETF易方达(159696)将于2026年12月2日开市</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">440</span></td>
+<td class="">16:35</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">6</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，现代汽车美国公司11月总销量为66,226辆。</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">441</span></td>
+<td class="">17:23</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">6</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，纳指ETF嘉实(159501)将于2026年12月2日开市起</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">442</span></td>
+<td class="">15:21</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">5</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，数据显示，特斯拉11月在挪威的新车注册量同比下降29.6%。</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">443</span></td>
+<td class="">15:01</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">5</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，汇丰银行策略师表示，食品涨价促使印度央行10月完成一次加息，</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">444</span></td>
+<td class="">15:49</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">5</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，渣打银行经济学家表示，印度2027财年下半年GDP增速将从上</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">445</span></td>
+<td class="">18:33</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">5</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，伯恩斯坦首次覆盖Palantir，给予跑赢大盘评级，目标价2</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">446</span></td>
+<td class="">17:23</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">5</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，纳指ETF广发(159941)将于2026年12月2日开市起</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">447</span></td>
+<td class="">17:23</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">5</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，纳斯达克100ETF大成(159513)将于2026年12月</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">448</span></td>
+<td class="">17:23</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">5</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，纳指科技ETF景顺(159509)将于2026年12月2日开</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">449</span></td>
+<td class="">17:23</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">4</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，纳斯达克ETF华安(159632)将于2026年12月2日开</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">450</span></td>
+<td class="">17:23</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">4</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，纳斯达克100ETF招商(159659)将于2026年12月</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">451</span></td>
+<td class="">17:28</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">3</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，香港交易所信息显示，摩根大通在恒瑞医药H股的持股比例于11月</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">452</span></td>
+<td class="">17:26</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">3</td>
+<td class="">0</td>
+<td class="content-col">财联社12月1日电，泡泡玛特12月1日回购了价值3870万港元的股份。</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">453</span></td>
+<td class="">08:25</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">0</td>
+<td class="">0</td>
+<td class="content-col">两部门支持探索虚拟电厂报量报价参与实时现货市场，上半年全国已建成并投运的虚拟电厂</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">454</span></td>
+<td class="">08:15</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">0</td>
+<td class="">0</td>
+<td class="content-col">①DeepSeek开源生产级昇腾推理代码！分析师看好国产算力的产业逻辑正由自主可</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">455</span></td>
+<td class="">07:39</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">0</td>
+<td class="">0</td>
+<td class="content-col">①电容+金刚石散热，电容器已批量导入新凯来、北方华创等设备厂商，目前处于批量稳定</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">456</span></td>
+<td class="">07:32</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">0</td>
+<td class="">0</td>
+<td class="content-col">DeepSeek正式开源DeepInfer在华为昇腾平台的生产级推理代码，目前已</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">457</span></td>
+<td class="">07:11</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">0</td>
+<td class="">0</td>
+<td class="content-col">①鸿蒙设备数突破1亿台，用户、开发者、应用三侧跨过网络效应拐点，生态从追赶适配走</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">458</span></td>
+<td class="">22:35</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">0</td>
+<td class="">0</td>
+<td class="content-col">①SpaceX拟部署4.3GW燃料电池以支撑AI训练，SOFC逐步从AI数据中心</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">459</span></td>
+<td class="">22:22</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">0</td>
+<td class="">0</td>
+<td class="content-col">最新估值超600亿元！智元完成新一轮数十亿元融资，机构看好人形机器人是物理AI的</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">460</span></td>
+<td class="">22:09</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">0</td>
+<td class="">0</td>
+<td class="content-col">①稀土永磁+人形机器人+具身智能+特斯拉！这家公司具身机器人产品获世界知名科技公</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">461</span></td>
+<td class="">21:50</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">0</td>
+<td class="">0</td>
+<td class="content-col">DeepSeek开源生产级昇腾推理代码！机构称生态协同能力进一步增强，将给国产A</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">462</span></td>
+<td class="">21:30</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">0</td>
+<td class="">0</td>
+<td class="content-col">①春季躁动为何出现，当前还缺什么；②AI挑战后量子密码标准，密码安全攻防进入"A</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">463</span></td>
+<td class="">20:55</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">0</td>
+<td class="">0</td>
+<td class="content-col">①5000亿美元！英伟达及合作伙伴计划在美国加码AI基础设施生产，机构称算力需求</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">464</span></td>
+<td class="">20:20</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">0</td>
+<td class="">0</td>
+<td class="content-col">①越来越多头部应用将鸿蒙作为创新功能首发阵地，鸿蒙已从“追赶适配”进入“体验引领</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">465</span></td>
+<td class="">19:53</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">0</td>
+<td class="">0</td>
+<td class="content-col">这家半导体零部件供应商认为本轮半导体大规模扩产将持续两年或以上，陶瓷加热器在主要</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">466</span></td>
+<td class="">19:35</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">0</td>
+<td class="">0</td>
+<td class="content-col">英伟达与SpaceX合作将Vera Rubin NVL72计算平台引入太空！分析</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">467</span></td>
+<td class="">18:42</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">0</td>
+<td class="">0</td>
+<td class="content-col">①光通信+光刻机+精密光学，细分领域市占率全球第一，为激光客户提供“晶体+光学元</td>
+</tr>
+<tr>
+<td class=""><span class="rank-num">468</span></td>
+<td class="">17:07</td>
+<td class=""><span class="tag tag-c">C</span></td>
+<td class="">0</td>
+<td class="">0</td>
+<td class="content-col">①自研物理AI系统赋能半导体检测，这家公司物理AI开始进入商业落地阶段，Labl</td>
+</tr>
+</tbody></table>
+
+<div class="footer">Generated by CLS Daily Summary Tool &copy; 2026年12月02日</div>
+</div>
+</body>
+</html>
